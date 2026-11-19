@@ -3,10 +3,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useI18n } from '@/components/LocaleProvider';
 import {
-  DAY_LEVEL_TEXT, ELEMENT_VI, MOUNTAINS, RELATION_TEXT, STEMS, STEMS_VI, TRIGRAMS, TRIGRAM_ADVICE,
-  dayStemIndex, dayVerdict, mountainAt, relation, type Element, type Mountain,
+  DAY_LEVEL_TEXT, ELEMENT_VI, MOUNTAINS, RELATION_TEXT, STEMS, STEMS_VI, TRIGRAMS,
+  buildDayNote, dayStemIndex, mountainAt, relation, type Element, type Mountain,
 } from '@/lib/compass/data';
-import type { DayAlmanac } from '@/lib/almanac/day';
+import type { getDayAlmanac as GetDayAlmanacFn, COMMON_ACTIVITIES as CommonActivities } from '@/lib/almanac/day';
 import type { viAlmanac as ViAlmanacFn } from '@/lib/almanac/terms-vi';
 
 /**
@@ -170,19 +170,24 @@ export default function FortuneCompass() {
   const [result, setResult] = useState<Mountain | null>(null);
   const [spins, setSpins] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [dayStem, setDayStem] = useState<number | null>(null);
-  // Lịch ngày hôm nay (hoàng đạo, nên/kiêng, giờ tốt). Tải riêng sau khi trang mở để trang chủ
+  // Ngày của lần quay, chốt lúc la bàn dừng: tab để mở qua nửa đêm vẫn bình đúng ngày mới.
+  const [day, setDay] = useState<{ y: number; m: number; d: number } | null>(null);
+  const dayStem = day ? dayStemIndex(day.y, day.m, day.d) : null;
+  // Thư viện lịch (hoàng đạo, nên/kiêng, giờ tốt) tải riêng sau khi trang mở để trang chủ
   // không phải kéo thư viện lịch âm ngay lúc vào; tới lúc người xem quay xong thì đã có.
-  const [today, setToday] = useState<{ a: DayAlmanac; tr: typeof ViAlmanacFn; common: readonly string[] } | null>(null);
+  const [almanac, setAlmanac] = useState<{ get: typeof GetDayAlmanacFn; tr: typeof ViAlmanacFn; common: typeof CommonActivities } | null>(null);
 
   useEffect(() => {
-    const t = todayVn();
-    setDayStem(dayStemIndex(t.y, t.m, t.d));
     let alive = true;
     Promise.all([import('@/lib/almanac/day'), import('@/lib/almanac/terms-vi')])
-      .then(([day, terms]) => { if (alive) setToday({ a: day.getDayAlmanac(t.y, t.m, t.d), tr: terms.viAlmanac, common: day.COMMON_ACTIVITIES }); })
+      .then(([d, terms]) => { if (alive) setAlmanac({ get: d.getDayAlmanac, tr: terms.viAlmanac, common: d.COMMON_ACTIVITIES }); })
       .catch(() => { /* không có lịch ngày thì thẻ vẫn hiện quẻ và lời nhắn như cũ */ });
     return () => { alive = false; };
+  }, []);
+
+  const reveal = useCallback(() => {
+    setDay(todayVn());
+    setResult(mountainAt(rot.current));
   }, []);
 
   const reduceMotion = useMemo(
@@ -221,12 +226,12 @@ export default function FortuneCompass() {
       else {
         raf.current = null;
         setBusy(false);
-        setResult(mountainAt(rot.current));
+        reveal();
         setSpins(s => s + 1);
       }
     };
     raf.current = requestAnimationFrame(step);
-  }, [paint]);
+  }, [paint, reveal]);
 
   const coast = useCallback(() => {
     stopLoop();
@@ -253,13 +258,13 @@ export default function FortuneCompass() {
       rot.current += (Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 720);
       rot.current = Math.round(rot.current / 15) * 15;
       paint();
-      setResult(mountainAt(rot.current));
+      reveal();
       setSpins(s => s + 1);
       return;
     }
     vel.current = (Math.random() < 0.5 ? -1 : 1) * (1.1 + Math.random() * 1.2);
     coast();
-  }, [coast, paint, reduceMotion]);
+  }, [coast, paint, reduceMotion, reveal]);
 
   useEffect(() => () => stopLoop(), []);
 
@@ -332,7 +337,7 @@ export default function FortuneCompass() {
       stopLoop();
       rot.current = Math.round(rot.current / 15) * 15 + (e.key === 'ArrowRight' ? 15 : -15);
       paint();
-      setResult(mountainAt(rot.current));
+      reveal();
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       spin();
@@ -343,36 +348,15 @@ export default function FortuneCompass() {
   const dayEl: Element | null = dayStem === null ? null : (['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'] as Element[])[dayStem];
   const rel = gua && dayEl ? RELATION_TEXT[relation(gua.element, dayEl)] : null;
   const liveGua = TRIGRAMS[live.trigram];
+  const srcLabel = (src: 'gua' | 'lich') => (src === 'gua' ? L('theo quẻ', '卦') : L('theo lịch', '历'));
 
-  /** Lời bình trong ngày: chấm điểm + nên/không nên (lời khuyên theo quẻ trước, rồi 宜忌 của lịch) */
-  const dayNote = (() => {
-    if (!today || !gua || !rel || !dayEl) return null;
-    const { a, tr, common } = today;
-    const v = dayVerdict(a, rel.tone);
-    // Việc thường gặp (cưới hỏi, khai trương, xuất hành…) lên trước việc hiếm (săn bắn, đan lưới…)
-    const rank = (x: string) => { const i = common.indexOf(x); return i < 0 ? 999 : i; };
-    const byCommon = (xs: string[]) => [...xs].sort((p, q) => rank(p) - rank(q));
-    const relKey = relation(gua.element, dayEl);
-    const REL_SHORT = {
-      same: { vi: 'đồng hành', zh: '同气' }, dayFeeds: { vi: 'ngày sinh quẻ', zh: '日生卦' },
-      feedsDay: { vi: 'quẻ sinh ngày', zh: '卦生日' }, dayControls: { vi: 'ngày khắc quẻ', zh: '日克卦' },
-      controlsDay: { vi: 'quẻ khắc ngày', zh: '卦克日' },
-    }[relKey];
-    const skip = new Set(['诸事不宜', '馀事勿取', '无']);
-    const advice = TRIGRAM_ADVICE[gua.han];
-    const pick = (x: { vi: string; zh: string }) => (zh ? x.zh : x.vi);
-    const doList = [...advice.do.map(pick), ...byCommon(a.yi.filter(x => !skip.has(x))).slice(0, 5).map(x => tr('yiji', x, locale))];
-    const avoidList = [
-      ...(a.yi.includes('诸事不宜') ? [tr('yiji', '诸事不宜', locale)] : []),
-      ...advice.avoid.map(pick),
-      ...byCommon(a.ji.filter(x => !skip.has(x))).slice(0, 5).map(x => tr('yiji', x, locale)),
-    ];
-    const goodHours = a.hours.filter(h => h.type === '黄道').map(h => `${term(h.zhi)} ${h.start.slice(0, 2)}–${String((Number(h.end.slice(0, 2)) + 1) % 24).padStart(2, '0')}h`);
-    const why = zh
-      ? `${a.tianShenType}日（${a.tianShen}）· ${a.xiu}宿${a.xiuLuck} · ${REL_SHORT.zh}`
-      : `Ngày ${tr('luck', a.tianShenType, locale).toLowerCase()} (${tr('shensha', a.tianShen, locale)}) · sao ${tr('xiu', a.xiu, locale)} ${tr('luck', a.xiuLuck, locale).toLowerCase()} · ${REL_SHORT.vi}`;
-    return { v, doList, avoidList, goodHours, why };
-  })();
+  const dayNote = useMemo(() => {
+    if (!almanac || !day || !gua || !dayEl) return null;
+    return buildDayNote({
+      day: almanac.get(day.y, day.m, day.d), trigram: gua, dayElement: dayEl, zh,
+      tr: (table, name) => almanac.tr(table, name, locale), branch: term, common: almanac.common,
+    });
+  }, [almanac, day, gua, dayEl, zh, locale, term]);
 
   return (
     <div className="fc-root">
@@ -485,25 +469,25 @@ export default function FortuneCompass() {
                     <div className="fc-day">
                       <div className="fc-day-head">
                         <span className="fc-day-title">{L('Lời bình hôm nay', '今日断语')}</span>
-                        <span className={`fc-verdict fc-v-${dayNote.v.level}`}>
-                          {zh ? DAY_LEVEL_TEXT[dayNote.v.level].zh : DAY_LEVEL_TEXT[dayNote.v.level].vi}
+                        <span className={`fc-verdict fc-v-${dayNote.verdict.level}`}>
+                          {zh ? DAY_LEVEL_TEXT[dayNote.verdict.level].zh : DAY_LEVEL_TEXT[dayNote.verdict.level].vi}
                         </span>
                       </div>
                       <p className="fc-day-why">{dayNote.why}</p>
                       <p className="fc-day-rule">
                         {L(
-                          'Cách chấm: hoàng đạo +1 / hắc đạo −1 · sao tốt +1 / xấu −1 · ngày sinh hoặc đồng hành với quẻ +1, ngày khắc quẻ −1. Ngày «mọi việc không nên» tối đa là Hơi xấu. Nên / kiêng lấy từ lịch vạn niên.',
-                          '评分：黄道 +1／黑道 −1 · 宿吉 +1／凶 −1 · 日生卦或同气 +1、日克卦 −1；诸事不宜之日最多「小凶」。宜忌取自黄历。',
+                          'Cách chấm: hoàng đạo +1 / hắc đạo −1 · sao tốt +1 / xấu −1 · ngày sinh hoặc đồng hành với quẻ +1, ngày khắc quẻ −1. Ngày «mọi việc không nên» tối đa là Hơi xấu. Dòng «theo lịch» lấy từ lịch vạn niên, dòng «theo quẻ» là lời khuyên riêng của quẻ, nên hai nguồn có lúc nói khác nhau.',
+                          '评分：黄道 +1／黑道 −1 · 宿吉 +1／凶 −1 · 日生卦或同气 +1、日克卦 −1；诸事不宜之日最多「小凶」。「历」取自黄历，「卦」为本卦建议，两者偶有出入。',
                         )}
                       </p>
                       <div className="fc-todo">
                         <div>
                           <div className="fc-todo-h fc-todo-do">✓ {L('Nên làm', '宜')}</div>
-                          <ul>{dayNote.doList.map(x => <li key={x}>{x}</li>)}</ul>
+                          <ul>{dayNote.doList.map(x => <li key={x.text}>{x.text} <span className="fc-src">{srcLabel(x.src)}</span></li>)}</ul>
                         </div>
                         <div>
                           <div className="fc-todo-h fc-todo-avoid">✕ {L('Không nên', '忌')}</div>
-                          <ul>{dayNote.avoidList.map(x => <li key={x}>{x}</li>)}</ul>
+                          <ul>{dayNote.avoidList.map(x => <li key={x.text}>{x.text} <span className="fc-src">{srcLabel(x.src)}</span></li>)}</ul>
                         </div>
                       </div>
                       {dayNote.goodHours.length > 0 && (
@@ -650,6 +634,7 @@ const CSS = `
 .fc-todo-do { color: #8fd6a2; }
 .fc-todo-avoid { color: #f19a88; }
 .fc-todo ul { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.65; color: #eadfc4; }
+.fc-src { font-size: 10px; color: rgba(233,226,207,0.45); white-space: nowrap; }
 .fc-hours { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: rgba(233,226,207,0.75); }
 .fc-hours span { color: #f6dc94; font-weight: 600; }
 .fc-dl { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 6px 12px; margin: 0 0 14px; font-size: 12.5px; }

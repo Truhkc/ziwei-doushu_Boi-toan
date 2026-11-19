@@ -4,8 +4,10 @@
  */
 import assert from 'node:assert/strict';
 import { Solar } from 'lunar-javascript';
+import { viAlmanac } from '../../lib/almanac/terms-vi';
+import { COMMON_ACTIVITIES } from '../../lib/almanac/day';
 import {
-  MOUNTAINS, STEMS, TRIGRAMS, TRIGRAM_ADVICE, dayStemIndex, dayVerdict, mountainAt, normalizeAngle, relation,
+  MOUNTAINS, STEMS, TRIGRAMS, TRIGRAM_ADVICE, buildDayNote, dayStemIndex, dayVerdict, mountainAt, normalizeAngle, relation,
 } from '../../lib/compass/data';
 
 // 24 sơn, cách nhau 15°, mỗi quái quản đúng 3 sơn liền nhau
@@ -73,4 +75,37 @@ console.log('fortune-compass: OK');
   assert.equal(dayVerdict(bd, 'care').level, 'bad');
   assert.equal(dayVerdict({ ...hd, yi: ['诸事不宜'] }, 'good').level, 'poor');
   console.log('fortune-compass verdict: OK');
+}
+
+// buildDayNote: ngày «nên Khai trương» gặp quẻ Cấn (khuyên «Khởi sự việc mới» là không nên) —
+// hai nguồn nói khác nhau nên mỗi dòng phải mang nhãn nguồn của nó.
+{
+  const can = TRIGRAMS.find(t => t.han === '艮')!;
+  const hours = [
+    { zhi: '子', ganZhi: '甲子', start: '23:00', end: '00:59', type: '黄道', luck: '吉' },
+    { zhi: '丑', ganZhi: '乙丑', start: '01:00', end: '02:59', type: '黑道', luck: '凶' },
+    { zhi: '亥', ganZhi: '乙亥', start: '21:00', end: '22:59', type: '黄道', luck: '吉' },
+  ];
+  const note = buildDayNote({
+    day: { tianShenType: '黄道', tianShen: '玉堂', xiu: '角', xiuLuck: '吉', yi: ['结网', '开市', '无', '嫁娶'], ji: ['安葬'], hours },
+    trigram: can, dayElement: '火', zh: false,
+    tr: (table, name) => viAlmanac(table, name, 'vi'), branch: z => ({ 子: 'Tý', 亥: 'Hợi' } as Record<string, string>)[z] ?? z,
+    common: COMMON_ACTIVITIES,
+  });
+  assert.equal(note.verdict.level, 'great'); // hoàng đạo + sao tốt + Hoả sinh Thổ
+  assert.ok(note.why.endsWith('ngày sinh quẻ'), note.why);
+  // Lời khuyên quẻ trước, rồi lịch; việc hay gặp (cưới hỏi, khai trương) trước việc hiếm (đan lưới); bỏ «无»
+  assert.deepEqual(note.doList.map(x => `${x.src}:${x.text}`), [
+    'gua:Hoàn tất việc dở dang', 'gua:Nghỉ ngơi, tích sức', 'lich:Cưới hỏi', 'lich:Khai trương', 'lich:Đan lưới',
+  ]);
+  assert.ok(note.avoidList.some(x => x.src === 'gua' && x.text === 'Khởi sự việc mới'));
+  assert.deepEqual(note.goodHours, ['Tý 23–01h', 'Hợi 21–23h']);
+  const bad = buildDayNote({
+    day: { tianShenType: '黄道', tianShen: '玉堂', xiu: '角', xiuLuck: '吉', yi: ['诸事不宜'], ji: [], hours: [] },
+    trigram: can, dayElement: '火', zh: true, tr: (_t, n) => n, branch: z => z, common: COMMON_ACTIVITIES,
+  });
+  assert.equal(bad.verdict.level, 'poor');
+  assert.deepEqual(bad.doList.map(x => x.src), ['gua', 'gua']); // «诸事不宜» không lọt vào «nên làm»
+  assert.deepEqual(bad.avoidList[0], { text: '诸事不宜', src: 'lich' });
+  console.log('fortune-compass day note: OK');
 }

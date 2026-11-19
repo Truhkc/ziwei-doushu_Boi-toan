@@ -9,6 +9,8 @@
  * Thuộc tính quái theo 《说卦传》 (Thuyết quái truyện) và số Lạc Thư.
  */
 
+import type { DayAlmanac } from '@/lib/almanac/day';
+
 export type Element = '金' | '木' | '水' | '火' | '土';
 type Text = { vi: string; zh: string };
 
@@ -170,29 +172,34 @@ export function relation(trigram: Element, day: Element): Relation {
   return 'controlsDay';
 }
 
-export const RELATION_TEXT: Record<Relation, Text & { tone: 'good' | 'ok' | 'care' }> = {
+export const RELATION_TEXT: Record<Relation, Text & { tone: 'good' | 'ok' | 'care'; short: Text }> = {
   same: {
     tone: 'good',
+    short: { vi: 'đồng hành', zh: '同气' },
     vi: 'Đồng hành với ngày — khí thế vững, hợp theo đuổi việc đã định.',
     zh: '与日同气，势稳，宜按既定方向推进。',
   },
   dayFeeds: {
     tone: 'good',
+    short: { vi: 'ngày sinh quẻ', zh: '日生卦' },
     vi: 'Ngày sinh quái — được trợ lực, việc dễ thuận, quý nhân dễ gặp.',
     zh: '日生卦，得助力，事易顺，易遇贵人。',
   },
   feedsDay: {
     tone: 'ok',
+    short: { vi: 'quẻ sinh ngày', zh: '卦生日' },
     vi: 'Quái sinh ngày — sức mình cho đi; hợp giúp người, kém hợp tranh giành.',
     zh: '卦生日，耗己助人；宜付出，不宜争夺。',
   },
   dayControls: {
     tone: 'care',
+    short: { vi: 'ngày khắc quẻ', zh: '日克卦' },
     vi: 'Ngày khắc quái — dễ gặp cản trở; nên giữ thế thủ, làm chắc từng bước.',
     zh: '日克卦，易遇阻碍；宜守不宜攻，稳扎稳打。',
   },
   controlsDay: {
     tone: 'ok',
+    short: { vi: 'quẻ khắc ngày', zh: '卦克日' },
     vi: 'Quái khắc ngày — bạn nắm thế chủ động, nhưng tránh quá cứng rắn.',
     zh: '卦克日，主动在我，但忌过刚。',
   },
@@ -261,3 +268,53 @@ export function dayVerdict(
   const level: DayLevel = score >= 3 ? 'great' : score >= 1 ? 'good' : score === 0 ? 'fair' : score === -1 ? 'poor' : 'bad';
   return { score, level };
 }
+
+export interface NoteItem {
+  text: string;
+  /** Từ đâu ra: lời khuyên theo quẻ, hay 宜忌 của lịch ngày — hiện cạnh từng dòng để hai nguồn không trông như tự mâu thuẫn */
+  src: 'gua' | 'lich';
+}
+
+/**
+ * Ghép «Lời bình hôm nay» cho quẻ vừa quay: chấm ngày, lý do, nên / không nên, giờ tốt.
+ * Hàm thuần: bảng dịch và danh sách việc thường gặp truyền vào, để trang chủ không phải nạp sẵn
+ * thư viện lịch âm (component tải chúng sau khi trang mở).
+ */
+export function buildDayNote(input: {
+  day: Pick<DayAlmanac, 'tianShenType' | 'tianShen' | 'xiu' | 'xiuLuck' | 'yi' | 'ji' | 'hours'>;
+  trigram: Trigram;
+  dayElement: Element;
+  zh: boolean;
+  /** viAlmanac(table, name, locale) đã gắn sẵn ngôn ngữ */
+  tr: (table: 'yiji' | 'luck' | 'shensha' | 'xiu', name: string) => string;
+  /** Tên địa chi theo ngôn ngữ (子 → Tý) */
+  branch: (zhi: string) => string;
+  /** Việc hay gặp, xếp lên trước (COMMON_ACTIVITIES) */
+  common: readonly string[];
+}) {
+  const { day: a, trigram, dayElement, zh, tr, branch, common } = input;
+  const rel = RELATION_TEXT[relation(trigram.element, dayElement)];
+  const verdict = dayVerdict(a, rel.tone);
+  const rank = (x: string) => { const i = common.indexOf(x); return i < 0 ? 999 : i; };
+  const fromAlmanac = (xs: string[]): NoteItem[] =>
+    xs.filter(x => !NOTE_SKIP.has(x)).sort((p, q) => rank(p) - rank(q)).slice(0, 5).map(x => ({ text: tr('yiji', x), src: 'lich' }));
+  const fromGua = (xs: Text[]): NoteItem[] => xs.map(x => ({ text: zh ? x.zh : x.vi, src: 'gua' }));
+  const advice = TRIGRAM_ADVICE[trigram.han];
+  return {
+    verdict,
+    why: zh
+      ? `${a.tianShenType}日（${a.tianShen}）· ${a.xiu}宿${a.xiuLuck} · ${rel.short.zh}`
+      : `Ngày ${tr('luck', a.tianShenType).toLowerCase()} (${tr('shensha', a.tianShen)}) · sao ${tr('xiu', a.xiu)} ${tr('luck', a.xiuLuck).toLowerCase()} · ${rel.short.vi}`,
+    doList: [...fromGua(advice.do), ...fromAlmanac(a.yi)],
+    avoidList: [
+      ...(a.yi.includes('诸事不宜') ? [{ text: tr('yiji', '诸事不宜'), src: 'lich' as const }] : []),
+      ...fromGua(advice.avoid),
+      ...fromAlmanac(a.ji),
+    ],
+    // 子 23:00–00:59 → "Tý 23–01h"
+    goodHours: a.hours.filter(h => h.type === '黄道')
+      .map(h => `${branch(h.zhi)} ${h.start.slice(0, 2)}–${String((Number(h.end.slice(0, 2)) + 1) % 24).padStart(2, '0')}h`),
+  };
+}
+
+const NOTE_SKIP = new Set(['诸事不宜', '馀事勿取', '无']);
