@@ -44,8 +44,20 @@ export interface NewChartView {
   role?: string | null;
 }
 
+/**
+ * Chuỗi kết nối Postgres.
+ *
+ * Đọc cả DATABASE_URL lẫn POSTGRES_URL vì tuỳ cách tạo mà Vercel đặt tên
+ * khác nhau: tích hợp Neon thường đặt DATABASE_URL, Vercel Postgres cũ đặt
+ * POSTGRES_URL. Chấp nhận cả hai thì tạo DB bằng đường nào cũng chạy, người
+ * dùng khỏi phải đoán đúng tên biến.
+ */
+function connString(): string | undefined {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL;
+}
+
 export function isStoreConfigured(): boolean {
-  return !!process.env.DATABASE_URL;
+  return !!connString();
 }
 
 /**
@@ -66,7 +78,7 @@ const g = globalThis as unknown as { __chartViewPool?: Pool };
  * cung cấp không phải lúc nào cũng nằm trong kho CA mặc định).
  */
 function sslOption(): false | { rejectUnauthorized: boolean } {
-  const url = process.env.DATABASE_URL || '';
+  const url = connString() || '';
   if (/sslmode=disable/.test(url)) return false;
   if (/@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url)) return false;
   return { rejectUnauthorized: false };
@@ -75,7 +87,7 @@ function sslOption(): false | { rejectUnauthorized: boolean } {
 function pool(): Pool {
   if (!g.__chartViewPool) {
     g.__chartViewPool = new Pool({
-      connectionString: process.env.DATABASE_URL,
+      connectionString: connString(),
       ssl: sslOption(),
       max: 3,
     });
