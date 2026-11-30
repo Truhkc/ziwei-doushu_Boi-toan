@@ -28,6 +28,23 @@ const pageFiles = execFileSync('git', ['ls-files', 'app/**/page.tsx', 'app/page.
 
 check(pageFiles.length > 5, `không tìm thấy page.tsx nào (${pageFiles.length})`);
 
+/**
+ * Trang có noindex thì KHÔNG cần canonical riêng: nó đã bảo Google đừng lập
+ * chỉ mục, nên chuyện thừa hưởng canonical '/' không còn ý nghĩa. Xét cả
+ * chính trang lẫn mọi layout.tsx trên đường từ app/ xuống — ví dụ /admin đặt
+ * noindex ở app/admin/layout.tsx, áp cho cả /admin/login bên dưới.
+ */
+function isNoindex(pageFile: string): boolean {
+  const parts = pageFile.replace(/\/page\.tsx$/, '').split('/'); // ['app','admin','login']
+  for (let i = parts.length; i >= 1; i--) {
+    const dir = parts.slice(0, i).join('/');
+    for (const f of [`${dir}/page.tsx`, `${dir}/layout.tsx`]) {
+      if (existsSync(f) && /index\s*:\s*false/.test(readFileSync(f, 'utf8'))) return true;
+    }
+  }
+  return false;
+}
+
 for (const file of pageFiles) {
   if (!existsSync(file)) continue;
   const src = readFileSync(file, 'utf8');
@@ -37,6 +54,9 @@ for (const file of pageFiles) {
 
   // Trang chủ lấy canonical từ layout gốc, đó là đúng chỗ của nó
   if (route === '/') continue;
+
+  // Trang noindex (khu quản trị...) không cần canonical
+  if (isNoindex(file)) continue;
 
   const isClient = src.split('\n', 1)[0].includes('use client');
   const declaresOwn = /alternates\s*:\s*\{[^}]*canonical/.test(src);

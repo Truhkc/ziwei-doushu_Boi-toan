@@ -16,8 +16,31 @@ export default function PrivacyPage() {
         <span style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em' }}>紫微命盘</span>
       </header>
       <main style={{ maxWidth: 800, margin: '0 auto', padding: '60px 24px 80px', color: 'var(--tx-1)', lineHeight: 1.8 }}>
-        <h1 style={{ fontSize: 28, fontWeight: 600, marginBottom: 8 }}>隐私政策</h1>
-        <p style={{ fontSize: 12, color: 'var(--tx-3)', marginBottom: 32 }}>最后更新：2026年4月</p>
+        <h1 style={{ fontSize: 28, fontWeight: 600, marginBottom: 8 }}>隐私政策 · Chính sách riêng tư</h1>
+        <p style={{ fontSize: 12, color: 'var(--tx-3)', marginBottom: 24 }}>最后更新：2026年4月</p>
+
+        {/* Nêu rõ bằng tiếng Việt việc lưu thông tin lập lá số. Phần còn lại
+            của trang này vẫn là tiếng Trung (thuộc việc Việt hoá chưa xong),
+            nên đặt đoạn tiếng Việt lên đầu để người đọc Việt thấy ngay. Đây là
+            dòng công bố tối thiểu để việc ghi sổ ở khu quản trị không phải là
+            thu thập lén. */}
+        <div
+          style={{
+            background: 'var(--ac-bg)',
+            border: '1px solid var(--ac-bdr)',
+            borderRadius: 12,
+            padding: '16px 18px',
+            marginBottom: 32,
+            fontSize: 13.5,
+            lineHeight: 1.75,
+          }}
+        >
+          <strong style={{ color: 'var(--tx-0)' }}>Về thông tin lập lá số.</strong>{' '}
+          Khi bạn nhập ngày giờ sinh, nơi sinh và tên (nếu có) để lập lá số, những thông tin này
+          được lưu lại nhằm phục vụ và cải thiện dịch vụ. Chúng tôi chỉ lưu đúng những gì bạn tự
+          nhập cùng thời điểm lập, không thu thập địa chỉ IP hay dấu vết thiết bị. Nếu muốn xoá dữ
+          liệu của mình, bạn liên hệ với chúng tôi.
+        </div>
 
       <h2 style={{ fontSize: 18, marginTop: 32, marginBottom: 12 }}>1. 我们收集的信息</h2>
       <p>为提供紫微命盘排盘与解读服务，我们可能收集以下信息：</p>
