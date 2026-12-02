@@ -35,8 +35,10 @@ export default function ChartPage() {
 
   // ── 未起盘：展示出生信息表单 ──
   if (!chart) {
+    // Đệm đáy 104px để nút nổi (cá / trăng / ngôn ngữ) ở góc dưới phải
+    // không che mất hàng cuối của form (nút giới tính, nút lập lá số).
     return (
-      <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px' }}>
+      <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px 104px' }}>
         <h1 style={{ fontSize: 28, fontWeight: 700, marginBottom: 8 }}>{t('chart.title')}</h1>
         <p style={{ color: '#888', marginBottom: 32, fontSize: 14, lineHeight: 1.7 }}>
           {t('chart.subtitle')}

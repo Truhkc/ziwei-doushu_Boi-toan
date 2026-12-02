@@ -92,7 +92,9 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
   const sanFangSet = sanFangBranches ? new Set(sanFangBranches) : null;
 
   return (
-    <div className="w-full select-none">
+    // Đệm đáy để hàng chú thích tứ hoá không bị nút nổi góc dưới phải che,
+    // nhất là trên điện thoại khi mọi thứ xếp dọc.
+    <div className="w-full select-none pb-20 sm:pb-6">
       {/* 时间导航轴 */}
       <TimeNav
         chart={chart}

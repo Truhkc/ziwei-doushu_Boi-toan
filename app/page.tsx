@@ -722,26 +722,30 @@ export default function HomePage() {
           style={{ color: c.goldSolid }}>
           {t('home.nav.brand')}
         </div>
+        {/* Hai link phụ chỉ hiện từ màn hình sm trở lên — trên điện thoại chúng
+            làm tràn thanh nav và cắt mất chính nút CTA. Trên mobile người dùng
+            vẫn tới được /lich, /heming qua các thẻ "Khu vực của trang" bên dưới.
+            Nút CTA luôn hiện, và là viên nút vàng rõ ràng thay vì chữ trơn. */}
         <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
           <button
             onClick={() => router.push('/lich')}
-            className="nav-link text-[11px] sm:text-xs px-1 py-1 tracking-[0.18em]"
+            className="nav-link hidden sm:inline-flex text-xs px-1 py-1 tracking-[0.18em]"
             style={{ color: c.textMuted, ['--nav-rule' as string]: c.navBorder }}>
             {t('home.nav.lich')}
           </button>
-          <span className="mx-1 sm:mx-2 text-[10px]" style={{ color: c.navBorder }}>·</span>
+          <span className="hidden sm:inline mx-1 sm:mx-2 text-[10px]" style={{ color: c.navBorder }}>·</span>
           <button
             onClick={() => router.push('/heming')}
-            className="nav-link text-[11px] sm:text-xs px-1 py-1 tracking-[0.18em]"
+            className="nav-link hidden sm:inline-flex text-xs px-1 py-1 tracking-[0.18em]"
             style={{ color: c.textMuted, ['--nav-rule' as string]: c.navBorder }}>
             {t('home.nav.heming')}
           </button>
-          <span className="mx-1 sm:mx-2 text-[10px]" style={{ color: c.navBorder }}>·</span>
           <button
             onClick={() => router.push('/chart')}
-            className="nav-link text-[11px] sm:text-xs px-1 py-1 tracking-[0.18em]"
-            style={{ color: c.goldSolid, ['--nav-rule' as string]: c.goldLine }}>
+            className="inline-flex items-center gap-1 text-[11px] sm:text-xs tracking-[0.14em] rounded-full px-3.5 py-1.5 sm:ml-2 transition-colors duration-300"
+            style={{ color: c.ctaText, background: c.goldSolid }}>
             {t('home.cta')}
+            <span aria-hidden style={{ fontSize: '0.9em' }}>›</span>
           </button>
         </div>
       </nav>
@@ -811,31 +815,56 @@ export default function HomePage() {
                   {STARS.map(st => term(st.name)).join('  ·  ')}
                 </motion.p>
 
-                {/* Lời mời: chữ cùng một nét bút gạch dưới, không phải viên thuốc */}
-                <motion.button
+                {/* Lời mời hành động — nút chính của cả trang.
+                    Trước đây chỉ là chữ gạch chân bút lông, quá chìm nên khách
+                    lần đầu không nhận ra đây là chỗ bắt đầu. Giờ là nút vàng đặc,
+                    cao ≥ 48px cho dễ chạm trên điện thoại, vẫn giữ nét bút loang
+                    phía dưới làm chất thuỷ mặc. */}
+                <motion.div
                   initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.8 }}
-                  onClick={() => router.push('/chart')}
-                  className="brush-cta ink-title group relative inline-block pb-2 mt-2"
-                  style={{ color: c.goldSolid, fontSize: '19px', letterSpacing: '0.2em' }}
+                  className="relative inline-block mt-2"
                 >
-                  {t('home.cta')}
+                  <button
+                    onClick={() => router.push('/chart')}
+                    className="ink-title group inline-flex items-center gap-2.5 rounded-full transition-transform duration-300 hover:-translate-y-0.5"
+                    style={{
+                      color: c.ctaText,
+                      background: c.goldSolid,
+                      fontSize: '17px',
+                      letterSpacing: '0.12em',
+                      padding: '13px 30px',
+                      boxShadow: theme === 'dark'
+                        ? '0 6px 24px rgba(226,195,121,0.28)'
+                        : '0 6px 20px rgba(122,95,46,0.25)',
+                    }}
+                  >
+                    {t('home.cta')}
+                    <span
+                      aria-hidden
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      style={{ fontSize: '1.05em' }}
+                    >
+                      ›
+                    </span>
+                  </button>
+                  {/* Nét bút loang dưới nút, giữ lại chất thuỷ mặc */}
                   <svg
-                    className="brush-stroke absolute left-0 w-full"
-                    style={{ bottom: -4, height: 10, overflow: 'visible' }}
-                    viewBox="0 0 200 10"
+                    className="absolute left-5 right-5 pointer-events-none"
+                    style={{ bottom: -9, height: 9, width: 'auto', overflow: 'visible', opacity: 0.6 }}
+                    viewBox="0 0 200 9"
                     preserveAspectRatio="none"
                     aria-hidden
                   >
                     <path
-                      d="M2,7 C34,3.4 62,8.2 96,5.2 C132,2 164,7.4 198,4"
+                      d="M2,6 C34,2.6 62,7.4 96,4.4 C132,1.4 164,6.6 198,3.4"
                       fill="none"
                       stroke={c.goldSolid}
-                      strokeWidth="2.6"
+                      strokeWidth="2.2"
                       strokeLinecap="round"
                     />
                   </svg>
-                </motion.button>
+                </motion.div>
               </div>
 
               {/* ── Lạc khoản dọc, treo ngay cạnh tiêu đề như trên tranh ── */}
