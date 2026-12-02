@@ -39,10 +39,13 @@ export default function ChartPage() {
     // không che mất hàng cuối của form (nút giới tính, nút lập lá số).
     return (
       <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px 104px' }}>
-        <h1 style={{ fontSize: 28, fontWeight: 700, marginBottom: 8 }}>{t('chart.title')}</h1>
-        <p style={{ color: '#888', marginBottom: 32, fontSize: 14, lineHeight: 1.7 }}>
+        <h1 className="ink-title gold-lit" style={{ fontSize: 30, fontWeight: 600, marginBottom: 10, letterSpacing: '0.02em' }}>
+          {t('chart.title')}
+        </h1>
+        <p style={{ color: 'var(--tx-2)', marginBottom: 6, fontSize: 14, lineHeight: 1.7 }}>
           {t('chart.subtitle')}
-          <br />
+        </p>
+        <p style={{ color: 'var(--tx-3)', marginBottom: 32, fontSize: 12.5, lineHeight: 1.65 }}>
           {t('chart.demoNote')}
         </p>
         <BirthForm

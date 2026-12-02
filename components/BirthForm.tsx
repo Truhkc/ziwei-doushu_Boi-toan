@@ -163,22 +163,28 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
   };
 
   // ─── 样式变量 ────────────────────────────────────────────
-  const bg = isDark ? 'rgba(8,16,40,0.85)' : 'rgba(255,255,255,0.92)';
-  const border = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(200,160,60,0.2)';
-  // 暗色模式标签提亮：从 rgba(74,112,144,1) → rgba(180,200,225,0.9)
-  const labelClr = isDark ? 'rgba(180,200,225,0.9)' : 'rgba(120,80,10,0.55)';
-  const inputBg = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,252,240,0.8)';
-  const inputBorder = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(200,160,60,0.25)';
-  // 输入文字提亮：从 #c8d8f0 → #e8eef8
-  const inputClr = isDark ? '#e8eef8' : '#2a1a00';
-  const focusBorder = isDark ? 'rgba(212,168,67,0.5)' : 'rgba(180,120,20,0.5)';
-  const errorClr = isDark ? '#f87171' : '#dc2626';
-  const panelBg = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,250,235,0.7)';
-  const panelBorder = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(200,160,60,0.2)';
-  const goldText = isDark ? '#d4a843' : '#7a5008';
-  const summaryBg = isDark ? 'rgba(37,99,235,0.12)' : 'rgba(37,99,235,0.07)';
-  const summaryBorder = isDark ? 'rgba(37,99,235,0.35)' : 'rgba(37,99,235,0.25)';
-  const summaryClr = isDark ? 'rgba(147,197,253,0.9)' : 'rgba(37,99,235,0.85)';
+  // ── Bảng màu "vàng kim & sương mực" — đồng bộ với trang chủ ──
+  // Trước đây form này là navy xanh + nhấn xanh dương kiểu sci-fi, lạc hẳn
+  // tông giấy/mực-lam vàng kim của trang chủ; bấm "Lập lá số" xong có cảm giác
+  // rơi vào website khác. Nhuộm lại: nền tối ngả lam chàm (không ngả xanh
+  // biển), nhấn vàng kim, chữ phụ ngả lam-xám.
+  const bg = isDark ? 'rgba(13,21,27,0.82)' : 'rgba(251,247,238,0.92)';
+  const border = isDark ? 'rgba(226,195,121,0.2)' : 'rgba(154,123,64,0.22)';
+  const labelClr = isDark ? 'rgba(159,173,182,0.92)' : 'rgba(107,99,86,0.8)';
+  const inputBg = isDark ? 'rgba(243,236,220,0.05)' : 'rgba(255,252,244,0.85)';
+  const inputBorder = isDark ? 'rgba(226,195,121,0.2)' : 'rgba(122,95,46,0.22)';
+  const inputClr = isDark ? '#EDE6D6' : '#221E18';
+  const focusBorder = isDark ? 'rgba(226,195,121,0.55)' : 'rgba(122,95,46,0.5)';
+  const errorClr = isDark ? '#D08A74' : '#A6412E';
+  const panelBg = isDark ? 'rgba(243,236,220,0.035)' : 'rgba(251,247,238,0.7)';
+  const panelBorder = isDark ? 'rgba(226,195,121,0.14)' : 'rgba(122,95,46,0.18)';
+  const goldText = isDark ? '#E2C379' : '#7A5F2E';
+  // Tóm tắt dùng nhấn vàng kim thay vì xanh dương
+  const summaryBg = isDark ? 'rgba(226,195,121,0.1)' : 'rgba(154,123,64,0.08)';
+  const summaryBorder = isDark ? 'rgba(226,195,121,0.3)' : 'rgba(154,123,64,0.28)';
+  const summaryClr = isDark ? 'rgba(226,195,121,0.92)' : 'rgba(122,95,46,0.9)';
+  // Chữ phụ (ghi chú kinh độ, mũi tên canh giờ...) ngả lam-xám cho hợp nền
+  const subtleClr = isDark ? 'rgba(159,173,182,0.8)' : 'rgba(140,110,60,0.5)';
 
   const inputStyle = {
     background: inputBg,
@@ -232,7 +238,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
         {steps.map((done, i) => (
           <motion.div
             key={i}
-            animate={{ background: done ? (isDark ? '#d4a843' : '#b07820') : (isDark ? 'rgba(255,255,255,0.08)' : 'rgba(200,160,60,0.15)') }}
+            animate={{ background: done ? (isDark ? '#E2C379' : '#B88A3C') : (isDark ? 'rgba(243,236,220,0.1)' : 'rgba(154,123,64,0.18)') }}
             transition={{ duration: 0.3 }}
             style={{ flex: 1, height: '2px', borderRadius: '2px' }}
           />
@@ -355,7 +361,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              style={{ fontSize: '10px', color: isDark ? 'rgba(180,210,235,0.85)' : 'rgba(100,70,10,0.5)', marginTop: '5px' }}
+              style={{ fontSize: '10px', color: subtleClr, marginTop: '5px' }}
             >
               {form.city || t('form.cityNone')} · {t('form.longitude')} {form.longitude.toFixed(1)}°E · {t('form.offset')} {offsetMin > 0 ? '+' : ''}{offsetMin} {t('form.minutes')}
             </motion.p>
@@ -365,7 +371,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              style={{ fontSize: '10px', color: isDark ? 'rgba(165,185,210,0.7)' : 'rgba(140,100,20,0.45)', marginTop: '5px' }}
+              style={{ fontSize: '10px', color: subtleClr, marginTop: '5px' }}
             >
               {t('form.trueSolarHint')}
             </motion.p>
@@ -399,12 +405,12 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
           </div>
           {/* 真太阳时结果 */}
           <div style={{ textAlign: 'center', padding: '4px 0' }}>
-            <span style={{ fontSize: '10px', color: isDark ? 'rgba(170,195,220,0.75)' : 'rgba(140,100,20,0.5)' }}>{t('form.trueSolarArrow')}</span>
+            <span style={{ fontSize: '10px', color: subtleClr }}>{t('form.trueSolarArrow')}</span>
             <span style={{ fontSize: '15px', color: goldText, fontWeight: 600, letterSpacing: '0.08em' }}>
               {t('form.shichen', { x: term(SHICHEN_NAMES[branch]) })}
             </span>
             {shichenInfo && (
-              <span style={{ fontSize: '10px', color: isDark ? 'rgba(170,195,220,0.75)' : 'rgba(140,100,20,0.5)', marginLeft: '4px' }}>
+              <span style={{ fontSize: '10px', color: subtleClr, marginLeft: '4px' }}>
                 {t('form.shichenRange', { range: shichenInfo.range })}
               </span>
             )}
@@ -417,7 +423,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             onChange={e => setForm({ ...form, unknownTime: e.target.checked })}
             style={{ width: '14px', height: '14px', borderRadius: '4px', cursor: 'pointer' }}
           />
-          <span style={{ fontSize: '10px', color: isDark ? 'rgba(165,185,210,0.7)' : 'rgba(140,100,20,0.45)' }}>
+          <span style={{ fontSize: '10px', color: subtleClr }}>
             {t('form.unknownTime')}
           </span>
         </label>
@@ -430,7 +436,11 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
           {(['male', 'female'] as const).map(g => {
             const active = form.gender === g;
             const isMale = g === 'male';
-            const accent = isMale ? '37,99,235' : '225,29,72';
+            // Nam = vàng kim, Nữ = chu sa (dấu triện) — hai sắc ấm cùng bảng,
+            // thay cho xanh dương / hồng sen lạc tông.
+            const accent = isMale
+              ? (isDark ? '226,195,121' : '122,95,46')
+              : (isDark ? '200,86,62' : '166,65,46');
             return (
               <motion.button
                 key={g}
@@ -445,7 +455,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
                   fontWeight: 500,
                   border: `1px solid ${active ? `rgba(${accent},0.6)` : inputBorder}`,
                   background: active ? `rgba(${accent},0.08)` : inputBg,
-                  color: active ? `rgba(${accent},0.9)` : (isDark ? 'rgba(190,205,225,0.7)' : 'rgba(100,80,40,0.4)'),
+                  color: active ? `rgba(${accent},0.95)` : (isDark ? 'rgba(159,173,182,0.65)' : 'rgba(107,99,86,0.5)'),
                   transition: 'all 0.2s',
                   cursor: 'pointer',
                 }}
