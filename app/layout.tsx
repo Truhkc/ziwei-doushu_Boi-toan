@@ -27,7 +27,10 @@ import { SITE_URL } from '@/lib/site';
  *      được với title chữ Hán, mà Google cũng khó đoán trang này dành cho ai.
  */
 export const metadata: Metadata = {
-  title: 'Lá số Tử Vi theo hệ Nghê Hải Hạ · Luận giải bằng AI | Gieo Quẻ',
+  // Thương hiệu "Gieo Quẻ" lên đầu để hiện đúng ở Google, nhưng vẫn giữ
+  // "Lá số Tử Vi" ngay sau — nếu để trơn mỗi tên thương hiệu thì mất từ khoá
+  // chính, người tìm "lá số tử vi" sẽ không ra.
+  title: 'Gieo Quẻ · Lá số Tử Vi theo hệ Nghê Hải Hạ',
   description:
     'Lập lá số Tử Vi Đẩu Số miễn phí theo hệ Nghê Hải Hạ: 14 chính tinh, 12 cung, tứ hoá, đại hạn lưu niên. AI luận giải bằng tiếng Việt, kèm kho cổ tịch và lịch ngày hoàng đạo.',
   keywords: [
@@ -40,7 +43,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Lá số Tử Vi theo hệ Nghê Hải Hạ · Luận giải bằng AI',
+    title: 'Gieo Quẻ · Lá số Tử Vi theo hệ Nghê Hải Hạ',
     description:
       'Lập lá số Tử Vi Đẩu Số miễn phí theo hệ Nghê Hải Hạ, AI luận giải bằng tiếng Việt.',
     url: SITE_URL,
