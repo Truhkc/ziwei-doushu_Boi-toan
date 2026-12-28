@@ -79,7 +79,7 @@ const PRESETS: Record<string, Preset> = {
     keyEnv: 'ANTHROPIC_API_KEY',
     baseUrlEnv: 'ANTHROPIC_BASE_URL',
     modelEnv: 'ANTHROPIC_MODEL',
-    defaultModel: 'claude-sonnet-5-5',
+    defaultModel: 'claude-sonnet-5-6',
   },
   openai: {
     kind: 'openai',

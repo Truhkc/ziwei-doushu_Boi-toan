@@ -18,7 +18,7 @@ export interface UserProviderConfig {
 /** Mẫu điền sẵn. Model chỉ là gợi ý — người dùng sửa theo gói của mình. */
 export const USER_PROVIDER_PRESETS: { id: string; label: string; config: Omit<UserProviderConfig, 'apiKey'> }[] = [
   { id: 'shopaikey', label: 'ShopAIKey (Claude)', config: { kind: 'anthropic', baseUrl: 'https://api.shopaikey.com', model: 'claude-sonnet-5-5' } },
-  { id: 'anthropic', label: 'Anthropic', config: { kind: 'anthropic', baseUrl: 'https://api.anthropic.com', model: 'claude-sonnet-5-5' } },
+  { id: 'anthropic', label: 'Anthropic', config: { kind: 'anthropic', baseUrl: 'https://api.anthropic.com', model: 'claude-sonnet-5-6' } },
   { id: 'openai', label: 'OpenAI', config: { kind: 'openai', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o' } },
   { id: 'deepseek', label: 'DeepSeek', config: { kind: 'openai', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' } },
   { id: 'gemini', label: 'Google Gemini', config: { kind: 'openai', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.5-flash' } },

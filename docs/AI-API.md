@@ -93,7 +93,7 @@ DEEPSEEK_API_KEY=sk-xxx
 | 档位 | 必填 | 默认 base_url | 默认 model |
 |---|---|---|---|
 | `deepseek` | `DEEPSEEK_API_KEY` | `https://api.deepseek.com/v1` | `deepseek-chat` |
-| `anthropic` | `ANTHROPIC_API_KEY` | `https://api.anthropic.com` | `claude-sonnet-5-5` |
+| `anthropic` | `ANTHROPIC_API_KEY` | `https://api.anthropic.com` | `claude-sonnet-5-6` |
 | `openai` | `OPENAI_API_KEY` | `https://api.openai.com/v1` | `gpt-4o` |
 | `mimo` | `MIMO_API_KEY` + `MIMO_BASE_URL` + `MIMO_MODEL` | — | — |
 | `ollama` | `AI_MODEL`（**不需要 Key**） | `http://localhost:11434/v1` | — |
