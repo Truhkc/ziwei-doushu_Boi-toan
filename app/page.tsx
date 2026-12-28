@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion';
 import StarField from '@/components/StarField';
 import InkMountains from '@/components/InkMountains';
+import FortuneCompass from '@/components/FortuneCompass';
 import { useTheme, type Theme } from '@/components/ThemeProvider';
 
 // ─── 滚动入场 wrapper ────────────────────────────────────
@@ -197,6 +198,40 @@ const SECTIONS_VI = [
     note: '',
     href: '/library',
   },
+  {
+    // Trang tĩnh gộp từ repo gieo-que (public/kinh-dich.html), không qua router của Next
+    key: 'kinhdich',
+    name: 'Gieo quẻ',
+    en: 'I Ching',
+    desc: 'Gieo quẻ Kinh Dịch · 64 quẻ · hào động',
+    status: 'ready' as const,
+    when: 'Dùng được',
+    icon: '☯',
+    note: '',
+    href: '/kinh-dich.html',
+  },
+  {
+    key: 'bazi',
+    name: 'Bát tự',
+    en: 'Four Pillars',
+    desc: 'Tứ trụ · thập thần · ngũ hành · đại vận · AI luận',
+    status: 'ready' as const,
+    when: 'Dùng được',
+    icon: '☰',
+    note: '',
+    href: '/bat-tu',
+  },
+  {
+    key: 'xemngay',
+    name: 'Xem ngày',
+    en: 'Almanac',
+    desc: 'Hoàng đạo · nên / kiêng · giờ tốt · chọn ngày',
+    status: 'ready' as const,
+    when: 'Dùng được',
+    icon: '◷',
+    note: '',
+    href: '/xem-ngay',
+  },
 ];
 
 const SECTIONS_ZH: typeof SECTIONS_VI = [
@@ -243,6 +278,39 @@ const SECTIONS_ZH: typeof SECTIONS_VI = [
     icon: '⊕',
     note: '',
     href: '/library',
+  },
+  {
+    key: 'kinhdich',
+    name: '易经占卜',
+    en: 'I Ching',
+    desc: '六十四卦 · 动爻',
+    status: 'ready' as const,
+    when: '可用',
+    icon: '☯',
+    note: '',
+    href: '/kinh-dich.html',
+  },
+  {
+    key: 'bazi',
+    name: '八字',
+    en: 'Four Pillars',
+    desc: '四柱 · 十神 · 五行 · 大运 · AI 解读',
+    status: 'ready' as const,
+    when: '可用',
+    icon: '☰',
+    note: '',
+    href: '/bat-tu',
+  },
+  {
+    key: 'xemngay',
+    name: '黄历',
+    en: 'Almanac',
+    desc: '黄道 · 宜忌 · 吉时 · 择日',
+    status: 'ready' as const,
+    when: '可用',
+    icon: '◷',
+    note: '',
+    href: '/xem-ngay',
   },
 ];
 
@@ -985,7 +1053,7 @@ export default function HomePage() {
 
         <div className="max-w-sm lg:max-w-5xl mx-auto relative">
           {/* 横向连接线（仅桌面）*/}
-          <div className="hidden lg:block absolute top-7 left-[12.5%] right-[12.5%] h-0.5"
+          <div className="hidden lg:block absolute top-7 left-[7.14%] right-[7.14%] h-0.5"
             style={{
               background: `linear-gradient(90deg, ${c.goldSolid} 0%, ${c.goldSolid} 25%, ${c.goldLine} 25%)`,
               opacity: 0.6,
@@ -998,7 +1066,7 @@ export default function HomePage() {
               opacity: 0.6,
             }} />
 
-          <div className="flex flex-col gap-5 lg:grid lg:grid-cols-3 lg:gap-4">
+          <div className="flex flex-col gap-5 lg:grid lg:grid-cols-7 lg:gap-3">
             {SECTIONS[locale].map((s, i) => {
               const ready = s.status === 'ready';
               return (
@@ -1062,7 +1130,7 @@ export default function HomePage() {
                       </div>
                     )}
                     {/* 简介 */}
-                    <div className="text-[11px] lg:text-xs leading-relaxed lg:max-w-[200px] mt-0.5 lg:mt-0"
+                    <div className="text-[11px] lg:text-xs leading-relaxed lg:max-w-[160px] mt-0.5 lg:mt-0"
                       style={{ color: c.textSecond }}>
                       {s.desc}
                     </div>
@@ -1321,6 +1389,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ══ La bàn vận mệnh ════════════════════════════════ */}
+      <section id="la-ban" className="relative z-10 px-4 md:px-10 lg:px-14 py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto">
+          <FortuneCompass />
+        </div>
+      </section>
+
       {/* ══ 最终 CTA ══════════════════════════════════════ */}
       <section className="relative z-10 py-40 px-6 text-center" style={{ background: c.altSection }}>
         <FadeIn>
@@ -1367,7 +1442,7 @@ export default function HomePage() {
             style={{ color: c.textMuted, opacity: 0.6 }}>
             Các khu vực của trang
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             {SECTIONS[locale].map(s => {
               const ready = s.status === 'ready';
               return (
