@@ -84,7 +84,7 @@ function sslOption(): false | { rejectUnauthorized: boolean } {
   return { rejectUnauthorized: false };
 }
 
-function pool(): Pool {
+export function pool(): Pool {
   if (!g.__chartViewPool) {
     g.__chartViewPool = new Pool({
       connectionString: connString(),

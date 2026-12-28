@@ -12,6 +12,7 @@ import {
   passwordMatches,
   sessionValue,
 } from '@/lib/admin/auth';
+import { clearLoginTries, countLoginTry } from '@/lib/admin/login-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -33,6 +34,14 @@ export async function POST(req: Request): Promise<Response> {
     );
   }
 
+  const wait = await countLoginTry(req);
+  if (wait > 0) {
+    return NextResponse.json(
+      { ok: false, error: `Thử sai quá nhiều lần. Đợi khoảng ${Math.ceil(wait / 60)} phút rồi thử lại.` },
+      { status: 429, headers: { 'Retry-After': String(wait) } },
+    );
+  }
+
   let password = '';
   try {
     const body = (await req.json()) as { password?: unknown };
@@ -45,6 +54,7 @@ export async function POST(req: Request): Promise<Response> {
     return NextResponse.json({ ok: false, error: 'Sai mật khẩu.' }, { status: 401 });
   }
 
+  await clearLoginTries(req);
   const res = NextResponse.json({ ok: true });
   res.cookies.set(SESSION_COOKIE, sessionValue(), COOKIE_OPTS);
   return res;
