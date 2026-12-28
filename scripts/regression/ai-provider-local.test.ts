@@ -90,6 +90,23 @@ async function main(): Promise<void> {
     srv.close();
   }
 
+  // ── 5) Claude đời mới trả 400 khi có temperature khác mặc định ──
+  const realFetch = globalThis.fetch;
+  let sent: Record<string, unknown> = {};
+  globalThis.fetch = (async (_url: string, init: RequestInit) => {
+    sent = JSON.parse(String(init.body));
+    return new Response('data: {"type":"content_block_delta","delta":{"text":"ok"}}\n\ndata: {"type":"message_stop"}\n\n');
+  }) as typeof fetch;
+  try {
+    assert.equal(await drain(streamChat({
+      provider: { id: 'test', kind: 'anthropic', baseUrl: 'https://api.anthropic.com', apiKey: 'k', model: 'm' },
+      system: 's', messages: [{ role: 'user', content: 'q' }], temperature: 0.6,
+    })), 'ok');
+    assert.ok(!('temperature' in sent));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+
   console.log('[ai-provider-local] máy chủ nội bộ chạy không cần khoá; dịch vụ ngoài vẫn bắt buộc');
 }
 
