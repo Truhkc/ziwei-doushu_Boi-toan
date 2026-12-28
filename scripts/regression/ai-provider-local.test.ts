@@ -105,6 +105,24 @@ async function main(): Promise<void> {
     assert.ok(!('temperature' in sent));
     assert.equal(sent.max_tokens, 4096 + 8000, 'chừa chỗ cho phần suy nghĩ');
     assert.deepEqual(sent.output_config, { effort: 'low' });
+
+    // ── 6) Nhà cung cấp chép lại key trong lỗi: key không được lọt vào Error (Error sẽ bị ghi log) ──
+    const secret = 'sk-test-secret-123';
+    const failWith = async (kind: 'openai' | 'anthropic', apiKey: string, res: Response) => {
+      globalThis.fetch = (async () => res) as typeof fetch;
+      return drain(streamChat({
+        provider: { id: 'test', kind, baseUrl: 'https://x.example', apiKey, model: 'm' },
+        system: 's', messages: [{ role: 'user', content: 'q' }],
+      })).then(() => assert.fail('phải báo lỗi'), (e: Error) => e.message);
+    };
+    for (const kind of ['openai', 'anthropic'] as const) {
+      const event = JSON.stringify({ type: 'error', error: { message: `sai key ${secret}, xem lại` } });
+      for (const res of [new Response(`sai key ${secret}, xem lại`, { status: 401 }), new Response(`data: ${event}\n\n`)]) {
+        const msg = await failWith(kind, secret, res);
+        assert.ok(!msg.includes(secret) && msg.includes('sai key ***, xem lại'), msg);
+      }
+    }
+    assert.ok((await failWith('openai', '', new Response('hỏng', { status: 500 }))).endsWith('hỏng'), 'không có key thì giữ nguyên nội dung');
   } finally {
     globalThis.fetch = realFetch;
   }
