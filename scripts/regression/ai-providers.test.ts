@@ -73,7 +73,9 @@ async function main(): Promise<void> {
       return sse([JSON.stringify({ type: 'content_block_delta', delta: { text: 'ok' } }), JSON.stringify({ type: 'message_stop' })]);
     }) as typeof fetch;
     assert.equal(await collect(streamChatWithFallback([{ ...a, kind: 'anthropic' }], { system: 's', messages: [{ role: 'user', content: 'q' }], temperature: 0.6 })), 'ok');
-    assert.ok(!('temperature' in sent) && sent.max_tokens === 4096);
+    assert.ok(!('temperature' in sent));
+    assert.equal(sent.max_tokens, 4096 + 8000, 'chừa chỗ cho phần suy nghĩ');
+    assert.deepEqual(sent.output_config, { effort: 'low' });
 
     // Đã ra chữ rồi mới đứt → không ghép sang model khác
     calls.length = 0;
