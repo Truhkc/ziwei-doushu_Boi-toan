@@ -66,6 +66,15 @@ async function main(): Promise<void> {
     assert.equal(await collect(streamChatWithFallback([a, b], { system: 's', messages: [{ role: 'user', content: 'q' }] })), 'xin chào');
     assert.deepEqual(calls, ['https://a.example/v1/chat/completions', 'https://b.example/v1/chat/completions']);
 
+    // Claude đời mới trả 400 khi có temperature khác mặc định, kể cả khi route truyền vào
+    let sent: Record<string, unknown> = {};
+    globalThis.fetch = (async (_url: string, init: RequestInit) => {
+      sent = JSON.parse(String(init.body));
+      return sse([JSON.stringify({ type: 'content_block_delta', delta: { text: 'ok' } }), JSON.stringify({ type: 'message_stop' })]);
+    }) as typeof fetch;
+    assert.equal(await collect(streamChatWithFallback([{ ...a, kind: 'anthropic' }], { system: 's', messages: [{ role: 'user', content: 'q' }], temperature: 0.6 })), 'ok');
+    assert.ok(!('temperature' in sent) && sent.max_tokens === 4096);
+
     // Đã ra chữ rồi mới đứt → không ghép sang model khác
     calls.length = 0;
     globalThis.fetch = (async (url: string) => {

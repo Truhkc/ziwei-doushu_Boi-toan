@@ -268,7 +268,7 @@ export async function* streamChat(opts: StreamChatOptions): AsyncGenerator<strin
       body: JSON.stringify({
         model: provider.model,
         max_tokens: maxTokens,
-        temperature,
+        // Không gửi temperature: model Claude đời mới trả 400 nếu nó khác mặc định
         system,
         stream: true,
         messages,
