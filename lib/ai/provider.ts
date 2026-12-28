@@ -221,7 +221,10 @@ export async function* streamChat(opts: StreamChatOptions): AsyncGenerator<strin
       },
       body: JSON.stringify({
         model: provider.model,
-        max_tokens: maxTokens,
+        // Claude suy nghĩ trước khi viết và phần đó cũng tính vào max_tokens: không chừa chỗ thì bài dài ra trống
+        max_tokens: maxTokens + 8000,
+        // shortcut: Claude Haiku/Sonnet 4.5 không nhận effort (400), bỏ dòng này nếu đổi về các model đó
+        output_config: { effort: 'low' },
         // Không gửi temperature: model Claude đời mới trả 400 nếu nó khác mặc định
         system,
         stream: true,

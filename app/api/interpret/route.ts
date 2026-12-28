@@ -23,7 +23,8 @@ import { buildChartContext } from '@/lib/ziwei/chart-context';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 // 流式解读通常 30–60 秒。Vercel 免费档上限 60s，Pro 档可以调到 300。
-export const maxDuration = 60;
+// Bài dài có thể quá 60 s; Vercel Hobby (Fluid compute) cho tối đa 300 s
+export const maxDuration = 300;
 
 /** Câu báo lỗi khi upstream gãy giữa dòng, theo ngôn ngữ giao diện */
 const STREAM_ERROR: Record<'vi' | 'zh', string> = {

@@ -103,6 +103,8 @@ async function main(): Promise<void> {
       system: 's', messages: [{ role: 'user', content: 'q' }], temperature: 0.6,
     })), 'ok');
     assert.ok(!('temperature' in sent));
+    assert.equal(sent.max_tokens, 4096 + 8000, 'chừa chỗ cho phần suy nghĩ');
+    assert.deepEqual(sent.output_config, { effort: 'low' });
   } finally {
     globalThis.fetch = realFetch;
   }
