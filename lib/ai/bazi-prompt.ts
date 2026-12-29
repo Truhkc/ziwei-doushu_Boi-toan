@@ -7,7 +7,7 @@
  * (tính sẵn bằng lunar-javascript, mô hình không phải tự an trụ).
  */
 import 'server-only';
-import { PERSONA } from './persona';
+import { persona } from './persona';
 import { VI_CHANG_SHENG, VI_SHI_SHEN, VI_WUXING } from '@/lib/almanac/terms-vi';
 import { VI_BRANCHES, VI_STEMS } from '@/lib/i18n/terms';
 
@@ -117,7 +117,7 @@ function sections(locale: 'vi' | 'zh'): string {
 export function buildBaziSystem(baziContext: string, locale: 'vi' | 'zh'): string {
   return [
     ROLE,
-    PERSONA,
+    persona(),
     languageRules(locale),
     FORMAT_RULES,
     BOUNDARY_RULES,

@@ -28,7 +28,7 @@ import {
   STAR_IN_FUQI_GU,
 } from '@/lib/ziwei/heming-knowledge';
 import { selectKnowledge } from './knowledge';
-import { PERSONA } from './persona';
+import { persona } from './persona';
 
 const FORMAT_RULES = `
 ## 输出格式（前端渲染器只认这两种标记，其余一律原样显示）
@@ -156,7 +156,7 @@ ${d.text}
 export function buildInterpretSystem(chartContext: string, knowledge: string, dataset?: DatasetReading): string {
   return [
     ROLE,
-    PERSONA,
+    persona(),
     LANGUAGE_RULES,
     FORMAT_RULES,
     BOUNDARY_RULES,
@@ -252,7 +252,7 @@ export function buildHemingKnowledge(chartA: ZiweiChart, chartB: ZiweiChart): st
 export function buildHemingSystem(hemingContext: string, knowledge: string): string {
   return [
     ROLE,
-    PERSONA,
+    persona(),
     LANGUAGE_RULES,
     FORMAT_RULES,
     BOUNDARY_RULES,

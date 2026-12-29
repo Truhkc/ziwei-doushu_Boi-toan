@@ -61,6 +61,11 @@ async function main(): Promise<void> {
   // 5. 出处只从语料来：提示词里每个（《天纪》x y）都真实存在
   const system = buildInterpretSystem(buildChartContext(chart), marriage.text);
   assert.ok(system.includes('先接住心事') && buildHemingSystem('', '').includes('先接住心事'), '算命先生的口吻要进提示词');
+  // 23:30 giờ Việt Nam ngày 28/12 vẫn là 28; sang 00:30 là 29 — máy chủ Vercel chạy giờ UTC
+  const { persona } = await import('../../lib/ai/persona');
+  assert.ok(persona(new Date('2026-12-28T16:30:00Z')).includes('2026-12-28（越南时间），农历丙午年11月20日'));
+  assert.ok(persona(new Date('2026-12-28T17:30:00Z')).includes('2026-12-29'));
+
   const cited = [...system.matchAll(/《天纪》(\d+[上下]) (\d\d:\d\d:\d\d)/g)];
   assert.ok(cited.length >= marriage.entries.length);
   const real = new Set(TIANJI_CORPUS.map(e => `${e.l} ${e.t}`));
