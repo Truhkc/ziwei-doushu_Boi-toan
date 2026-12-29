@@ -429,6 +429,46 @@ html.koi-cursor :disabled {
   .nav-link::after { transition: none; }
 }
 
+/* ═══ Menu chức năng (components/SiteMenu.tsx) và thanh đầu trang con ═══ */
+.site-menu-row { display: none; align-items: center; gap: 20px; }
+.site-menu-row a { padding: 10px 0; font-size: 13px; color: var(--tx-2); text-decoration: none; white-space: nowrap; }
+.site-menu-row a[aria-current] { color: var(--ac); font-weight: 600; }
+.site-menu { position: relative; }
+.site-menu summary {
+  display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--ac-bdr); border-radius: 999px; background: var(--bg-0);
+  color: var(--ac); font-size: 13px; font-weight: 500; cursor: pointer; list-style: none; user-select: none;
+}
+.site-menu summary::-webkit-details-marker { display: none; }
+.site-menu-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); width: 220px; padding: 6px;
+  background: var(--bg-1); border: 1px solid var(--bdr-med); border-radius: 14px; box-shadow: var(--sh-lg);
+}
+.site-menu-panel a {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px;
+  border-radius: 9px; color: var(--tx-0); font-size: 15px; text-decoration: none;
+}
+.site-menu-panel a:hover { background: var(--ac-bg); }
+.site-menu-panel a[aria-current] { color: var(--ac); font-weight: 600; background: var(--ac-bg); }
+.site-menu-icon { width: 20px; text-align: center; color: var(--ac); }
+@media (min-width: 1024px) {
+  .site-menu-row { display: flex; }
+  .site-menu { display: none; }
+}
+
+.subpage-header {
+  position: sticky; top: 0; z-index: 50; height: 56px;
+  display: flex; align-items: center; gap: 14px; padding: 0 16px;
+  background: color-mix(in srgb, var(--bg-0) 90%, transparent);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--bdr);
+}
+.subpage-back { display: flex; align-items: center; gap: 4px; min-height: 40px; font-size: 13px; color: var(--tx-2); text-decoration: none; white-space: nowrap; }
+.subpage-title {
+  flex: 1; min-width: 0; padding-left: 14px; border-left: 1px solid var(--bdr-med);
+  font-size: 13px; color: var(--ac); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
 /* Dấu triện chu sa */
 .ink-seal {
   display: inline-flex;

@@ -4,6 +4,7 @@
 
 import Link from 'next/link';
 import Bi from '@/components/Bi';
+import SubpageHeader from '@/components/SubpageHeader';
 import { notFound } from 'next/navigation';
 import { ALL_BOOKS, getBookBySlug } from '@/lib/classics';
 
@@ -30,18 +31,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
 
   return (
     <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
-      <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.06em', textDecoration: 'none' }}>
-          ← <Bi vi="Cổ tịch" zh="古籍库" />
-        </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.2em' }}>
-          《{book.title}》
-        </div>
-        <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
-          <Bi vi="Trang chủ" zh="首页" /> →
-        </Link>
-      </div>
+      <SubpageHeader title={`《${book.title}》`} back={{ href: '/library', label: <Bi vi="Cổ tịch" zh="古籍库" /> }} />
 
       <div className="max-w-3xl mx-auto px-6 py-12">
         {/* 书名信息 */}

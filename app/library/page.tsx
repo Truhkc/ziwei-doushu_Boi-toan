@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { ALL_BOOKS, TOTAL_PARAGRAPHS } from '@/lib/classics';
 import LibrarySearch from './LibrarySearch';
 import Bi from '@/components/Bi';
+import SubpageHeader from '@/components/SubpageHeader';
 
 export const metadata = {
   // Tên sách giữ nguyên chữ Hán vì đó là nhan đề thật của tác phẩm; phần
@@ -30,18 +31,7 @@ export default function LibraryHomePage() {
   return (
     <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
       {/* 顶栏 */}
-      <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.06em', textDecoration: 'none' }}>
-          ← <Bi vi="Trang chủ" zh="返回首页" />
-        </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.06em' }}>
-          <Bi vi="Cổ tịch" zh="古籍原典库" />
-        </div>
-        <Link href="/chart" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.04em', textDecoration: 'none' }}>
-          <Bi vi="Lập lá số" zh="起盘" /> →
-        </Link>
-      </div>
+      <SubpageHeader title={<Bi vi="Cổ tịch" zh="古籍原典库" />} />
 
       {/* Hero */}
       <div className="text-center px-6 py-10 md:py-16">

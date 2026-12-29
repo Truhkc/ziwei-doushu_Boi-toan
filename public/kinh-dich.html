@@ -343,6 +343,15 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .hm-close-btn:hover{border-color:var(--gold-bd);color:var(--paper-d)}
 
 /* ══════════════ HISTORY PANEL ══════════════ */
+.site-menu{position:fixed;top:1.2rem;left:1.2rem;z-index:101}
+.site-menu summary{display:flex;width:max-content;align-items:center;min-height:42px;padding:0 1rem;border-radius:21px;
+  border:1px solid var(--gold-bd);background:var(--card);color:var(--gold);font-size:.85rem;
+  cursor:pointer;list-style:none;backdrop-filter:blur(8px)}
+.site-menu summary::-webkit-details-marker{display:none}
+.site-menu nav{margin-top:.5rem;width:200px;padding:.4rem;border-radius:14px;border:1px solid var(--gold-bd);background:#0b0818}
+.site-menu a{display:flex;align-items:center;min-height:44px;padding:0 .8rem;border-radius:9px;color:var(--paper-d);font-size:.95rem;text-decoration:none}
+.site-menu a:hover{background:rgba(201,162,39,.12);color:var(--gold)}
+.site-menu a[aria-current]{color:var(--gold)}
 .hist-toggle{position:fixed;top:1.2rem;right:1.2rem;z-index:100;width:42px;height:42px;border-radius:50%;
   border:1px solid var(--gold-bd);background:var(--card);color:var(--gold);font-size:1.2rem;
   cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;
@@ -422,6 +431,20 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 </head>
 <body>
 <canvas id="stars"></canvas>
+<!-- Cùng danh sách với lib/sections.ts; trang tĩnh nên phải chép tay -->
+<details class="site-menu">
+  <summary>☰ Menu</summary>
+  <nav>
+    <a href="/">Trang chủ</a>
+    <a href="/chart">Lá số</a>
+    <a href="/heming">Hợp bàn</a>
+    <a href="/lich">Ngày hoàng đạo</a>
+    <a href="/library">Cổ tịch</a>
+    <a href="/kinh-dich.html" aria-current="page">Gieo quẻ</a>
+    <a href="/bat-tu">Bát tự</a>
+    <a href="/xem-ngay">Xem ngày</a>
+  </nav>
+</details>
 <button class="hist-toggle" onclick="toggleHistory()" title="Lịch sử gieo quẻ">📜<span class="hist-badge" id="histBadge" style="display:none">0</span></button>
 <button class="sound-toggle" id="soundBtn" onclick="toggleSound()" title="Âm thanh">🔇</button>
 <div class="wrap">

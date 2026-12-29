@@ -4,6 +4,7 @@
 
 import Link from 'next/link';
 import Bi from '@/components/Bi';
+import SubpageHeader from '@/components/SubpageHeader';
 import { notFound } from 'next/navigation';
 import { ALL_BOOKS, getChapter } from '@/lib/classics';
 
@@ -36,18 +37,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
 
   return (
     <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
-      <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href={`/library/${book.slug}`} style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.06em', textDecoration: 'none' }}>
-          ← 《{book.title}》
-        </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.15em' }}>
-          {chapter.title}
-        </div>
-        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
-          <Bi vi="Cổ tịch" zh="古籍库" /> →
-        </Link>
-      </div>
+      <SubpageHeader title={chapter.title} back={{ href: `/library/${book.slug}`, label: `《${book.title}》` }} />
 
       <article className="max-w-3xl mx-auto px-6 py-12">
         {/* 标题 */}

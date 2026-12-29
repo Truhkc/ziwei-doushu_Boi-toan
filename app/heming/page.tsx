@@ -169,7 +169,7 @@ export default function HemingPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-0)' }}>
-      <SubpageHeader title={L('Hợp bàn', '合盘分析')} hint={L('Tình cảm · làm ăn · cha mẹ con · bạn bè', '感情 · 合伙 · 亲子 · 朋友')} />
+      <SubpageHeader title={L('Hợp bàn', '合盘分析')} />
 
       {/* 主体 */}
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 16px 80px' }}>

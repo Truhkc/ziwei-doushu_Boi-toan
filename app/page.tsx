@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion';
 import StarField from '@/components/StarField';
 import InkMountains from '@/components/InkMountains';
+import SiteMenu from '@/components/SiteMenu';
+import { SECTIONS } from '@/lib/sections';
 import FortuneCompass from '@/components/FortuneCompass';
 import { useTheme, type Theme } from '@/components/ThemeProvider';
 
@@ -141,124 +143,6 @@ const FEATURES_ZH = [
 ];
 
 const FEATURES: Record<Locale, typeof FEATURES_VI> = { vi: FEATURES_VI, zh: FEATURES_ZH };
-
-/**
- * Các khu vực của trang, dùng cho dải điều hướng ở hero và ở footer.
- *
- * Bản gốc ở đây là lộ trình sản phẩm của dự án thượng nguồn (Thiên Kỷ /
- * Địa Kỷ / Nhân Kỷ, kèm tháng ra mắt). Đó là kế hoạch của họ, không phải
- * của site này, nên thay bằng đúng những route repo này thực sự phục vụ.
- *
- * /knowledge cố tình không có ở đây: trang danh sách chạy được nhưng mọi
- * link chi tiết đều 404, vì STAR_DB trong lib/ziwei/db-analysis.ts là bản
- * giữ chỗ rỗng (thư viện đoán ngữ không thuộc phạm vi mã nguồn mở).
- */
-const SECTIONS_VI = [
-  {
-    key: 'chart',
-    name: 'Lá số',
-    desc: '14 chính tinh · 12 cung · tứ hoá · đại hạn lưu niên',
-    icon: '◉',
-    href: '/chart',
-  },
-  {
-    key: 'heming',
-    name: 'Hợp bàn',
-    desc: 'Đối chiếu hai lá số · song cung Phu Thê và Phúc Đức',
-    icon: '⊙',
-    href: '/heming',
-  },
-  {
-    key: 'lich',
-    name: 'Ngày hoàng đạo',
-    desc: 'La bàn chọn ngày · nên kiêng · chọn ngày theo việc',
-    icon: '☷',
-    href: '/lich',
-  },
-  {
-    key: 'library',
-    name: 'Cổ tịch',
-    desc: 'Toàn Thư · Toàn Tập · Cốt Tuỷ Phú · tìm toàn văn',
-    icon: '⊕',
-    href: '/library',
-  },
-  {
-    // Trang tĩnh gộp từ repo gieo-que (public/kinh-dich.html), không qua router của Next
-    key: 'kinhdich',
-    name: 'Gieo quẻ',
-    desc: 'Gieo quẻ Kinh Dịch · 64 quẻ · hào động',
-    icon: '☯',
-    href: '/kinh-dich.html',
-  },
-  {
-    key: 'bazi',
-    name: 'Bát tự',
-    desc: 'Tứ trụ · thập thần · ngũ hành · đại vận · AI luận',
-    icon: '☰',
-    href: '/bat-tu',
-  },
-  {
-    key: 'xemngay',
-    name: 'Xem ngày',
-    desc: 'Hoàng đạo · nên / kiêng · giờ tốt · chọn ngày',
-    icon: '◷',
-    href: '/xem-ngay',
-  },
-];
-
-const SECTIONS_ZH: typeof SECTIONS_VI = [
-  {
-    key: 'chart',
-    name: '排盘',
-    desc: '14 主星 · 12 宫 · 四化 · 大限流年',
-    icon: '◉',
-    href: '/chart',
-  },
-  {
-    key: 'heming',
-    name: '合盘',
-    desc: '双盘对照 · 夫妻宫与福德宫联参',
-    icon: '⊙',
-    href: '/heming',
-  },
-  {
-    key: 'lich',
-    name: '黄道吉日',
-    desc: '罗盘择日 · 宜忌 · 按事择日',
-    icon: '☷',
-    href: '/lich',
-  },
-  {
-    key: 'library',
-    name: '古籍',
-    desc: '全书 · 全集 · 骨髓赋 · 全文检索',
-    icon: '⊕',
-    href: '/library',
-  },
-  {
-    key: 'kinhdich',
-    name: '易经占卜',
-    desc: '六十四卦 · 动爻',
-    icon: '☯',
-    href: '/kinh-dich.html',
-  },
-  {
-    key: 'bazi',
-    name: '八字',
-    desc: '四柱 · 十神 · 五行 · 大运 · AI 解读',
-    icon: '☰',
-    href: '/bat-tu',
-  },
-  {
-    key: 'xemngay',
-    name: '黄历',
-    desc: '黄道 · 宜忌 · 吉时 · 择日',
-    icon: '◷',
-    href: '/xem-ngay',
-  },
-];
-
-const SECTIONS: Record<Locale, typeof SECTIONS_VI> = { vi: SECTIONS_VI, zh: SECTIONS_ZH };
 
 // ─── 倪海厦核心教义 ──────────────────────────────────────
 const NI_TEACHINGS_VI = [
@@ -726,31 +610,15 @@ export default function HomePage() {
       {/* ── 顶部导航 ── nav 与 hero 同色（c.bgBase），无 blur 无 border，彻底无色差带 */}
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 pt-3 pb-6 gap-2 pointer-events-none [&>*]:pointer-events-auto"
         style={{ background: 'linear-gradient(to bottom, var(--bg-0) 62%, transparent)' }}>
-        <div className="text-[12px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] font-medium transition-colors duration-300 flex-shrink-0"
+        <div className="text-[13px] tracking-[0.06em] sm:tracking-[0.2em] font-semibold whitespace-nowrap transition-colors duration-300 flex-shrink-0"
           style={{ color: c.goldSolid }}>
           {t('home.nav.brand')}
         </div>
-        {/* Hai link phụ chỉ hiện từ màn hình sm trở lên — trên điện thoại chúng
-            làm tràn thanh nav và cắt mất chính nút CTA. Trên mobile người dùng
-            vẫn tới được /lich, /heming qua các thẻ "Khu vực của trang" bên dưới.
-            Nút CTA luôn hiện, và là viên nút vàng rõ ràng thay vì chữ trơn. */}
-        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
-          <button
-            onClick={() => router.push('/lich')}
-            className="nav-link hidden sm:inline-flex text-[13px] px-1 py-2 tracking-[0.06em]"
-            style={{ color: c.textMuted, ['--nav-rule' as string]: c.navBorder }}>
-            {t('home.nav.lich')}
-          </button>
-          <span className="hidden sm:inline mx-1 sm:mx-2 text-[12px]" style={{ color: c.navBorder }}>·</span>
-          <button
-            onClick={() => router.push('/heming')}
-            className="nav-link hidden sm:inline-flex text-[13px] px-1 py-2 tracking-[0.06em]"
-            style={{ color: c.textMuted, ['--nav-rule' as string]: c.navBorder }}>
-            {t('home.nav.heming')}
-          </button>
+        <div className="flex items-center gap-2 lg:gap-5 flex-shrink-0">
+          <SiteMenu />
           <button
             onClick={() => router.push('/chart')}
-            className="inline-flex items-center gap-1 text-[13px] tracking-[0.06em] font-medium rounded-full px-4 min-h-[40px] sm:ml-2 transition-colors duration-300"
+            className="inline-flex items-center gap-1 text-[13px] tracking-[0.06em] font-medium rounded-full px-4 min-h-[40px] whitespace-nowrap transition-colors duration-300"
             style={{ color: c.ctaText, background: c.goldSolid }}>
             {t('home.cta')}
             <span aria-hidden style={{ fontSize: '0.9em' }}>›</span>

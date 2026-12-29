@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import BirthForm from '@/components/BirthForm';
+import SubpageHeader from '@/components/SubpageHeader';
 import { useI18n } from '@/components/LocaleProvider';
 import ChartBoard from '@/components/ChartBoard';
 import InsightPanel from '@/components/InsightPanel';
@@ -23,7 +24,7 @@ import type { BirthInfo, ZiweiChart, Palace, Star } from '@/lib/ziwei/types';
  * 完全开放（见 lib/ziwei/*），可自由二次开发出你自己的界面。
  */
 export default function ChartPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [chart, setChart] = useState<ZiweiChart | null>(null);
   const [selectedPalace, setSelectedPalace] = useState<Palace | null>(null);
   // Bấm vào một ngôi sao → mở bảng chi tiết của nó bên cột phải
@@ -38,6 +39,8 @@ export default function ChartPage() {
     // Đệm đáy 104px để nút nổi (cá / trăng / ngôn ngữ) ở góc dưới phải
     // không che mất hàng cuối của form (nút giới tính, nút lập lá số).
     return (
+      <>
+      <SubpageHeader title={locale === 'zh' ? '排盘' : 'Lập lá số'} />
       <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px 104px', position: 'relative', zIndex: 1 }}>
         {/* Chỉ ở màn nhập liệu: bàn lá số dày chữ, đặt tranh phía sau thì khó đọc */}
         <div className="fixed inset-0 pointer-events-none" style={{ zIndex: -1 }}>
@@ -56,11 +59,14 @@ export default function ChartPage() {
           }}
         />
       </main>
+      </>
     );
   }
 
   // ── 已起盘：命盘 + 解读 ──
   return (
+    <>
+      <SubpageHeader title={locale === 'zh' ? '排盘' : 'Lập lá số'} />
     <main style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px', position: 'relative' }}>
       {/* Nền sao nhấp nháy — canvas cố định, không chắn thao tác (pointer-events: none) */}
       <StarField />
@@ -108,5 +114,6 @@ export default function ChartPage() {
         </div>
       </div>
     </main>
+    </>
   );
 }

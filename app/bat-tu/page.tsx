@@ -103,7 +103,7 @@ export default function BatTuPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-0)' }}>
-      <SubpageHeader title={L('Bát tự · Tứ trụ', '四柱八字')} hint={L('Thập thần · Ngũ hành · Đại vận', '十神 · 五行 · 大运')} />
+      <SubpageHeader title={L('Bát tự · Tứ trụ', '四柱八字')} />
 
       <main className="bt-wrap">
         <div style={{ textAlign: 'center' }}>

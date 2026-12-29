@@ -59,10 +59,7 @@ export default function XemNgayPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-0)' }}>
-      <SubpageHeader
-        title={zh ? '黄历择日' : 'Xem ngày tốt xấu'}
-        hint={zh ? '黄道 · 宜忌 · 吉时' : 'Hoàng đạo · Nên / kiêng · Giờ tốt'}
-      />
+      <SubpageHeader title={zh ? '黄历择日' : 'Xem ngày tốt xấu'} />
       <h1 className="xn-h1">{zh ? '黄历 · 每日宜忌' : 'Xem ngày tốt xấu theo lịch vạn niên'}</h1>
       <p className="xn-intro">
         {zh

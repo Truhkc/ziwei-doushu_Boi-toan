@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import SubpageHeader from '@/components/SubpageHeader';
 import { useTheme } from '@/components/ThemeProvider';
 import { useI18n } from '@/components/LocaleProvider';
 import Luopan from '@/components/Luopan';
@@ -40,7 +40,6 @@ function useColors(dark: boolean) {
 }
 
 export default function LichPage() {
-  const router = useRouter();
   const { theme } = useTheme();
   const { locale } = useI18n();
   const dark = theme === 'dark';
@@ -63,7 +62,7 @@ export default function LichPage() {
   const vn = locale === 'vi';
 
   return (
-    <div style={{ background: 'var(--bg-0)', minHeight: '100vh' }} className="relative overflow-x-hidden">
+    <div style={{ background: 'var(--bg-0)', minHeight: '100vh' }} className="relative overflow-x-clip">
       <div className="hidden md:block absolute inset-x-0 top-0 h-[100svh]">
         <InkMountains opacity={0.6} water={false} />
       </div>
@@ -71,22 +70,7 @@ export default function LichPage() {
         <InkMountains height={360} opacity={0.45} water={false} />
       </div>
 
-      <nav className="relative z-20 flex items-center justify-between px-5 sm:px-8 py-4">
-        <button
-          onClick={() => router.push('/')}
-          className="text-[13px] tracking-[0.06em] min-h-[40px]"
-          style={{ color: c.gold }}
-        >
-          ← {vn ? 'Lá số Tử Vi' : '紫微命盘'}
-        </button>
-        <button
-          onClick={() => setDate(todayYmd())}
-          className="text-[12px] sm:text-xs tracking-[0.18em] px-3 py-1.5 rounded-full"
-          style={{ color: c.gold, border: `1px solid ${c.goldLine}` }}
-        >
-          {vn ? 'Về hôm nay' : '回到今天'}
-        </button>
-      </nav>
+      <SubpageHeader title={vn ? 'Ngày hoàng đạo' : '黄道吉日'} />
 
       <main className="relative z-10 mx-auto w-full max-w-[980px] px-5 sm:px-8 pb-24">
         <header className="pt-6 pb-10 text-center">
@@ -151,6 +135,13 @@ export default function LichPage() {
               style={{ color: c.text, border: `1px solid ${c.cardBord}`, colorScheme: dark ? 'dark' : 'light' }}
             />
           </label>
+        <button
+          onClick={() => setDate(todayYmd())}
+          className="mt-3 text-[13px] px-4 min-h-[36px] rounded-full"
+          style={{ color: c.gold, border: `1px solid ${c.goldLine}` }}
+        >
+          {vn ? 'Về hôm nay' : '回到今天'}
+        </button>
           </div>
         </section>
 
