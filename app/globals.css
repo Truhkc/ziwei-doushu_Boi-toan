@@ -21,12 +21,12 @@
   --tx-0: #14110D;
   --tx-1: #221E18;
   --tx-2: #51493D;
-  --tx-3: #8C8375;
+  --tx-3: #6F675A;
   --tx-inv: #EFE9DC;
   --tx-inv2: rgba(239,233,220,0.65);
 
   /* Nhấn: giả thạch (ochre), trầm hơn vàng kim */
-  --ac:     #9A7B40;
+  --ac:     #7F6230;
   --ac-dim: #6B5428;
   --ac-bg:  rgba(154,123,64,0.08);
   --ac-bdr: rgba(154,123,64,0.24);
@@ -34,7 +34,7 @@
   --seal:   #A6412E;
 
   /* Tứ hoá: theo màu khoáng chất cổ, không dùng màu neon */
-  --lu:   #3F7A58;
+  --lu:   #2F6A49;
   --quan: #33548C;
   --ke:   #8A6B22;
   --ji:   #A6412E;
@@ -58,6 +58,19 @@
      của bức sơn thuỷ bên dưới, nên chữ và cảnh cùng ăn một thứ nắng. */
   --gold-lit: linear-gradient(100deg, #5A4624 0%, #8A6B35 38%, #B08A3C 68%, #85672F 100%);
   --gold-halo: rgba(154,123,64,0.18);
+  --scene-back: url('/art/light-back.webp');
+  --scene-front: url('/art/light-front.webp');
+  --scene-bird: #2B4A66;
+
+  /* Bàn lá số và khung luận giải gọi màu qua bộ tên --t-*; trỏ về bộ chung để theo cả hai nền */
+  --t-bg:      var(--bg-card);
+  --t-card:    var(--t-bg);
+  --t-border:  var(--bdr-med);
+  --t-text:    var(--tx-0);
+  --t-text1:   var(--tx-1);
+  --t-text2:   var(--tx-1);
+  --t-faint:   var(--tx-3);
+  --t-gold:    var(--ac);
 
   /* 圆角 */
   --r-xs:  4px;
@@ -82,7 +95,7 @@
   --tx-0: #EDE6D6;
   --tx-1: #DCD4C2;
   --tx-2: #9FADB6;
-  --tx-3: #65757E;
+  --tx-3: #8798A2;
   --tx-inv: #0A1014;
   --tx-inv2: rgba(10,16,20,0.65);
 
@@ -108,10 +121,14 @@
   --sh-lg: 0 12px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.4);
 
   --bg-card: rgba(243,236,220,0.035);
+  --t-bg:    var(--bg-1);
   --bg-page: #070C11;
 
   --gold-lit: linear-gradient(100deg, #9C7C3E 0%, #E2C379 42%, #FFF0C4 68%, #D4B468 100%);
   --gold-halo: rgba(232,201,122,0.34);
+  --scene-back: url('/art/dark-back.webp');
+  --scene-front: url('/art/dark-front.webp');
+  --scene-bird: #93A9B5;
 }
 
 /* Chữ phủ nhũ: vệt kim quét qua mặt chữ, bên nhận sáng loé lên gần như trắng.
@@ -132,6 +149,16 @@
 
 /* ─── 全局基础 ───────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
+
+/* Viền thấy rõ khi đi bằng bàn phím; !important vì nhiều ô nhập tắt outline ngay trong style */
+:focus-visible { outline: 2px solid var(--ac) !important; outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  /* Dưới 16px thì iPhone tự phóng to cả trang mỗi lần chạm vào ô nhập */
+  input, select, textarea { font-size: 16px !important; }
+  /* Chừa chỗ cuối trang để nút nổi (sáng/tối, ngôn ngữ) không che nội dung cuối */
+  body { padding-bottom: 64px; }
+}
 
 html {
   background: var(--bg-0);
@@ -218,22 +245,6 @@ body > * { position: relative; z-index: 1; }
   opacity: 0.8;
 }
 
-/* Sương vắt ngang sườn viễn sơn — hai dải trôi ngược chiều, rất chậm */
-@keyframes ink-mist-drift {
-  from { transform: translateX(-5%); }
-  to   { transform: translateX(5%); }
-}
-.ink-mist {
-  animation: ink-mist-drift 38s ease-in-out infinite alternate;
-}
-.ink-mist-slow {
-  animation-duration: 61s;
-  animation-direction: alternate-reverse;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ink-mist { animation: none; }
-}
-
 /* ═══ Chuyển cảnh trăng ↔ mặt trời ═════════════════════════
  * Quầng sáng nở ra từ đúng chỗ người dùng bấm rồi tan. Đi sang nền sáng là
  * bình minh (hồng cam), về nền tối là hoàng hôn (chàm tím). Lớp này chỉ để
@@ -278,18 +289,50 @@ body > * { position: relative; z-index: 1; }
   .scene-wipe { display: none; }
 }
 
-/* Gợn sóng trên mặt nước: lan rộng, dẹt dần rồi tan */
-@keyframes ink-ripple-out {
-  0%   { transform: scale(1);  opacity: 0.5; }
-  70%  { opacity: 0.16; }
-  100% { transform: scale(13); opacity: 0; }
+/* ═══ Tranh sơn thuỷ nền (components/InkMountains.tsx) ═════ */
+.ink-scene {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
 }
+.ink-layer {
+  position: absolute;
+  inset: 0 -20px;
+  background: right bottom / cover no-repeat;
+  /* mép trên tan vào nền trang, mép dưới tan vào khối kế tiếp */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 88%, transparent);
+  transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.ink-layer-back  { background-image: var(--scene-back);  transform: translateX(calc(var(--shift, 0) * -5px)); }
+.ink-layer-front { background-image: var(--scene-front); transform: translateX(calc(var(--shift, 0) * -16px)); }
+.ink-birds { position: absolute; left: 52%; top: 13%; width: 150px; overflow: visible; fill: var(--scene-bird); }
+.sky-bird { animation: bird-drift 26s ease-in-out infinite alternate; }
+@keyframes bird-drift { from { transform: translate(-14px, 6px); } to { transform: translate(34px, -10px); } }
+.ink-water { position: absolute; inset: auto 0 0; height: 22%; pointer-events: auto; cursor: pointer; }
 .ink-ripple {
-  transform-box: fill-box;
-  transform-origin: center;
+  position: absolute;
+  width: 14px; height: 5px; margin: -2px 0 0 -7px;
+  border: 1.2px solid var(--ac);
+  border-radius: 50%;
   animation: ink-ripple-out 2.6s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
 }
+@keyframes ink-ripple-out { from { opacity: 0.6; } to { transform: scale(13); opacity: 0; } }
+
+/* Màn hình không đủ rộng: giữ nguyên cả bức, đặt sát đáy, để chữ có khoảng trời phía trên */
+@media (max-aspect-ratio: 7/4) {
+  .ink-scene-full .ink-layer { inset: auto -20px 0; aspect-ratio: 2 / 1; }
+}
+/* Màn hình dọc: phóng vào phần có mặt trời và cây tùng, chiếm nửa dưới */
+@media (orientation: portrait) {
+  .ink-scene-full .ink-layer { inset: auto 0 0; height: 56%; aspect-ratio: auto; background-position: 78% 100%; background-size: auto 100%; }
+  .ink-scene-full .ink-birds { left: 9%; top: 60%; width: 90px; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .sky-bird { animation: none; }
   .ink-ripple { display: none; }
 }
 
@@ -322,55 +365,6 @@ html.koi-cursor input[type="range"] {
 }
 html.koi-cursor :disabled {
   cursor: not-allowed;
-}
-
-/* ═══ Ánh vàng kim ═════════════════════════════════════════
- * Ba chuyển động rất chậm, cộng lại thành cảm giác "cảnh đang thở":
- * cột nắng mờ dần rồi sáng lại, chim bay ngang trời, bụi vàng bay lên.
- * Tất cả đều `pointer-events: none` ở phía SVG, nên không chắn tương tác.
- */
-
-/* Cột nắng: hơi nghiêng qua lại và đổi độ đậm, như nắng xuyên qua mây mỏng */
-@keyframes shaft-breathe {
-  0%, 100% { opacity: 0.42; transform: scaleX(0.94); }
-  50%      { opacity: 1;    transform: scaleX(1.06); }
-}
-.light-shafts > polygon {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: shaft-breathe 17s ease-in-out infinite;
-  mix-blend-mode: screen;
-}
-
-/* Chim: trôi ngang trời, chao lên xuống rồi mất hút ở rìa tranh */
-@keyframes bird-cross {
-  0%   { opacity: 0; transform: translate(-220px, 26px); }
-  12%  { opacity: 0.85; }
-  50%  { transform: translate(180px, -34px); }
-  84%  { opacity: 0.7; }
-  100% { opacity: 0; transform: translate(560px, 10px); }
-}
-.sky-bird {
-  animation: bird-cross 32s linear infinite;
-}
-
-/* Bụi vàng: bay lên, lệch ngang, lóe sáng giữa đường rồi tắt */
-@keyframes mote-rise {
-  0%   { opacity: 0; transform: translate(0, 18px) scale(0.6); }
-  18%  { opacity: 0.9; }
-  55%  { opacity: 0.45; transform: translate(14px, -46px) scale(1.15); }
-  100% { opacity: 0; transform: translate(26px, -104px) scale(0.5); }
-}
-.gold-mote {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mote-rise 14s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .light-shafts > polygon { animation: none; opacity: 0.6; }
-  .sky-bird { animation: none; opacity: 0.7; }
-  .gold-mote { animation: none; opacity: 0.5; }
 }
 
 /* Thiên thể trên nút: trăng khuyết ↔ mặt trời, xoay khi đổi */
@@ -682,6 +676,20 @@ html.koi-cursor :disabled {
   text-shadow: 0 0 12px rgba(232, 212, 160, 0.9), 0 0 28px rgba(194, 160, 90, 0.55);
   animation-play-state: paused;
 }
+
+/* Nền sáng: các màu sao vốn chọn cho nền tối (vàng, xanh nhạt) chìm hẳn vào giấy, nên đổi
+   sang tông đậm. Sao miếu/vượng đậm nhất, sao hãm nhạt nhất, giữ đúng thứ bậc cũ. */
+[data-theme="light"] :is(.star-bright, .star-normal, .star-dim) { text-shadow: none; }
+[data-theme="light"] .star-bright { color: #7A4300; }
+[data-theme="light"] .star-normal { color: #95601A; }
+[data-theme="light"] .star-dim    { color: #7C6A50; }
+[data-theme="light"] :is([class*="text-amber-"]):not(.star-glyph) { color: #8A5A10; }
+[data-theme="light"] [class*="text-sky-"]     { color: #1F6485; }
+[data-theme="light"] [class*="text-blue-"]    { color: var(--quan); }
+[data-theme="light"] [class*="text-emerald-"] { color: #2F6A49; }
+[data-theme="light"] [class*="text-yellow-"]  { color: #7A5C14; }
+[data-theme="light"] [class*="text-red-"]     { color: var(--ji); }
+[data-theme="light"] [class*="text-purple-"]  { color: #6B3FA0; }
 
 /* Tôn trọng người dùng tắt hiệu ứng chuyển động trong hệ điều hành */
 @media (prefers-reduced-motion: reduce) {

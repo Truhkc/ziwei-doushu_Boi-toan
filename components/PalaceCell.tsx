@@ -65,7 +65,7 @@ const SiHuaBadge = ({
   return (
     <span
       className={clsx(
-        'inline-flex items-center text-[8px] px-1 rounded-full border leading-none py-px font-bold ml-1 flex-shrink-0',
+        'inline-flex items-center text-[9px] px-1 rounded-full border leading-none py-px font-bold ml-1 flex-shrink-0',
         SIHUA_STYLES[siHua],
         overlay && 'border-dashed opacity-80',
         onClick && 'cursor-pointer hover:opacity-100',
@@ -96,6 +96,12 @@ export default function PalaceCell({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.35, delay, ease: 'easeOut' }}
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`${term(name)} ${ganzhi}`}
+      onKeyDown={e => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick?.(); }
+      }}
       className="relative flex flex-col p-1.5 cursor-pointer transition-all duration-200 h-full"
       style={{
         minHeight: '90px',
@@ -130,19 +136,19 @@ export default function PalaceCell({
       )}
 
       {/* 宫名行 */}
-      <div className="flex items-center gap-1 mb-0.5 pr-8">
-        <span className={clsx('text-[10px] font-medium tracking-wide',
+      <div className="flex flex-wrap items-center gap-x-1 mb-0.5 pr-9">
+        <span className={clsx('text-[11px] font-semibold',
           isMingGong ? 'text-amber-500' : isShenGong ? 'text-sky-500' : ''
         )}
-          style={!isMingGong && !isShenGong ? { color: 'var(--t-faint)' } : undefined}
+          style={!isMingGong && !isShenGong ? { color: 'var(--t-text1)' } : undefined}
         >
           {term(name)}
         </span>
         {isMingGong && (
-          <span className="text-[7px] text-amber-500/80 border border-amber-500/30 px-0.5 rounded leading-tight">{t('cell.mingBadge')}</span>
+          <span className="text-[9px] text-amber-500/80 border border-amber-500/30 px-0.5 rounded leading-tight">{t('cell.mingBadge')}</span>
         )}
         {isShenGong && (
-          <span className="text-[7px] text-sky-500/80 border border-sky-500/30 px-0.5 rounded leading-tight">{t('cell.shenBadge')}</span>
+          <span className="text-[9px] text-sky-500/80 border border-sky-500/30 px-0.5 rounded leading-tight">{t('cell.shenBadge')}</span>
         )}
       </div>
 
@@ -159,7 +165,7 @@ export default function PalaceCell({
           return (
             <div
               key={star.name}
-              className="flex items-center"
+              className="flex flex-wrap items-center gap-y-0.5"
               onClick={e => { e.stopPropagation(); onStarClick?.(star); }}
             >
               <span
@@ -167,7 +173,7 @@ export default function PalaceCell({
                   'star-glyph text-[13px] leading-tight font-bold tracking-tight cursor-pointer',
                   glowClass(star.brightness),
                   activeStarName === star.name && 'star-active',
-                  star.brightness === 'bright' ? 'text-amber-300' : star.brightness === 'dim' ? 'text-amber-700/80' : 'text-amber-500',
+                  star.brightness === 'bright' ? 'text-amber-300' : star.brightness === 'dim' ? 'text-amber-600' : 'text-amber-500',
                 )}
                 style={{ animationDelay: twinkleDelay(star.name) }}
                 title={term(star.name)}
@@ -200,7 +206,7 @@ export default function PalaceCell({
               <span
                 key={s.name}
                 className={clsx(
-                  'star-glyph inline-flex items-center text-[9px] text-sky-500/70 leading-tight cursor-pointer',
+                  'star-glyph inline-flex items-center text-[10px] text-sky-400 leading-tight cursor-pointer',
                   activeStarName === s.name && 'star-active',
                 )}
                 onClick={e => { e.stopPropagation(); onStarClick?.(s); }}
@@ -232,7 +238,7 @@ export default function PalaceCell({
             <span
               key={s.name}
               className={clsx(
-                'star-glyph text-[9px] text-red-500/60 leading-tight cursor-pointer',
+                'star-glyph text-[10px] text-red-400 leading-tight cursor-pointer',
                 activeStarName === s.name && 'star-active',
               )}
               onClick={e => { e.stopPropagation(); onStarClick?.(s); }}

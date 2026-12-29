@@ -1,5 +1,6 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
+import AiContent from '@/components/AiContent';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { ZiweiChart, Palace } from '@/lib/ziwei/types';
 import type { TimeView } from './TimeNav';
@@ -380,43 +381,6 @@ Lời khuyên cụ thể, khả thi dựa trên tứ hoá này.`;
 }
 
 /** Render AI markdown: **【Title】** → gold header, **bold** → strong */
-function AiContent({ text, streaming }: { text: string; streaming?: boolean }) {
-  const lines = text.split('\n');
-  return (
-    <div className="space-y-0.5">
-      {lines.map((line, i) => {
-        const sectionMatch = line.match(/^\*\*【(.+?)】\*\*$/);
-        if (sectionMatch) {
-          return (
-            <div key={i} className="pt-3 pb-0.5 first:pt-0">
-              <span className="text-[11px] font-semibold tracking-wide" style={{ color: 'var(--t-gold)' }}>
-                【{sectionMatch[1]}】
-              </span>
-            </div>
-          );
-        }
-        if (line.trim() === '') return <div key={i} className="h-1" />;
-        const parts = line.split(/\*\*(.+?)\*\*/);
-        return (
-          <div key={i} className="text-[11px] leading-relaxed" style={{ color: 'var(--t-text2)' }}>
-            {parts.map((part, j) =>
-              j % 2 === 0
-                ? part
-                : <strong key={j} className="font-medium" style={{ color: 'var(--t-text)' }}>{part}</strong>
-            )}
-          </div>
-        );
-      })}
-      {streaming && (
-        <span
-          className="inline-block w-1.5 h-3 ml-0.5 animate-pulse rounded-sm align-middle"
-          style={{ background: 'var(--t-gold)', opacity: 0.6 }}
-        />
-      )}
-    </div>
-  );
-}
-
 export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: InsightPanelProps) {
   const { t, term, sihua, locale } = useI18n();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -613,7 +577,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                 key={topic.key}
                 onClick={() => handleTopicClick(topic.key)}
                 disabled={loading}
-                className="py-1.5 text-[10px] font-medium rounded-lg transition-all duration-150 disabled:opacity-40"
+                className="py-1.5 text-[12px] font-medium rounded-lg transition-all duration-150 disabled:opacity-40"
                 style={{
                   background: isActive ? 'rgba(212,168,67,0.12)' : 'transparent',
                   border: `1px solid ${isActive ? 'rgba(212,168,67,0.3)' : 'var(--t-border)'}`,
@@ -637,7 +601,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <div className="text-4xl mb-3" style={{ color: 'var(--t-gold)', opacity: 0.1 }}>✦</div>
-            <p className="text-[10px] animate-pulse" style={{ color: 'var(--t-faint)' }}>命格解读生成中…</p>
+            <p className="text-[12px] animate-pulse" style={{ color: 'var(--t-faint)' }}>{locale === 'zh' ? '命格解读生成中…' : 'Đang luận giải lá số…'}</p>
           </div>
         )}
 
@@ -654,7 +618,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                   className="flex justify-end"
                 >
                   <div
-                    className="max-w-[85%] rounded-xl px-3 py-2 text-[11px]"
+                    className="max-w-[85%] rounded-xl px-3 py-2 text-[14px]"
                     style={{
                       background: 'rgba(212,168,67,0.08)',
                       border: '1px solid rgba(212,168,67,0.18)',
@@ -677,7 +641,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                 animate={{ opacity: 1, y: 0 }}
               >
                 <div
-                  className="text-[9px] tracking-widest mb-2 flex items-center gap-1.5"
+                  className="text-[12px] tracking-widest mb-2 flex items-center gap-1.5"
                   style={{ color: 'var(--t-faint)' }}
                 >
                   <span style={{ color: 'var(--t-gold)', opacity: 0.4 }}>✦</span>
@@ -687,7 +651,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                 {source && (
                   <div className="mt-2.5 pt-2" style={{ borderTop: '1px dashed var(--t-border)' }}>
                     {/* Ghi nguồn đúng câu trích dẫn mà README / DATASET-LICENSE thượng nguồn yêu cầu */}
-                    <div className="text-[9px] leading-snug" style={{ color: 'var(--t-faint)' }}>
+                    <div className="text-[12px] leading-snug" style={{ color: 'var(--t-faint)' }}>
                       <div>{t('insight.dataset.badge', { key: source.key })}</div>
                       <div lang="zh">
                         本项目使用了 {DATASET_ATTRIBUTION.name}
@@ -705,7 +669,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                     <div className="flex items-center justify-end gap-2 mt-1">
                       <button
                         onClick={() => setOpenSource(openSource === i ? null : i)}
-                        className="text-[9px] underline underline-offset-2"
+                        className="text-[12px] underline underline-offset-2"
                         style={{ color: 'var(--t-gold)' }}
                       >
                         {openSource === i ? t('insight.dataset.hide') : t('insight.dataset.show')}
@@ -729,7 +693,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
       </div>
 
       {/* ── Ghi nguồn bộ dữ liệu (CC BY 4.0 bắt buộc ghi nguồn) ── */}
-      <div className="flex-shrink-0 px-3 pt-1.5 text-[9px] leading-snug" style={{ color: 'var(--t-faint)' }}>
+      <div className="flex-shrink-0 px-3 pt-1.5 text-[12px] leading-snug" style={{ color: 'var(--t-faint)' }}>
         <a href={DATASET_ATTRIBUTION.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
           {t('insight.dataset.credit', { author: DATASET_ATTRIBUTION.author, repo: DATASET_ATTRIBUTION.repo })}
         </a>
@@ -757,7 +721,8 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
             onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handleSend()}
             placeholder={t('insight.placeholder')}
             disabled={loading}
-            className="flex-1 rounded-lg px-3 py-2 text-[11px] focus:outline-none transition-colors"
+            aria-label={t('insight.placeholder')}
+            className="flex-1 min-w-0 rounded-lg px-3 min-h-[44px] text-[14px] focus:outline-none transition-colors"
             style={{
               background: 'var(--t-card)',
               border: '1px solid var(--t-border)',
@@ -767,7 +732,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
           <button
             onClick={handleSend}
             disabled={loading || !input.trim()}
-            className="px-3 py-2 rounded-lg text-[11px] font-medium transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-4 min-h-[44px] rounded-lg text-[14px] font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               background: 'rgba(212,168,67,0.15)',
               border: '1px solid rgba(212,168,67,0.25)',

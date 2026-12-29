@@ -1,6 +1,5 @@
 'use client';
 import { useState, useCallback, useRef } from 'react';
-import { useRouter } from 'next/navigation';
 import BirthForm, { type BirthFormState } from '@/components/BirthForm';
 import { formToBirthInfo } from '@/lib/ziwei/share';
 import { generateChart as buildChart } from '@/lib/ziwei/algorithm';
@@ -8,6 +7,7 @@ import { logChartView } from '@/lib/log/beacon';
 import type { BirthInfo, ZiweiChart } from '@/lib/ziwei/types';
 import { useTheme } from '@/components/ThemeProvider';
 import { useI18n } from '@/components/LocaleProvider';
+import SubpageHeader from '@/components/SubpageHeader';
 import AiProviderSettings from '@/components/AiProviderSettings';
 import { withUserProvider } from '@/lib/ai/user-provider-client';
 
@@ -21,7 +21,7 @@ function AiContent({ text, streaming }: { text: string; streaming?: boolean }) {
         if (sectionMatch) {
           return (
             <div key={i} style={{ paddingTop: i === 0 ? 0 : '14px', paddingBottom: '4px' }}>
-              <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ac)', letterSpacing: '0.04em' }}>
+              <span style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ac)' }}>
                 【{sectionMatch[1]}】
               </span>
             </div>
@@ -30,7 +30,7 @@ function AiContent({ text, streaming }: { text: string; streaming?: boolean }) {
         if (line.trim() === '') return <div key={i} style={{ height: '4px' }} />;
         const parts = line.split(/\*\*(.+?)\*\*/);
         return (
-          <div key={i} style={{ fontSize: '13px', lineHeight: 1.75, color: 'var(--tx-2)' }}>
+          <div key={i} style={{ fontSize: '15px', lineHeight: 1.75, color: 'var(--tx-1)' }}>
             {parts.map((part, j) =>
               j % 2 === 0
                 ? part
@@ -52,10 +52,10 @@ function AiContent({ text, streaming }: { text: string; streaming?: boolean }) {
 }
 
 export default function HemingPage() {
-  const router = useRouter();
   const { theme } = useTheme();
   const { locale } = useI18n();
   const isDark = theme === 'dark';
+  const L = (vi: string, zh: string) => (locale === 'zh' ? zh : vi);
 
   // ─── 双方命盘状态 ─────────────────────────────────────────
   const [chartA, setChartA] = useState<ZiweiChart | null>(null);
@@ -92,7 +92,7 @@ export default function HemingPage() {
   const runAnalysis = useCallback(async (q?: string) => {
     setFormError(null);
     if (!isFormReady(formA) || !isFormReady(formB)) {
-      setFormError('请先填写双方完整出生信息');
+      setFormError(locale === 'zh' ? '请先填写双方完整出生信息' : 'Bạn điền đủ ngày giờ sinh của cả hai người giúp mình nhé.');
       return;
     }
     setAnalyzing(true);
@@ -163,56 +163,33 @@ export default function HemingPage() {
   };
 
   const labelStyle = {
-    fontSize: '10px', letterSpacing: '0.4em', color: 'var(--ac)', opacity: 0.7,
+    fontSize: '14px', fontWeight: 600, color: 'var(--ac)',
     marginBottom: '16px', display: 'block',
   };
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-0)' }}>
-      {/* 顶栏 */}
-      <header style={{
-        position: 'sticky', top: 0, zIndex: 50,
-        background: isDark ? 'rgba(2,8,16,0.88)' : 'rgba(250,245,235,0.92)',
-        backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: '1px solid var(--bdr)',
-        display: 'flex', alignItems: 'center', padding: '0 24px', height: '52px', gap: '16px',
-      }}>
-        <button
-          onClick={() => router.push('/')}
-          style={{
-            display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px',
-            color: 'var(--tx-3)', background: 'none', border: 'none', cursor: 'pointer',
-          }}
-        >
-          <span style={{ fontSize: '16px' }}>‹</span>
-          <span>返回</span>
-        </button>
-        <div style={{ width: '1px', height: '20px', background: 'var(--bdr-med)' }} />
-        <span style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em' }}>合盘分析</span>
-        <div style={{ flex: 1 }} />
-        <span style={{ fontSize: '11px', color: 'var(--tx-3)' }}>感情 · 合伙 · 亲子 · 朋友</span>
-      </header>
+      <SubpageHeader title={L('Hợp bàn', '合盘分析')} hint={L('Tình cảm · làm ăn · cha mẹ con · bạn bè', '感情 · 合伙 · 亲子 · 朋友')} />
 
       {/* 主体 */}
-      <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 24px 80px' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 16px 80px' }}>
 
         {/* 标题 */}
         <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-          <div style={{ fontSize: '28px', color: 'var(--ac)', opacity: 0.15, marginBottom: '12px' }}>☯</div>
-          <h1 style={{ fontSize: '22px', fontWeight: 600, letterSpacing: '0.15em', color: 'var(--tx-0)', marginBottom: '8px' }}>
-            紫微合盘
+          <h1 className="ink-title" style={{ fontSize: '30px', letterSpacing: '0.02em', color: 'var(--tx-0)', marginBottom: '8px' }}>
+            {L('Hợp bàn Tử Vi', '紫微合盘')}
           </h1>
-          <p style={{ fontSize: '13px', color: 'var(--tx-3)', lineHeight: 1.6 }}>
-            输入两个人的出生信息，AI 基于倪海厦体系分析双方命盘的缘分匹配度、感情走向与相处建议
+          <p style={{ fontSize: '14px', color: 'var(--tx-2)', lineHeight: 1.6, maxWidth: 560, margin: '0 auto' }}>
+            {L('Nhập ngày giờ sinh của hai người để xem duyên phận, tình cảm và cách sống hợp nhau theo hệ Nghê Hải Hạ.', '输入两个人的出生信息，AI 基于倪海厦体系分析双方命盘的缘分匹配度、感情走向与相处建议')}
           </p>
         </div>
 
         {/* 双栏表单 */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '20px', marginBottom: '24px' }}
           className="heming-grid">
           {/* 甲方 */}
-          <div style={cardStyle}>
-            <span style={labelStyle}>甲方 — A</span>
+          <div>
+            <span style={labelStyle}>{L('Người thứ nhất', '甲方')}</span>
             <BirthForm
               hideSubmit
               onSubmit={() => {}}
@@ -221,8 +198,8 @@ export default function HemingPage() {
           </div>
 
           {/* 乙方 */}
-          <div style={cardStyle}>
-            <span style={labelStyle}>乙方 — B</span>
+          <div>
+            <span style={labelStyle}>{L('Người thứ hai', '乙方')}</span>
             <BirthForm
               hideSubmit
               onSubmit={() => {}}
@@ -235,7 +212,7 @@ export default function HemingPage() {
         <div ref={analysisRef} style={{
           ...cardStyle,
           minHeight: '320px',
-          padding: '32px',
+          padding: '24px 20px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: (!analysis && !analyzing) ? 'center' : 'flex-start',
@@ -243,7 +220,7 @@ export default function HemingPage() {
           {/* 区块标题 */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: (analysis || analyzing) ? '20px' : '24px' }}>
             <span style={{ color: 'var(--ac)', opacity: 0.6 }}>◉</span>
-            <span style={{ fontSize: '11px', letterSpacing: '0.3em', color: 'var(--tx-3)' }}>合盘分析 · HEMING</span>
+            <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--tx-1)' }}>{L('Luận giải hợp bàn', '合盘分析')}</span>
             <span style={{ marginLeft: 'auto' }}><AiProviderSettings compact /></span>
           </div>
 
@@ -251,8 +228,7 @@ export default function HemingPage() {
           {!analysis && !analyzing && (
             <div style={{ textAlign: 'center', padding: '32px 0' }}>
               <div style={{ fontSize: '13px', color: 'var(--tx-3)', marginBottom: '24px', lineHeight: 1.7 }}>
-                填好双方出生信息后，点击下方按钮<br />
-                AI 将基于倪海厦体系深度分析两人缘分匹配度
+                {L('Điền xong ngày giờ sinh của cả hai người rồi bấm nút bên dưới.', '填好双方出生信息后，点击下方按钮')}
               </div>
               <button
                 onClick={() => runAnalysis()}
@@ -267,7 +243,7 @@ export default function HemingPage() {
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; }}
               >
-                开始合盘分析
+                {L('Xem hợp bàn', '开始合盘分析')}
               </button>
               {formError && (
                 <div style={{ marginTop: '20px', fontSize: '13px', color: '#dc2626' }}>
@@ -284,7 +260,7 @@ export default function HemingPage() {
                 border: '2px solid var(--bdr-med)', borderTopColor: 'var(--ac)',
                 borderRadius: '50%', animation: 'spin 0.8s linear infinite',
               }} />
-              正在对比双方命盘…
+              {L('Đang đối chiếu hai lá số…', '正在对比双方命盘…')}
             </div>
           )}
 
@@ -293,8 +269,8 @@ export default function HemingPage() {
           {analysisError && (
             <div style={{ padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--bdr)', background: 'var(--bg-card)', fontSize: '13px', color: 'var(--tx-2)', marginTop: '12px' }}>
               {apiMissing
-                ? '找不到 /api/heming —— 本仓库已内置该接口，请确认 app/api/heming/route.ts 存在并重启开发服务器。两人的命盘可以分别到「排盘」页（/chart）查看。'
-                : '分析暂时不可用，请重试。'}
+                ? L('Chức năng luận giải hợp bàn đang tạm tắt. Bạn vẫn xem được lá số của từng người ở trang Lập lá số.', '合盘解读暂时关闭，两人的命盘可以分别到「排盘」页查看。')
+                : L('Chưa luận giải được lúc này. Bạn bấm lại nút lần nữa nhé.', '分析暂时不可用，请重试。')}
             </div>
           )}
         </div>
@@ -302,18 +278,18 @@ export default function HemingPage() {
         {/* ═══ 针对合盘的追问聊天框（仅分析完成后显示）═══════════ */}
         {analysis && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '16px' }}>
-            <div style={{ fontSize: '11px', letterSpacing: '0.2em', color: 'var(--tx-3)', marginBottom: '4px' }}>
-              针对此次合盘继续追问
+            <div style={{ fontSize: '13px', color: 'var(--tx-2)', marginBottom: '4px' }}>
+              {L('Hỏi thêm về hai lá số này', '针对此次合盘继续追问')}
             </div>
 
             {/* 快捷问题 */}
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {[
-                '感情匹配度如何？',
-                '适合合伙创业吗？',
-                '两人结婚是否合适？',
-                '哪方面最容易产生矛盾？',
-                '财运是否互补？',
+                L('Hai người hợp nhau về tình cảm không?', '感情匹配度如何？'),
+                L('Có nên làm ăn chung không?', '适合合伙创业吗？'),
+                L('Hai người cưới nhau có hợp không?', '两人结婚是否合适？'),
+                L('Dễ mâu thuẫn nhất ở chuyện gì?', '哪方面最容易产生矛盾？'),
+                L('Tài vận có bù cho nhau không?', '财运是否互补？'),
               ].map(q => (
                 <button
                   key={q}
@@ -343,7 +319,8 @@ export default function HemingPage() {
                 value={question}
                 onChange={e => setQuestion(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter' && !analyzing) runAnalysis(question || undefined); }}
-                placeholder="继续追问，如：哪几年是两人感情关键期？"
+                placeholder={L('Ví dụ: năm nào quan trọng với tình cảm hai người?', '继续追问，如：哪几年是两人感情关键期？')}
+                aria-label={L('Câu hỏi thêm', '继续追问')}
                 disabled={analyzing}
                 className="input-base"
                 style={{ fontSize: '13px', flex: 1 }}
@@ -354,13 +331,13 @@ export default function HemingPage() {
                 style={{
                   padding: '10px 20px', borderRadius: 'var(--r-sm)', border: 'none',
                   background: analyzing ? 'var(--bg-2)' : 'var(--tx-0)',
-                  color: analyzing ? 'var(--tx-3)' : 'white',
+                  color: analyzing ? 'var(--tx-3)' : 'var(--bg-0)',
                   fontSize: '13px', fontWeight: 500,
                   cursor: analyzing ? 'not-allowed' : 'pointer',
                   transition: 'all 0.15s', whiteSpace: 'nowrap',
                 }}
               >
-                {analyzing ? '分析中…' : '继续追问'}
+                {analyzing ? L('Đang xem…', '分析中…') : L('Hỏi', '继续追问')}
               </button>
             </div>
           </div>
@@ -369,7 +346,7 @@ export default function HemingPage() {
 
       <style>{`
         @media (max-width: 680px) {
-          .heming-grid { grid-template-columns: 1fr !important; }
+          .heming-grid { grid-template-columns: minmax(0, 1fr) !important; }
         }
       `}</style>
     </div>

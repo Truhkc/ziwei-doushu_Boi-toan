@@ -3,6 +3,7 @@
  */
 
 import Link from 'next/link';
+import Bi from '@/components/Bi';
 import { searchClassics, getParagraphById } from '@/lib/classics';
 
 export const metadata = {
@@ -23,27 +24,27 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
       <div className="px-6 py-4 flex items-center justify-between"
         style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
-          ← 古籍库
+        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.06em', textDecoration: 'none' }}>
+          ← <Bi vi="Cổ tịch" zh="古籍库" />
         </Link>
         <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.2em' }}>
-          搜索结果
+          <Bi vi="Kết quả tìm" zh="搜索结果" />
         </div>
         <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
-          首页 →
+          <Bi vi="Trang chủ" zh="首页" /> →
         </Link>
       </div>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
         <div className="text-center mb-10">
           <div style={{ fontSize: '13px', color: 'var(--tx-3)', letterSpacing: '0.15em', marginBottom: '4px' }}>
-            搜索关键词
+            <Bi vi="Từ khoá" zh="搜索关键词" />
           </div>
           <h1 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700, color: 'var(--tx-0)', letterSpacing: '0.1em' }}>
-            「{q || '（空）'}」
+            「{q || <Bi vi="trống" zh="空" />}」
           </h1>
           <div style={{ fontSize: '12px', color: 'var(--tx-3)', marginTop: '8px' }}>
-            共找到 <strong style={{ color: 'var(--ac)' }}>{hits.length}</strong> 条古籍原文匹配
+            <Bi vi="Có" zh="共找到" /> <strong style={{ color: 'var(--ac)' }}>{hits.length}</strong> <Bi vi="đoạn khớp trong nguyên văn" zh="条古籍原文匹配" />
           </div>
         </div>
 
@@ -59,14 +60,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <div style={{ fontSize: '40px', marginBottom: '12px', opacity: 0.4 }}>📜</div>
             {q ? (
               <>
-                <div style={{ fontSize: '14px', marginBottom: '6px' }}>暂未在已收录古籍中找到这个关键词</div>
-                <div style={{ fontSize: '11px', color: 'var(--tx-3)', lineHeight: 1.7 }}>
-                  我们持续补充内容中。可尝试搜索：<br />
+                <div style={{ fontSize: '14px', marginBottom: '6px' }}><Bi vi="Chưa thấy từ này trong các sách đang có" zh="暂未在已收录古籍中找到这个关键词" /></div>
+                <div style={{ fontSize: '12px', color: 'var(--tx-3)', lineHeight: 1.7 }}>
+                  <Bi vi="Sách giữ nguyên chữ Hán nên hãy gõ chữ Hán, ví dụ:" zh="我们持续补充内容中。可尝试搜索：" /><br />
                   <span style={{ color: 'var(--ac)' }}>七杀朝斗 / 双禄朝垣 / 化忌 / 紫微 / 命宫 / 机月同梁</span>
                 </div>
               </>
             ) : (
-              <div style={{ fontSize: '13px' }}>请输入要搜索的关键词</div>
+              <div style={{ fontSize: '13px' }}><Bi vi="Bạn nhập từ cần tìm nhé" zh="请输入要搜索的关键词" /></div>
             )}
           </div>
         ) : (
@@ -93,7 +94,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                     display: 'flex',
                     alignItems: 'center',
                     gap: '8px',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     color: 'var(--tx-3)',
                     marginBottom: '8px',
                     letterSpacing: '0.1em',

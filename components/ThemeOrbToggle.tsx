@@ -29,7 +29,7 @@ export default function ThemeOrbToggle() {
       type="button"
       onClick={handle}
       aria-label={dark ? t('common.theme.toLight') : t('common.theme.toDark')}
-      className="fixed bottom-4 right-[88px] z-[60] flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur"
+      className="fixed bottom-4 right-[88px] z-[60] flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur"
       style={{
         borderColor: dark ? 'rgba(194,160,90,0.3)' : 'rgba(122,95,46,0.3)',
         background: dark ? 'rgba(12,14,12,0.75)' : 'rgba(251,247,238,0.9)',

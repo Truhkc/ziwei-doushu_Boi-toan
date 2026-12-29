@@ -28,12 +28,8 @@ export const UI = {
   // ── Trang lập lá số ──────────────────────────────────────
   'chart.title': { vi: 'Lập lá số Tử Vi Đẩu Số', zh: '紫微斗数排盘' },
   'chart.subtitle': {
-    vi: 'Nhập ngày giờ sinh, engine mã nguồn mở lập lá số ngay lập tức.',
+    vi: 'Nhập ngày giờ sinh, lá số hiện ra ngay.',
     zh: '输入出生年月日时，开源排盘引擎即时生成命盘。',
-  },
-  'chart.demoNote': {
-    vi: '(Trang này là bản Demo của engine. Nhân lõi lập lá số — an sao, tứ hoá, cách cục, thư viện cổ tịch — mở hoàn toàn.)',
-    zh: '（本页为引擎 Demo，完整商业版界面不在开源范围；排盘内核完全开放。）',
   },
   'chart.back': { vi: '← Lập lá số khác', zh: '← 重新起盘' },
 
@@ -249,7 +245,7 @@ export const UI = {
     zh: '再由 AI 按倪海厦体系为你深度解读',
   },
   'home.final.cta': { vi: 'Lập lá số miễn phí', zh: '免费起盘' },
-  'home.link.library': { vi: '📜 Thư viện cổ tịch nguyên văn →', zh: '📜 古籍原典库 →' },
+  'home.link.library': { vi: 'Đọc cổ tịch nguyên văn', zh: '古籍原典库' },
   'home.footer.line1': {
     vi: 'Lá số Tử Vi · dựa trên hệ Nghê Hải Hạ · chỉ để tham khảo, vận mệnh nằm trong tay bạn',
     zh: '紫微命盘 · 基于倪海厦正宗体系 · 仅供参考，命运掌握在自己手中',

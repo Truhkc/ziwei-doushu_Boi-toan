@@ -10,20 +10,21 @@ export default function AiContent({ text, streaming }: { text: string; streaming
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       {lines.map((line, i) => {
-        const section = line.match(/^\*\*【(.+?)】\*\*$/);
+        // Tiêu đề: **【…】** hoặc ### …
+        const section = line.match(/^\*\*【(.+?)】\*\*$/) ?? line.match(/^#{1,6}\s+(.+)$/);
         if (section) {
           return (
             <div key={i} style={{ paddingTop: i === 0 ? 0 : 14, paddingBottom: 4 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ac)', letterSpacing: '0.04em' }}>
-                【{section[1]}】
+              <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--ac)' }}>
+                {section[1].replace(/\*\*/g, '')}
               </span>
             </div>
           );
         }
         if (line.trim() === '') return <div key={i} style={{ height: 4 }} />;
-        const parts = line.split(/\*\*(.+?)\*\*/);
+        const parts = line.replace(/^\*(?!\*)\s*(.+?)\s*\*$/, '$1').split(/\*\*(.+?)\*\*/);
         return (
-          <div key={i} style={{ fontSize: 14, lineHeight: 1.8, color: 'var(--tx-2)' }}>
+          <div key={i} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--tx-1)' }}>
             {parts.map((part, j) =>
               j % 2 === 0 ? part : <strong key={j} style={{ fontWeight: 600, color: 'var(--tx-0)' }}>{part}</strong>,
             )}

@@ -8,11 +8,13 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { useI18n } from '@/components/LocaleProvider';
 
 export default function LibrarySearch() {
   const [q, setQ] = useState('');
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  const zh = useI18n().locale === 'zh';
 
   const submit = () => {
     const query = q.trim();
@@ -36,9 +38,11 @@ export default function LibrarySearch() {
         value={q}
         onChange={e => setQ(e.target.value)}
         onKeyDown={e => e.key === 'Enter' && submit()}
-        placeholder="搜索古籍原文，如：七杀朝斗 / 双禄朝垣 / 化忌"
+        placeholder={zh ? '搜索古籍原文，如：七杀朝斗 / 双禄朝垣 / 化忌' : 'Gõ chữ Hán, ví dụ 七杀 hoặc 化忌'}
+        aria-label={zh ? '搜索古籍' : 'Tìm trong cổ tịch'}
         style={{
           flex: 1,
+          minWidth: 0,
           padding: '10px 14px',
           border: 'none',
           outline: 'none',
@@ -55,7 +59,7 @@ export default function LibrarySearch() {
           borderRadius: '8px',
           border: 'none',
           background: 'linear-gradient(135deg, #d4a948 0%, #b8922a 100%)',
-          color: 'white',
+          color: '#1c1508',
           fontSize: '13px',
           fontWeight: 600,
           letterSpacing: '0.15em',
@@ -63,7 +67,7 @@ export default function LibrarySearch() {
           opacity: q.trim() ? 1 : 0.5,
         }}
       >
-        {isPending ? '…' : '搜索'}
+        {isPending ? '…' : zh ? '搜索' : 'Tìm'}
       </button>
     </div>
   );

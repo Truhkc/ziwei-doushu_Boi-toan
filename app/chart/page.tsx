@@ -38,15 +38,16 @@ export default function ChartPage() {
     // Đệm đáy 104px để nút nổi (cá / trăng / ngôn ngữ) ở góc dưới phải
     // không che mất hàng cuối của form (nút giới tính, nút lập lá số).
     return (
-      <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px 104px' }}>
+      <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px 104px', position: 'relative', zIndex: 1 }}>
+        {/* Chỉ ở màn nhập liệu: bàn lá số dày chữ, đặt tranh phía sau thì khó đọc */}
+        <div className="fixed inset-0 pointer-events-none" style={{ zIndex: -1 }}>
+          <InkMountains opacity={0.55} water={false} />
+        </div>
         <h1 className="ink-title gold-lit" style={{ fontSize: 30, fontWeight: 600, marginBottom: 10, letterSpacing: '0.02em' }}>
           {t('chart.title')}
         </h1>
-        <p style={{ color: 'var(--tx-2)', marginBottom: 6, fontSize: 14, lineHeight: 1.7 }}>
+        <p style={{ color: 'var(--tx-2)', marginBottom: 28, fontSize: 15, lineHeight: 1.7 }}>
           {t('chart.subtitle')}
-        </p>
-        <p style={{ color: 'var(--tx-3)', marginBottom: 32, fontSize: 12.5, lineHeight: 1.65 }}>
-          {t('chart.demoNote')}
         </p>
         <BirthForm
           onSubmit={(info: BirthInfo) => {
@@ -63,11 +64,6 @@ export default function ChartPage() {
     <main style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px', position: 'relative' }}>
       {/* Nền sao nhấp nháy — canvas cố định, không chắn thao tác (pointer-events: none) */}
       <StarField />
-      {/* Viễn sơn rất mờ ở đáy khung nhìn, giữ không khí thuỷ mặc mà không tranh chỗ với lá số */}
-      <div className="fixed inset-x-0 bottom-0 pointer-events-none" style={{ zIndex: 0 }}>
-        <InkMountains height={380} opacity={0.26} water={false} />
-      </div>
-
       <button
         type="button"
         onClick={() => {
@@ -76,10 +72,8 @@ export default function ChartPage() {
           setSelectedStar(null);
           setSelectedSiHua(null);
         }}
-        style={{
-          marginBottom: 16, padding: '6px 14px', cursor: 'pointer',
-          border: '1px solid #ccc', borderRadius: 8, background: 'transparent',
-        }}
+        className="btn-ghost"
+        style={{ marginBottom: 8, position: 'relative', zIndex: 1 }}
       >
         {t('chart.back')}
       </button>

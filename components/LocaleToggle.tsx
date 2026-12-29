@@ -20,7 +20,7 @@ export default function LocaleToggle() {
   };
   const idle = {
     background: 'transparent',
-    color: isDark ? 'rgba(200,210,230,0.5)' : 'rgba(90,70,30,0.5)',
+    color: isDark ? 'rgba(200,210,230,0.75)' : 'rgba(90,70,30,0.8)',
   };
 
   return (
@@ -28,7 +28,7 @@ export default function LocaleToggle() {
       type="button"
       onClick={toggle}
       aria-label={t('common.lang.toggleLabel')}
-      className="fixed bottom-4 right-4 z-[60] flex items-center gap-0.5 rounded-full border px-1 py-1 backdrop-blur"
+      className="fixed bottom-4 right-4 z-[60] flex items-center gap-0.5 rounded-full border px-1 h-10 backdrop-blur"
       style={{
         borderColor: isDark ? 'rgba(212,168,67,0.3)' : 'rgba(140,100,20,0.3)',
         background: isDark ? 'rgba(10,16,32,0.75)' : 'rgba(255,252,242,0.9)',
@@ -36,13 +36,13 @@ export default function LocaleToggle() {
       }}
     >
       <span
-        className="rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none transition-colors"
+        className="rounded-full px-2 py-1.5 text-[12px] font-semibold leading-none transition-colors"
         style={locale === 'vi' ? active : idle}
       >
         VI
       </span>
       <span
-        className="rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none transition-colors"
+        className="rounded-full px-2 py-1.5 text-[12px] font-semibold leading-none transition-colors"
         style={locale === 'zh' ? active : idle}
       >
         中

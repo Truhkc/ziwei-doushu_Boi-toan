@@ -31,7 +31,8 @@ const CARDINAL = new Set(['子', '卯', '午', '酉']);
 
 function polar(r: number, deg: number): [number, number] {
   const a = (deg - 90) * Math.PI / 180;
-  return [r * Math.cos(a), r * Math.sin(a)];
+  // Làm tròn: số lẻ cuối của cos/sin lệch nhau giữa server và trình duyệt làm React báo lỗi
+  return [+(r * Math.cos(a)).toFixed(3), +(r * Math.sin(a)).toFixed(3)];
 }
 
 function arcPath(r1: number, r2: number, from: number, to: number): string {
@@ -361,7 +362,6 @@ export default function FortuneCompass() {
   return (
     <div className="fc-root">
       <div className="fc-head">
-        <div className="fc-tag">FORTUNE · COMPASS</div>
         <h2 className="fc-title">{L('La bàn vận mệnh', '命运罗盘')}</h2>
         <p className="fc-sub">
           {L(
@@ -542,7 +542,6 @@ const CSS = `
     radial-gradient(1px 1px at 58% 34%, #fff4 50%, transparent 51%), radial-gradient(1.5px 1.5px at 22% 64%, #c9b6ff88 50%, transparent 51%);
 }
 .fc-head { position: relative; text-align: center; max-width: 620px; margin: 0 auto 28px; }
-.fc-tag { font-size: 10px; letter-spacing: 0.6em; color: #c9a052; opacity: 0.8; margin-bottom: 12px; }
 .fc-title { font-size: clamp(28px, 4.4vw, 44px); font-weight: 700; letter-spacing: 0.08em; margin: 0 0 12px;
   background: linear-gradient(120deg, #fff1c4, #d4a843 45%, #f7e2a0 70%, #b8862a); -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: 0 0 40px rgba(212,168,67,0.25); }
@@ -567,7 +566,7 @@ const CSS = `
 .fc-c2 { top: 12px; right: 12px; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
 .fc-c3 { bottom: 12px; left: 12px; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
 .fc-c4 { bottom: 12px; right: 12px; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
-.fc-dir { position: absolute; font-size: 11px; font-weight: 700; color: #ffcf6a; letter-spacing: .05em; }
+.fc-dir { position: absolute; font-size: 12px; font-weight: 700; color: #ffcf6a; letter-spacing: .05em; }
 .fc-n { top: 4px; left: 50%; transform: translateX(-50%); opacity: 0; }
 .fc-s { bottom: 5px; left: 50%; transform: translateX(-50%); }
 .fc-e { right: 6px; top: 50%; transform: translateY(-50%); }
@@ -597,7 +596,7 @@ const CSS = `
 .fc-panel { position: relative; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .fc-live { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px;
   background: rgba(255,255,255,0.04); border: 1px solid rgba(212,168,67,0.2); }
-.fc-live-label { font-size: 11px; letter-spacing: .1em; color: rgba(233,226,207,0.55); }
+.fc-live-label { font-size: 12px; letter-spacing: .1em; color: rgba(233,226,207,0.72); }
 .fc-live-val { font-size: 15px; font-weight: 600; color: #f6dc94; }
 .fc-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .fc-btn { position: relative; padding: 13px 34px; border-radius: 999px; border: 1px solid rgba(255,215,122,0.6); cursor: pointer;
@@ -628,13 +627,13 @@ const CSS = `
 .fc-v-poor { color: #f3b29f; border-color: #c97a5a; background: rgba(224,100,79,0.12); }
 .fc-v-bad { color: #fff0ec; border-color: #e0644f; background: linear-gradient(135deg, #b9402e, #e0644f); box-shadow: 0 0 18px rgba(224,100,79,0.4); }
 .fc-day-why { font-size: 12px; color: rgba(233,226,207,0.6); margin: 0 0 4px; line-height: 1.6; }
-.fc-day-rule { font-size: 11px; color: rgba(233,226,207,0.4); margin: 0 0 10px; line-height: 1.55; }
+.fc-day-rule { font-size: 12px; color: rgba(233,226,207,0.68); margin: 0 0 10px; line-height: 1.55; }
 .fc-todo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .fc-todo-h { font-size: 12px; font-weight: 700; letter-spacing: .06em; margin-bottom: 4px; }
 .fc-todo-do { color: #8fd6a2; }
 .fc-todo-avoid { color: #f19a88; }
 .fc-todo ul { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.65; color: #eadfc4; }
-.fc-src { font-size: 10px; color: rgba(233,226,207,0.45); white-space: nowrap; }
+.fc-src { font-size: 12px; color: rgba(233,226,207,0.68); white-space: nowrap; }
 .fc-hours { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: rgba(233,226,207,0.75); }
 .fc-hours span { color: #f6dc94; font-weight: 600; }
 .fc-dl { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 6px 12px; margin: 0 0 14px; font-size: 12.5px; }
@@ -648,7 +647,7 @@ const CSS = `
   min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .fc-idle-sym { font-size: 42px; color: rgba(212,168,67,0.5); margin-bottom: 6px; animation: fc-turn 18s linear infinite; display: inline-block; }
 .fc-idle p { margin: 0; }
-.fc-note { font-size: 11px; color: rgba(233,226,207,0.4); margin: 0; }
+.fc-note { font-size: 12px; color: rgba(233,226,207,0.68); margin: 0; }
 @media (max-width: 900px) {
   .fc-body { grid-template-columns: 1fr; gap: 28px; }
   .fc-root { padding: 44px 14px 36px; border-radius: 22px; }

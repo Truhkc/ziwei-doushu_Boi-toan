@@ -110,9 +110,6 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-3"
       >
-        <div className="text-[10px] tracking-[0.5em] uppercase mb-1" style={{ color: 'var(--t-faint)' }}>
-          Zi Wei Dou Shu
-        </div>
         <h2 className="text-sm tracking-[0.25em] font-medium" style={{ color: 'var(--t-gold)' }}>
           {chart.birthInfo.name ? `${chart.birthInfo.name} · ` : ''}{t('board.title')}
         </h2>
@@ -122,7 +119,7 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
       <div
         className="grid rounded-xl overflow-hidden relative"
         style={{
-          gridTemplateColumns: 'repeat(4, 1fr)',
+          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
           gridTemplateRows: 'repeat(4, auto)',
           gap: '1px',
           background: 'var(--t-border)',
@@ -165,11 +162,11 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
           </div>
 
           <div className="text-center space-y-1">
-            <div className="text-[9px] tracking-[0.3em] font-medium" style={{ color: 'var(--t-gold)' }}>{t('board.brand')}</div>
-            <div className="text-[10px] space-y-0.5" style={{ color: 'var(--t-faint)' }}>
-              <div>{t('board.ming')} <span style={{ color: 'var(--t-gold)', opacity: 0.7 }}>{term(BRANCHES[chart.mingGongBranch])}</span></div>
-              <div>{t('board.shen')} <span className="text-sky-500/70">{term(BRANCHES[chart.shenGongBranch])}</span></div>
-              <div className="text-[9px]" style={{ color: 'var(--t-gold)', opacity: 0.75 }}>{term(chart.wuxingJuName)}</div>
+            <div className="text-[12px] tracking-[0.3em] font-medium" style={{ color: 'var(--t-gold)' }}>{t('board.brand')}</div>
+            <div className="text-[12px] space-y-0.5" style={{ color: 'var(--t-faint)' }}>
+              <div>{t('board.ming')} <span style={{ color: 'var(--t-gold)' }}>{term(BRANCHES[chart.mingGongBranch])}</span></div>
+              <div>{t('board.shen')} <span className="text-sky-400">{term(BRANCHES[chart.shenGongBranch])}</span></div>
+              <div className="text-[12px]" style={{ color: 'var(--t-gold)' }}>{term(chart.wuxingJuName)}</div>
             </div>
           </div>
 
@@ -178,9 +175,9 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
             return (
               <div className="border border-purple-500/30 rounded-lg px-3 py-1.5 text-center"
                 style={{ background: 'rgba(147,51,234,0.06)' }}>
-                <div className="text-[8px] text-purple-500/80 mb-0.5 tracking-wider">{t('board.currentDaxian')}</div>
+                <div className="text-[10px] text-purple-400 mb-0.5 tracking-wider">{t('board.currentDaxian')}</div>
                 <div className="text-[12px] text-purple-400 font-medium tabular-nums">{dx.startAge}–{dx.endAge}{t('board.ageSuffix')}</div>
-                <div className="text-[9px] text-purple-500/60">{term(dx.palaceName)}</div>
+                <div className="text-[12px] text-purple-400">{term(dx.palaceName)}</div>
               </div>
             );
           })()}
@@ -273,7 +270,7 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.7 }}
-        className="mt-3 flex items-center justify-center gap-2 text-[9px] flex-wrap"
+        className="mt-3 flex items-center justify-center gap-2 text-[12px] flex-wrap"
       >
         {[
           { h: sihua('禄'), c: 'text-emerald-500 border-emerald-500/30' },

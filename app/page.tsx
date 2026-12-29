@@ -157,79 +157,51 @@ const SECTIONS_VI = [
   {
     key: 'chart',
     name: 'Lá số',
-    en: 'Chart',
     desc: '14 chính tinh · 12 cung · tứ hoá · đại hạn lưu niên',
-    status: 'ready' as const,
-    when: 'Dùng được',
     icon: '◉',
-    note: '',
     href: '/chart',
   },
   {
     key: 'heming',
     name: 'Hợp bàn',
-    en: 'Compatibility',
     desc: 'Đối chiếu hai lá số · song cung Phu Thê và Phúc Đức',
-    status: 'ready' as const,
-    when: 'Dùng được',
     icon: '⊙',
-    note: '',
     href: '/heming',
   },
   {
     key: 'lich',
     name: 'Ngày hoàng đạo',
-    en: 'Almanac',
     desc: 'La bàn chọn ngày · nên kiêng · chọn ngày theo việc',
-    status: 'ready' as const,
-    when: 'Dùng được',
     icon: '☷',
-    note: '',
     href: '/lich',
   },
   {
     key: 'library',
     name: 'Cổ tịch',
-    en: 'Classics',
     desc: 'Toàn Thư · Toàn Tập · Cốt Tuỷ Phú · tìm toàn văn',
-    status: 'ready' as const,
-    when: 'Dùng được',
     icon: '⊕',
-    note: '',
     href: '/library',
   },
   {
     // Trang tĩnh gộp từ repo gieo-que (public/kinh-dich.html), không qua router của Next
     key: 'kinhdich',
     name: 'Gieo quẻ',
-    en: 'I Ching',
     desc: 'Gieo quẻ Kinh Dịch · 64 quẻ · hào động',
-    status: 'ready' as const,
-    when: 'Dùng được',
     icon: '☯',
-    note: '',
     href: '/kinh-dich.html',
   },
   {
     key: 'bazi',
     name: 'Bát tự',
-    en: 'Four Pillars',
     desc: 'Tứ trụ · thập thần · ngũ hành · đại vận · AI luận',
-    status: 'ready' as const,
-    when: 'Dùng được',
     icon: '☰',
-    note: '',
     href: '/bat-tu',
   },
   {
     key: 'xemngay',
     name: 'Xem ngày',
-    en: 'Almanac',
     desc: 'Hoàng đạo · nên / kiêng · giờ tốt · chọn ngày',
-    status: 'ready' as const,
-    when: 'Dùng được',
     icon: '◷',
-    note: '',
     href: '/xem-ngay',
   },
 ];
@@ -238,78 +210,50 @@ const SECTIONS_ZH: typeof SECTIONS_VI = [
   {
     key: 'chart',
     name: '排盘',
-    en: 'Chart',
     desc: '14 主星 · 12 宫 · 四化 · 大限流年',
-    status: 'ready' as const,
-    when: '可用',
     icon: '◉',
-    note: '',
     href: '/chart',
   },
   {
     key: 'heming',
     name: '合盘',
-    en: 'Compatibility',
     desc: '双盘对照 · 夫妻宫与福德宫联参',
-    status: 'ready' as const,
-    when: '可用',
     icon: '⊙',
-    note: '',
     href: '/heming',
   },
   {
     key: 'lich',
     name: '黄道吉日',
-    en: 'Almanac',
     desc: '罗盘择日 · 宜忌 · 按事择日',
-    status: 'ready' as const,
-    when: '可用',
     icon: '☷',
-    note: '',
     href: '/lich',
   },
   {
     key: 'library',
     name: '古籍',
-    en: 'Classics',
     desc: '全书 · 全集 · 骨髓赋 · 全文检索',
-    status: 'ready' as const,
-    when: '可用',
     icon: '⊕',
-    note: '',
     href: '/library',
   },
   {
     key: 'kinhdich',
     name: '易经占卜',
-    en: 'I Ching',
     desc: '六十四卦 · 动爻',
-    status: 'ready' as const,
-    when: '可用',
     icon: '☯',
-    note: '',
     href: '/kinh-dich.html',
   },
   {
     key: 'bazi',
     name: '八字',
-    en: 'Four Pillars',
     desc: '四柱 · 十神 · 五行 · 大运 · AI 解读',
-    status: 'ready' as const,
-    when: '可用',
     icon: '☰',
-    note: '',
     href: '/bat-tu',
   },
   {
     key: 'xemngay',
     name: '黄历',
-    en: 'Almanac',
     desc: '黄道 · 宜忌 · 吉时 · 择日',
-    status: 'ready' as const,
-    when: '可用',
     icon: '◷',
-    note: '',
     href: '/xem-ngay',
   },
 ];
@@ -379,11 +323,11 @@ function useColors(theme: Theme) {
                     : 'linear-gradient(160deg,#4A3A1E 0%,#8A6B35 42%,#5A4624 72%,#7A5F2E 100%)',
     goldSolid:    d ? '#E2C379'                                : '#7A5F2E',
     goldLine:     d ? 'rgba(226,195,121,0.36)'                 : 'rgba(122,95,46,0.34)',
-    tagText:      d ? 'rgba(226,195,121,0.60)'                 : 'rgba(90,70,36,0.66)',
+    tagText:      d ? 'rgba(226,195,121,0.82)'                 : '#6B552C',
     textPrimary:  d ? '#EDE6D6'                                : '#221E18',
     textSecond:   d ? '#C3BCAB'                                : '#4A4238',
     textMuted:    d ? '#9FADB6'                                : '#6B6356',
-    textFaint:    d ? 'rgba(237,230,214,0.46)'                 : '#99907F',
+    textFaint:    d ? 'rgba(237,230,214,0.62)'                 : '#6F675A',
     accent:       d ? '#6E9EA8'                                : '#4A6B62',
     accentSoft:   d ? 'rgba(110,158,168,0.16)'                 : 'rgba(74,107,98,0.10)',
     cardBg:       d ? 'rgba(243,236,220,0.035)'                : 'rgba(251,247,238,0.86)',
@@ -402,13 +346,11 @@ function useColors(theme: Theme) {
     niCardShadow: d ? '0 2px 20px rgba(0,0,0,0.38)'            : '0 2px 16px rgba(20,17,13,0.07)',
     starBg:       d ? 'rgba(243,236,220,0.035)'                : 'rgba(251,247,238,0.7)',
     starBorder:   d ? 'rgba(226,195,121,0.22)'                 : 'rgba(122,95,46,0.26)',
-    starText:     d ? 'rgba(226,195,121,0.74)'                 : 'rgba(90,70,36,0.72)',
+    starText:     d ? 'rgba(226,195,121,0.86)'                 : '#5E4A26',
     ctaBg:        d ? 'linear-gradient(135deg,#A4823C,#E2C379,#A4823C)'
                     : 'linear-gradient(135deg,#4A3A1E,#7A5F2E,#4A3A1E)',
     ctaText:      d ? '#070C11'                                : '#F7F2E6',
-    footerText:   d ? 'rgba(243,236,220,0.10)'                 : '#B9A478',
-    scrollLine:   d ? 'rgba(226,195,121,0.28)'                 : 'rgba(122,95,46,0.26)',
-    scrollText:   d ? 'rgba(243,236,220,0.14)'                 : '#AE9B74',
+    footerText:   d ? '#8798A2'                                : '#6F675A',
     altSection:   d ? 'rgba(243,236,220,0.018)'                : 'rgba(251,247,238,0.4)',
     quoteBg:      d ? 'rgba(226,195,121,0.035)'                : 'rgba(251,247,238,0.9)',
   };
@@ -581,7 +523,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
             );
           })}
         </div>
-        <p className="text-[10px] tracking-widest transition-colors duration-300"
+        <p className="text-[12px] tracking-widest transition-colors duration-300"
           style={{ color: c.textFaint }}>{t('home.niMethod')}</p>
       </div>
     );
@@ -597,7 +539,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
           { group: t('home.starGroup.tianfu'), stars: ['天府', '太阴', '贪狼', '巨门', '天相', '天梁', '七杀', '破军'] },
         ].map(group => (
           <div key={group.group}>
-            <div className="text-[11px] tracking-widest mb-2 transition-colors duration-300"
+            <div className="text-[12px] tracking-widest mb-2 transition-colors duration-300"
               style={{ color: c.textFaint }}>{group.group}</div>
             <div className="flex flex-wrap gap-1.5">
               {group.stars.map(s => (
@@ -619,10 +561,10 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
           </div>
         ))}
         <div>
-          <div className="text-[11px] tracking-widest mb-2 transition-colors duration-300"
+          <div className="text-[12px] tracking-widest mb-2 transition-colors duration-300"
             style={{ color: c.textFaint }}>{t('home.sihuaFlying')}</div>
           <div className="flex gap-2 flex-wrap">
-            {[['化禄', 'rgba(52,211,153,0.7)'], ['化权', 'rgba(96,165,250,0.7)'], ['化科', 'rgba(250,204,21,0.7)'], ['化忌', 'rgba(248,113,113,0.7)']].map(([label, color]) => (
+            {[['化禄', 'var(--lu)'], ['化权', 'var(--quan)'], ['化科', 'var(--ke)'], ['化忌', 'var(--ji)']].map(([label, color]) => (
               <motion.button key={label}
                 onClick={() => setSel(sel === label ? null : label)}
                 whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }}
@@ -648,7 +590,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
               style={{ border: `1px solid ${c.goldLine}`, background: c.featureBg }}>
               <div className="flex items-center gap-2 mb-1.5">
                 <span className="text-sm font-semibold" style={{ color: c.goldSolid }}>{sihuaLabel(sel ?? '')}</span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full" style={{ color: c.tagText, border: `1px solid ${c.goldLine}` }}>{selInfo.attr}</span>
+                <span className="text-[12px] px-2 py-0.5 rounded-full" style={{ color: c.tagText, border: `1px solid ${c.goldLine}` }}>{selInfo.attr}</span>
               </div>
               <p className="text-xs leading-relaxed" style={{ color: c.textSecond }}>{selInfo.brief}</p>
             </motion.div>
@@ -680,7 +622,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.15 }}
             className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className="max-w-[85%] text-[11px] px-3 py-2 rounded-lg leading-relaxed"
+            <div className="max-w-[85%] text-[12px] px-3 py-2 rounded-lg leading-relaxed"
               style={{
                 border: `1px solid ${m.role === 'user' ? c.goldLine : c.cardBorder}`,
                 background: m.role === 'user' ? c.starBg : c.featureBg,
@@ -722,13 +664,13 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
             <div className="w-1.5 h-1.5 rounded-full flex-shrink-0"
               style={{ background: p.ok ? 'rgba(96,165,250,0.6)' : 'rgba(251,146,60,0.6)' }} />
             <div>
-              <div className="text-[11px] font-medium"
-                style={{ color: p.ok ? 'rgba(147,197,253,0.8)' : 'rgba(253,186,116,0.8)' }}>{p.name}</div>
-              <div className="text-[10px]" style={{ color: c.textMuted }}>{p.desc}</div>
+              <div className="text-[12px] font-medium"
+                style={{ color: p.ok ? 'var(--quan)' : 'var(--ji)' }}>{p.name}</div>
+              <div className="text-[12px]" style={{ color: c.textMuted }}>{p.desc}</div>
             </div>
           </motion.div>
         ))}
-        <div className="text-[9px] mt-2 tracking-wider text-center" style={{ color: c.textFaint }}>
+        <div className="text-[12px] mt-2 tracking-wider text-center" style={{ color: c.textFaint }}>
           {t('home.patternsCount')}
         </div>
       </div>
@@ -782,11 +724,9 @@ export default function HomePage() {
       </div>
 
       {/* ── 顶部导航 ── nav 与 hero 同色（c.bgBase），无 blur 无 border，彻底无色差带 */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 py-3 sm:py-4 gap-2"
-        style={{
-          background: 'var(--bg-0)',
-        }}>
-        <div className="text-[11px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] font-medium transition-colors duration-300 flex-shrink-0"
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 pt-3 pb-6 gap-2 pointer-events-none [&>*]:pointer-events-auto"
+        style={{ background: 'linear-gradient(to bottom, var(--bg-0) 62%, transparent)' }}>
+        <div className="text-[12px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] font-medium transition-colors duration-300 flex-shrink-0"
           style={{ color: c.goldSolid }}>
           {t('home.nav.brand')}
         </div>
@@ -797,20 +737,20 @@ export default function HomePage() {
         <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
           <button
             onClick={() => router.push('/lich')}
-            className="nav-link hidden sm:inline-flex text-xs px-1 py-1 tracking-[0.18em]"
+            className="nav-link hidden sm:inline-flex text-[13px] px-1 py-2 tracking-[0.06em]"
             style={{ color: c.textMuted, ['--nav-rule' as string]: c.navBorder }}>
             {t('home.nav.lich')}
           </button>
-          <span className="hidden sm:inline mx-1 sm:mx-2 text-[10px]" style={{ color: c.navBorder }}>·</span>
+          <span className="hidden sm:inline mx-1 sm:mx-2 text-[12px]" style={{ color: c.navBorder }}>·</span>
           <button
             onClick={() => router.push('/heming')}
-            className="nav-link hidden sm:inline-flex text-xs px-1 py-1 tracking-[0.18em]"
+            className="nav-link hidden sm:inline-flex text-[13px] px-1 py-2 tracking-[0.06em]"
             style={{ color: c.textMuted, ['--nav-rule' as string]: c.navBorder }}>
             {t('home.nav.heming')}
           </button>
           <button
             onClick={() => router.push('/chart')}
-            className="inline-flex items-center gap-1 text-[11px] sm:text-xs tracking-[0.14em] rounded-full px-3.5 py-1.5 sm:ml-2 transition-colors duration-300"
+            className="inline-flex items-center gap-1 text-[13px] tracking-[0.06em] font-medium rounded-full px-4 min-h-[40px] sm:ml-2 transition-colors duration-300"
             style={{ color: c.ctaText, background: c.goldSolid }}>
             {t('home.cta')}
             <span aria-hidden style={{ fontSize: '0.9em' }}>›</span>
@@ -819,9 +759,15 @@ export default function HomePage() {
       </nav>
 
       {/* ══ HERO ══════════════════════════════════════════ */}
-      <section ref={heroRef} className="relative min-h-[82svh] lg:min-h-[92vh] flex flex-col items-center justify-center px-6 z-10 pb-24 pt-10">
-        {/* Viễn sơn khép chân màn hero */}
-        <InkMountains height={520} />
+      <section ref={heroRef} className="relative min-h-[100svh] lg:min-h-[92vh] flex flex-col items-center justify-center portrait:justify-start px-6 z-10 pb-24 pt-10 portrait:pt-20">
+        <InkMountains />
+        {/* Lạc khoản: dấu triện ở góc dưới bên trái, như chỗ hoạ sĩ ký tên trên tranh */}
+        <div className="hidden md:block absolute left-8 bottom-14">
+          <div className="ink-seal flex-col leading-none"
+            style={{ width: 44, height: 44, gap: 1, fontSize: 12.5, paddingTop: 1 }}>
+            {t('home.seal').split('|').map(line => <span key={line}>{line}</span>)}
+          </div>
+        </div>
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
           className="relative w-full mx-auto mt-6"
@@ -835,7 +781,7 @@ export default function HomePage() {
                   transition={{ duration: 0.7, delay: 0.1 }}
                   className="flex items-center gap-3 mb-6"
                 >
-                  <span className="text-[10px] tracking-[0.45em]" style={{ color: c.tagText }}>
+                  <span className="text-[12px] tracking-[0.2em]" style={{ color: c.tagText }}>
                     {t('home.hero.tag')}
                   </span>
                   <div className="h-px flex-1 max-w-[180px]"
@@ -859,7 +805,7 @@ export default function HomePage() {
                 <motion.p
                   initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.5 }}
-                  className="ink-title text-base md:text-xl mb-1.5"
+                  className="ink-title text-base md:text-xl mb-1.5 landscape:max-lg:max-w-[46vw]"
                   style={{ color: c.textSecond, letterSpacing: '0.06em' }}
                 >
                   {t('home.hero.line1')}
@@ -867,8 +813,8 @@ export default function HomePage() {
                 <motion.p
                   initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.6 }}
-                  className="text-[11px] md:text-xs tracking-[0.34em] mb-7"
-                  style={{ color: c.textMuted, opacity: 0.8 }}
+                  className="text-sm tracking-[0.12em] mb-7"
+                  style={{ color: c.textMuted }}
                 >
                   {t('home.hero.line2')}
                 </motion.p>
@@ -877,8 +823,8 @@ export default function HomePage() {
                 <motion.p
                   initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                   transition={{ duration: 1, delay: 0.95 }}
-                  className="max-w-[760px] text-[10px] md:text-[11px] leading-[2.2] mb-10"
-                  style={{ color: c.starText, letterSpacing: '0.16em' }}
+                  className="hidden lg:block max-w-[600px] text-[13px] leading-[2] mb-10"
+                  style={{ color: c.starText, letterSpacing: '0.06em' }}
                 >
                   {STARS.map(st => term(st.name)).join('  ·  ')}
                 </motion.p>
@@ -934,26 +880,6 @@ export default function HomePage() {
                   </svg>
                 </motion.div>
               </div>
-
-              {/* ── Lạc khoản dọc, treo ngay cạnh tiêu đề như trên tranh ── */}
-              <motion.div
-                initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 1.1 }}
-                className="hidden md:flex flex-col items-center gap-4 pt-2 shrink-0"
-              >
-                <div className="w-px h-20"
-                  style={{ background: `linear-gradient(to bottom, transparent, ${c.goldLine})` }} />
-                <div
-                  className="ink-seal flex-col leading-none"
-                  style={{ width: 44, height: 44, gap: 1, fontSize: 12.5, paddingTop: 1 }}
-                >
-                  {t('home.seal').split('|').map(line => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </div>
-                <div className="w-px h-10"
-                  style={{ background: `linear-gradient(to top, transparent, ${c.goldLine})` }} />
-              </motion.div>
             </div>
 
             {/* Một câu duy nhất, đặt thấp và nhỏ, như chú thích dưới tranh.
@@ -964,7 +890,7 @@ export default function HomePage() {
             <motion.p
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1.2 }}
-              className="mt-10 max-w-[520px] text-[12px] leading-relaxed"
+              className="mt-7 md:mt-10 max-w-[270px] md:max-w-[520px] text-sm leading-relaxed"
               style={{
                 color: c.textMuted,
                 textShadow: theme === 'dark'
@@ -976,41 +902,21 @@ export default function HomePage() {
             </motion.p>
           </div>
         </motion.div>
-
-        {/* 滚动提示（绝对定位，不影响 hero opacity 计算） */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-6 left-0 right-0 flex flex-col items-center gap-2 pointer-events-none">
-          <span className="text-[9px] tracking-[0.4em] uppercase" style={{ color: c.scrollText }}>{t('home.scrollMore')}</span>
-          <motion.div animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-            className="w-px h-8" style={{ background: `linear-gradient(to bottom, ${c.scrollLine}, transparent)` }} />
-        </motion.div>
       </section>
 
       {/* ══ 哲学引言 ══════════════════════════════════════ */}
-      <section className="relative z-10 overflow-hidden min-h-[82svh] lg:min-h-[92vh] flex items-center" style={{ padding: '72px 24px' }}>
-        <WeakBoundary line={c.navBorder} />
-        <div className="absolute inset-0"
-          style={{
-            background: theme === 'dark'
-              ? 'linear-gradient(to bottom, #020810 0%, #020810 6%, #030a18 22%, #0d0820 40%, #0a0618 68%, #030a18 86%, #020810 100%)'
-              : 'linear-gradient(to bottom, #f5efe0 0%, #f5efe0 6%, #c08055 18%, #6a2810 32%, #1e0a02 50%, #1e0a02 70%, #6a2810 84%, #f5efe0 100%)',
-            transition: 'background 0.4s ease',
-          }} />
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-          <span className="font-bold" style={{ fontSize: 'clamp(220px, 38vw, 460px)', color: 'rgba(212,168,67,0.012)', lineHeight: 1, fontFamily: 'serif' }}>命</span>
-        </div>
+      <section className="relative z-10 flex items-center px-6 py-20 lg:py-32">
         <FadeIn className="relative mx-auto text-center w-full" y={20}>
           <div className="flex items-center justify-center gap-4 mb-8">
             <div className="h-px w-16" style={{ background: 'linear-gradient(to right, transparent, rgba(212,168,67,0.45))' }} />
-            <span className="text-[10px] tracking-[0.55em] uppercase" style={{ color: 'rgba(212,168,67,0.5)' }}>{t('home.mingVanQuan')}</span>
+            <span className="text-[12px] tracking-[0.18em]" style={{ color: c.tagText }}>{t('home.mingVanQuan')}</span>
             <div className="h-px w-16" style={{ background: 'linear-gradient(to left, transparent, rgba(212,168,67,0.45))' }} />
           </div>
           <div className="space-y-3" style={{ maxWidth: '840px', margin: '0 auto' }}>
             {[
-              { text: t('home.scroll.l1'), size: 'clamp(17px, 2.2vw, 28px)', color: 'rgba(215,228,252,0.72)', delay: 0.1 },
-              { text: t('home.scroll.l2'), size: 'clamp(21px, 2.6vw, 32px)', color: 'rgba(220,232,250,0.74)', delay: 0.25 },
-              { text: t('home.scroll.l3'), size: 'clamp(24px, 3vw, 40px)', color: 'rgba(218,230,248,0.8)', delay: 0.34 },
+              { text: t('home.scroll.l1'), size: 'clamp(17px, 2.2vw, 28px)', color: c.textMuted, delay: 0.1 },
+              { text: t('home.scroll.l2'), size: 'clamp(21px, 2.6vw, 32px)', color: c.textSecond, delay: 0.25 },
+              { text: t('home.scroll.l3'), size: 'clamp(24px, 3vw, 40px)', color: c.textPrimary, delay: 0.34 },
             ].map((line, i) => (
               <motion.p key={i}
                 initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
@@ -1038,11 +944,6 @@ export default function HomePage() {
             : 'linear-gradient(to bottom, transparent 0%, rgba(184,146,42,0.04) 50%, transparent 100%)',
         }}>
         <FadeIn className="text-center mb-14">
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <div className="h-px w-12" style={{ background: `linear-gradient(to right, transparent, ${c.goldLine})` }} />
-            <span className="text-[10px] tracking-[0.4em] uppercase" style={{ color: c.goldSolid, opacity: 0.7 }}>Curriculum</span>
-            <div className="h-px w-12" style={{ background: `linear-gradient(to left, transparent, ${c.goldLine})` }} />
-          </div>
           <div className="text-2xl lg:text-3xl font-bold mb-2 tracking-[0.15em]" style={{ color: c.textPrimary }}>
             {t('home.sections.title')}
           </div>
@@ -1053,91 +954,37 @@ export default function HomePage() {
 
         <div className="max-w-sm lg:max-w-5xl mx-auto relative">
           {/* 横向连接线（仅桌面）*/}
-          <div className="hidden lg:block absolute top-7 left-[7.14%] right-[7.14%] h-0.5"
+          <div className="hidden lg:block absolute top-7 left-[7.14%] right-[7.14%] h-px"
             style={{
-              background: `linear-gradient(90deg, ${c.goldSolid} 0%, ${c.goldSolid} 25%, ${c.goldLine} 25%)`,
-              opacity: 0.6,
+              background: c.goldLine,
             }} />
 
           {/* 纵向连接线（仅手机）—— 圆点贴在线上，做"地铁线路图"风格 */}
           <div className="lg:hidden absolute left-7 top-7 bottom-7 w-px -translate-x-1/2"
             style={{
-              background: `linear-gradient(180deg, ${c.goldSolid} 0%, ${c.goldSolid} 22%, ${c.goldLine} 22%)`,
-              opacity: 0.6,
+              background: c.goldLine,
             }} />
 
-          <div className="flex flex-col gap-5 lg:grid lg:grid-cols-7 lg:gap-3">
-            {SECTIONS[locale].map((s, i) => {
-              const ready = s.status === 'ready';
-              return (
-                <motion.div key={s.key}
-                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.15, duration: 0.5 }}
-                  viewport={{ once: true }}
-                  className="relative flex flex-row lg:flex-col items-center lg:items-center text-left lg:text-center gap-4 lg:gap-0">
-                  {/* 节点圆 */}
-                  <div className="relative w-14 h-14 shrink-0 rounded-full flex items-center justify-center lg:mb-3"
-                    style={{
-                      background: ready
-                        ? `linear-gradient(135deg, ${c.goldSolid} 0%, ${c.goldSolid}cc 100%)`
-                        : (theme === 'dark' ? 'rgba(184,146,42,0.05)' : '#fdf8ee'),
-                      border: ready ? 'none' : `2px dashed ${c.goldLine}`,
-                      color: ready ? '#fff' : c.textMuted,
-                      boxShadow: ready ? `0 4px 16px ${c.goldSolid}55` : 'none',
-                    }}>
-                    <span className="text-2xl">{s.icon}</span>
-                    {ready && (
-                      <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] text-white"
-                        style={{ background: '#10b981', boxShadow: '0 2px 6px rgba(16,185,129,0.4)' }}>
-                        ✓
-                      </div>
-                    )}
-                  </div>
-                  {/* 文字组：手机端右排单列；桌面端居中堆叠 */}
-                  <div className="flex-1 lg:flex-none flex flex-col items-start lg:items-center min-w-0">
-                    {/* 顶行：时间标签 + 板块名 + note（手机端 inline；桌面端依然分行） */}
-                    <div className="flex items-baseline gap-2 lg:flex-col lg:gap-0 lg:mb-1">
-                      <div className="text-[10px] tracking-[0.25em] lg:mb-1.5"
-                        style={{ color: ready ? '#10b981' : c.textMuted, fontWeight: 500 }}>
-                        {s.when}
-                      </div>
-                      <div className="text-base lg:text-xl font-semibold tracking-[0.15em]"
-                        style={{ color: c.textPrimary }}>
-                        {s.name}
-                      </div>
-                      {s.note && (
-                        <div className="text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full lg:hidden"
-                          style={{
-                            color: c.goldSolid,
-                            background: theme === 'dark' ? 'rgba(184,146,42,0.1)' : 'rgba(184,146,42,0.08)',
-                            border: `1px solid ${c.goldLine}`,
-                            opacity: 0.85,
-                          }}>
-                          {s.note}
-                        </div>
-                      )}
-                    </div>
-                    {/* 桌面专属 note（手机已在顶行 inline 展示）*/}
-                    {s.note && (
-                      <div className="hidden lg:block text-[9px] tracking-[0.15em] mb-1.5 px-2 py-0.5 rounded-full"
-                        style={{
-                          color: c.goldSolid,
-                          background: theme === 'dark' ? 'rgba(184,146,42,0.1)' : 'rgba(184,146,42,0.08)',
-                          border: `1px solid ${c.goldLine}`,
-                          opacity: 0.85,
-                        }}>
-                        {s.note}
-                      </div>
-                    )}
-                    {/* 简介 */}
-                    <div className="text-[11px] lg:text-xs leading-relaxed lg:max-w-[160px] mt-0.5 lg:mt-0"
-                      style={{ color: c.textSecond }}>
-                      {s.desc}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+          <div className="flex flex-col gap-2 lg:grid lg:grid-cols-7 lg:gap-3">
+            {SECTIONS[locale].map(s => (
+              <a key={s.key} href={s.href}
+                className="group relative flex flex-row lg:flex-col items-center text-left lg:text-center gap-4 lg:gap-0 py-1.5 lg:py-0">
+                <span aria-hidden
+                  className="w-14 h-14 shrink-0 rounded-full flex items-center justify-center text-2xl lg:mb-3 transition-colors"
+                  style={{ background: 'var(--bg-0)', border: `1.5px solid ${c.goldSolid}`, color: c.goldSolid }}>
+                  {s.icon}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-base lg:text-[17px] font-semibold tracking-wide lg:whitespace-nowrap group-hover:underline underline-offset-4"
+                    style={{ color: c.textPrimary }}>
+                    {s.name}
+                  </span>
+                  <span className="block text-[13px] leading-relaxed mt-0.5" style={{ color: c.textMuted }}>
+                    {s.desc}
+                  </span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -1146,7 +993,7 @@ export default function HomePage() {
       <section className="relative z-10">
         {FEATURES[locale].map((feature, i) => (
           <div key={i}
-            className={`flex items-center px-6 md:px-10 lg:px-14 py-20 md:py-24 ${i <= 2 ? 'min-h-[82svh] lg:min-h-[92vh]' : ''}`}
+            className={`flex items-center px-6 md:px-10 lg:px-14 py-12 md:py-24 ${i <= 2 ? 'lg:min-h-[92vh]' : ''}`}
             style={{ background: i % 2 === 1 ? c.altSection : 'transparent' }}>
             <div className="mx-auto w-full" style={{ maxWidth: '1280px' }}>
               <div className={`grid grid-cols-1 ${i % 2 === 0 ? 'lg:grid-cols-[0.45fr_0.55fr]' : 'lg:grid-cols-[0.55fr_0.45fr]'} gap-10 lg:gap-16 items-start ${i % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}>
@@ -1155,7 +1002,7 @@ export default function HomePage() {
                   <FadeIn delay={0}>
                     <div className="flex items-center gap-3 mb-6">
                       <div className="h-px w-8" style={{ background: c.goldLine }} />
-                      <span className="text-[10px] tracking-[0.5em] uppercase" style={{ color: c.tagText }}>{feature.tag}</span>
+                      <span className="text-[12px] tracking-[0.18em]" style={{ color: c.tagText }}>{feature.tag}</span>
                     </div>
                   </FadeIn>
                   <FadeIn delay={0.1}>
@@ -1184,11 +1031,10 @@ export default function HomePage() {
                 {/* 视觉装饰区 */}
                 <div className={i % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}>
                   <FadeIn delay={0.15}>
-                    <div className="relative rounded-2xl overflow-hidden p-8 md:p-12"
+                    <div className="relative rounded-2xl overflow-hidden p-5 md:p-12 lg:min-h-[320px]"
                       style={{
                         border: `1px solid ${c.featureBord}`,
                         background: c.featureBg,
-                        minHeight: i <= 1 ? '540px' : i === 2 ? '460px' : '320px',
                         boxShadow: c.cardShadow,
                       }}>
                       <FeatureVisual index={i} colors={c} />
@@ -1202,17 +1048,12 @@ export default function HomePage() {
       </section>
 
       {/* ══ 天·地·人 三分理论 ════════════════════════════ */}
-      <section className="relative z-10 flex items-center px-6 md:px-10 lg:px-14 py-20"
-        style={{ background: c.altSection, minHeight: '82svh' }}>
+      <section className="relative z-10 flex items-center px-6 md:px-10 lg:px-14 py-14 md:py-20"
+        style={{ background: c.altSection }}>
         <WeakBoundary line={c.navBorder} />
         <div className="mx-auto w-full" style={{ maxWidth: '1280px' }}>
           <FadeIn>
             <div className="text-center mb-10">
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="h-px w-12" style={{ background: `linear-gradient(to right, transparent, ${c.goldLine})` }} />
-                <span className="text-[10px] tracking-[0.5em] uppercase" style={{ color: c.tagText }}>Ni Haixia · Philosophy</span>
-                <div className="h-px w-12" style={{ background: `linear-gradient(to left, transparent, ${c.goldLine})` }} />
-              </div>
               <h2 className={`ink-title grad-text ${theme === 'dark' ? 'grad-text-dark' : 'grad-text-light'} font-bold mb-5 tracking-tight`}
                 style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>
                 {t('home.trio.title')}
@@ -1229,8 +1070,8 @@ export default function HomePage() {
               pct: '⅓',
               ...[
                 { color: c.goldSolid, borderColor: c.goldLine },
-                { color: 'rgba(96,165,250,0.9)', borderColor: 'rgba(96,165,250,0.3)' },
-                { color: 'rgba(100,216,139,0.9)', borderColor: 'rgba(100,216,139,0.3)' },
+                { color: 'var(--quan)', borderColor: 'rgba(96,165,250,0.3)' },
+                { color: 'var(--lu)', borderColor: 'rgba(100,216,139,0.3)' },
               ][i],
             })).map((item, i) => (
               <FadeIn key={item.glyph} delay={0.1 + i * 0.12}>
@@ -1241,12 +1082,12 @@ export default function HomePage() {
                     <div className="text-5xl font-bold leading-none" style={{ color: item.color }}>{item.glyph}</div>
                     <div className="text-right">
                       <div className="text-2xl font-bold" style={{ color: item.color }}>{item.pct}</div>
-                      <div className="text-[9px] mt-0.5 tracking-widest" style={{ color: c.textMuted }}>of life</div>
+                      <div className="text-[12px] mt-0.5 tracking-widest" style={{ color: c.textMuted }}>{locale === 'zh' ? '人生' : 'đời người'}</div>
                     </div>
                   </div>
                   <div className="mb-3">
                     <div className="text-sm font-medium mb-0.5" style={{ color: item.color }}>{item.label}</div>
-                    <div className="text-[10px] tracking-wider" style={{ color: c.textMuted }}>{item.sub}</div>
+                    <div className="text-[12px] tracking-wider" style={{ color: c.textMuted }}>{item.sub}</div>
                   </div>
                   <div className="h-px mb-4" style={{ background: item.borderColor }} />
                   <p className="text-xs leading-relaxed flex-1" style={{ color: c.textSecond }}>{item.desc}</p>
@@ -1259,21 +1100,21 @@ export default function HomePage() {
               <p className="text-sm leading-relaxed" style={{ color: c.textSecond }}>
                 {t('home.trio.quote')}
               </p>
-              <p className="mt-2 text-[10px] tracking-widest" style={{ color: c.tagText }}>— {t('home.niName')}</p>
+              <p className="mt-2 text-[12px] tracking-widest" style={{ color: c.tagText }}>— {t('home.niName')}</p>
             </div>
           </FadeIn>
         </div>
       </section>
 
       {/* ══ 倪海厦介绍 ════════════════════════════════════ */}
-      <section className="relative z-10 flex items-center px-6 md:px-10 lg:px-14 py-20" style={{ minHeight: '82svh' }}>
+      <section className="relative z-10 flex items-center px-6 md:px-10 lg:px-14 py-14 md:py-20">
         <WeakBoundary line={c.navBorder} />
         <div className="mx-auto w-full" style={{ maxWidth: '1280px' }}>
           <FadeIn>
             <div className="text-center mb-10">
               <div className="flex items-center justify-center gap-3 mb-6">
                 <div className="h-px w-12" style={{ background: `linear-gradient(to right, transparent, ${c.goldLine})` }} />
-                <span className="text-[10px] tracking-[0.5em] uppercase" style={{ color: c.tagText }}>Master · 1953 – 2012</span>
+                <span className="text-[12px] tracking-[0.18em]" style={{ color: c.tagText }}>1953 – 2012</span>
                 <div className="h-px w-12" style={{ background: `linear-gradient(to left, transparent, ${c.goldLine})` }} />
               </div>
               <h2 className={`ink-title grad-text ${theme === 'dark' ? 'grad-text-dark' : 'grad-text-light'} font-bold mb-6 tracking-tight`}
@@ -1294,9 +1135,9 @@ export default function HomePage() {
                 {BIO[locale].stats.map(item => (
                   <div key={item.label} className="text-center rounded-xl px-4 py-3"
                     style={{ border: `1px solid ${c.niDivider}`, background: 'rgba(255,255,255,0.02)' }}>
-                    <div className="text-[10px] tracking-[0.3em] mb-1" style={{ color: c.textFaint }}>{item.label}</div>
+                    <div className="text-[12px] tracking-[0.3em] mb-1" style={{ color: c.textFaint }}>{item.label}</div>
                     <div className="text-2xl font-semibold mb-0.5" style={{ color: c.goldSolid }}>{item.value}</div>
-                    <div className="text-[11px]" style={{ color: c.textMuted }}>{item.sub}</div>
+                    <div className="text-[12px]" style={{ color: c.textMuted }}>{item.sub}</div>
                   </div>
                 ))}
               </div>
@@ -1325,7 +1166,7 @@ export default function HomePage() {
                   <div className="flex items-start gap-3 mb-3">
                     <div className="flex-shrink-0 w-5 h-5 rounded-full border flex items-center justify-center mt-0.5"
                       style={{ borderColor: c.goldLine }}>
-                      <span className="text-[9px]" style={{ color: c.goldSolid }}>{i + 1}</span>
+                      <span className="text-[12px]" style={{ color: c.goldSolid }}>{i + 1}</span>
                     </div>
                     <h3 className="text-sm font-medium leading-relaxed" style={{ color: c.goldSolid }}>{teaching.title}</h3>
                   </div>
@@ -1347,11 +1188,6 @@ export default function HomePage() {
               boxShadow: c.cardShadow,
             }}>
             <FadeIn>
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="h-px w-8" style={{ background: c.goldLine }} />
-                <span className="text-[10px] tracking-[0.5em] uppercase" style={{ color: c.tagText }}>Compatibility · Analysis</span>
-                <div className="h-px w-8" style={{ background: c.goldLine }} />
-              </div>
               <h2 className={`ink-title grad-text ${theme === 'dark' ? 'grad-text-dark' : 'grad-text-light'} font-bold mb-4 tracking-tight`}
                 style={{ fontSize: 'clamp(26px, 3.5vw, 40px)' }}>
                 {t('home.heming.title')}
@@ -1397,9 +1233,9 @@ export default function HomePage() {
       </section>
 
       {/* ══ 最终 CTA ══════════════════════════════════════ */}
-      <section className="relative z-10 py-40 px-6 text-center" style={{ background: c.altSection }}>
+      <section className="relative z-10 py-20 md:py-32 px-6 text-center" style={{ background: c.altSection }}>
         <FadeIn>
-          <p className="text-[10px] tracking-[0.6em] uppercase mb-6" style={{ color: c.tagText }}>{t('home.final.tag')}</p>
+          <p className="text-[12px] tracking-[0.18em] mb-6" style={{ color: c.tagText }}>{t('home.final.tag')}</p>
           <h2 className={`ink-title grad-text ${theme === 'dark' ? 'grad-text-dark' : 'grad-text-light'} font-bold mb-8 tracking-tight leading-tight`}
             style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
             {t('home.final.title1')}<br />{t('home.final.title2')}
@@ -1438,50 +1274,31 @@ export default function HomePage() {
 
         {/* 4 板块导航占位（已上线 + 即将开放）*/}
         <div className="max-w-4xl mx-auto mb-8">
-          <div className="text-[9px] tracking-[0.3em] text-center mb-4 uppercase"
-            style={{ color: c.textMuted, opacity: 0.6 }}>
-            Các khu vực của trang
+          <div className="text-[12px] tracking-[0.3em] text-center mb-2"
+            style={{ color: c.textMuted }}>
+            {t('home.sections.title')}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {SECTIONS[locale].map(s => {
-              const ready = s.status === 'ready';
-              return (
-                <a
-                  key={s.key}
-                  href={s.href}
-                  className="rounded-lg px-3 py-3 text-center transition-all"
-                  style={{
-                    background: ready ? c.starBg : 'transparent',
-                    border: `1px ${ready ? 'solid' : 'dashed'} ${ready ? c.goldLine : c.navBorder}`,
-                    cursor: ready ? 'pointer' : 'not-allowed',
-                    opacity: ready ? 1 : 0.5,
-                    textDecoration: 'none',
-                  }}
-                >
-                  <div className="text-base font-semibold mb-0.5 tracking-[0.1em]"
-                    style={{ color: ready ? c.goldSolid : c.textMuted }}>
-                    {s.name}
-                  </div>
-                  <div className="text-[9px] tracking-wider"
-                    style={{ color: ready ? '#10b981' : c.textMuted }}>
-                    {s.when}
-                  </div>
-                </a>
-              );
-            })}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-3">
+            {SECTIONS[locale].map(s => (
+              <a key={s.key} href={s.href}
+                className="py-3 text-center text-sm font-medium hover:underline underline-offset-4"
+                style={{ color: c.goldSolid }}>
+                {s.name}
+              </a>
+            ))}
           </div>
         </div>
 
         <div className="text-center">
-          <p className="text-[10px] tracking-wider mb-3" style={{ color: c.footerText }}>
+          <p className="text-[12px] tracking-wider mb-3" style={{ color: c.footerText }}>
             {t('home.footer.line1')}
           </p>
-          <p className="text-[10px] tracking-wider mb-3 max-w-2xl mx-auto leading-relaxed"
-            style={{ color: c.footerText, opacity: 0.85 }}>
+          <p className="text-[12px] tracking-wider mb-3 max-w-2xl mx-auto leading-relaxed"
+            style={{ color: c.footerText }}>
             {t('home.footer.line2')}<br className="sm:hidden" />
             {t('home.footer.line3')}
           </p>
-          <p className="text-[10px] tracking-wider" style={{ color: c.footerText }}>
+          <p className="text-[12px] tracking-wider" style={{ color: c.footerText }}>
             <a href="/terms" style={{ color: c.footerText, textDecoration: 'underline' }}>{t('home.footer.terms')}</a>
             {' · '}
             <a href="/privacy" style={{ color: c.footerText, textDecoration: 'underline' }}>{t('home.footer.privacy')}</a>

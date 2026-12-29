@@ -170,7 +170,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
   // biển), nhấn vàng kim, chữ phụ ngả lam-xám.
   const bg = isDark ? 'rgba(13,21,27,0.82)' : 'rgba(251,247,238,0.92)';
   const border = isDark ? 'rgba(226,195,121,0.2)' : 'rgba(154,123,64,0.22)';
-  const labelClr = isDark ? 'rgba(159,173,182,0.92)' : 'rgba(107,99,86,0.8)';
+  const labelClr = isDark ? '#A9B6BE' : '#5E564A';
   const inputBg = isDark ? 'rgba(243,236,220,0.05)' : 'rgba(255,252,244,0.85)';
   const inputBorder = isDark ? 'rgba(226,195,121,0.2)' : 'rgba(122,95,46,0.22)';
   const inputClr = isDark ? '#EDE6D6' : '#221E18';
@@ -184,7 +184,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
   const summaryBorder = isDark ? 'rgba(226,195,121,0.3)' : 'rgba(154,123,64,0.28)';
   const summaryClr = isDark ? 'rgba(226,195,121,0.92)' : 'rgba(122,95,46,0.9)';
   // Chữ phụ (ghi chú kinh độ, mũi tên canh giờ...) ngả lam-xám cho hợp nền
-  const subtleClr = isDark ? 'rgba(159,173,182,0.8)' : 'rgba(140,110,60,0.5)';
+  const subtleClr = isDark ? '#93A2AB' : '#6F675A';
 
   const inputStyle = {
     background: inputBg,
@@ -192,7 +192,8 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
     color: inputClr,
     borderRadius: '14px',
     padding: '10px 14px',
-    fontSize: '13px',
+    fontSize: '14px',
+    minHeight: '44px',
     width: '100%',
     outline: 'none',
     transition: 'border-color 0.2s',
@@ -209,7 +210,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             animate={{ opacity: 1, y: 0, height: 'auto' }}
             exit={{ opacity: 0, y: -4, height: 0 }}
             transition={{ duration: 0.18 }}
-            style={{ color: errorClr, fontSize: '11px', marginTop: '4px' }}
+            style={{ color: errorClr, fontSize: '13px', marginTop: '4px' }}
           >
             ✕ {msg}
           </motion.p>
@@ -226,10 +227,10 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      style={{ background: bg, border: `1px solid ${border}`, borderRadius: '24px', padding: '28px', backdropFilter: 'blur(20px)' }}
+      style={{ background: bg, border: `1px solid ${border}`, borderRadius: '24px', padding: 'clamp(18px, 5vw, 28px)', backdropFilter: 'blur(20px)' }}
     >
       {/* 标题 */}
-      <h3 style={{ color: goldText, fontSize: '12px', letterSpacing: '0.4em', textAlign: 'center', marginBottom: '20px', fontWeight: 500 }}>
+      <h3 style={{ color: goldText, fontSize: '15px', letterSpacing: '0.04em', textAlign: 'center', marginBottom: '20px', fontWeight: 500 }}>
         {t('form.heading')}
       </h3>
 
@@ -247,7 +248,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
 
       {/* ── 姓名 ── */}
       <div style={{ marginBottom: '16px' }}>
-        <label style={{ display: 'block', fontSize: '11px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.name.label')}</label>
+        <label style={{ display: 'block', fontSize: '13px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.name.label')}</label>
         <input
           type="text"
           placeholder={t('form.name.placeholder')}
@@ -261,8 +262,8 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
 
       {/* ── 出生日期 ── */}
       <div style={{ marginBottom: '16px' }}>
-        <label style={{ display: 'block', fontSize: '11px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.date.label')}</label>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
+        <label style={{ display: 'block', fontSize: '13px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.date.label')}</label>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.15fr)', gap: '6px' }}>
           <div>
             <select
               value={form.year}
@@ -310,7 +311,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
 
       {/* ── 出生地点 ── */}
       <div style={{ marginBottom: '16px' }}>
-        <label style={{ display: 'block', fontSize: '11px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.place.label')}</label>
+        <label style={{ display: 'block', fontSize: '13px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.place.label')}</label>
         {/* Tỉnh Việt Nam chỉ có một mục nên không bày ô thành phố: chọn xong
             tỉnh là xong, khỏi phải bấm thêm một ô chỉ có đúng một lựa chọn.
             Tỉnh Trung Quốc rộng hơn nhiều, mục con còn ý nghĩa nên vẫn giữ. */}
@@ -361,7 +362,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              style={{ fontSize: '10px', color: subtleClr, marginTop: '5px' }}
+              style={{ fontSize: '12px', color: subtleClr, marginTop: '5px' }}
             >
               {form.city || t('form.cityNone')} · {t('form.longitude')} {form.longitude.toFixed(1)}°E · {t('form.offset')} {offsetMin > 0 ? '+' : ''}{offsetMin} {t('form.minutes')}
             </motion.p>
@@ -371,7 +372,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              style={{ fontSize: '10px', color: subtleClr, marginTop: '5px' }}
+              style={{ fontSize: '12px', color: subtleClr, marginTop: '5px' }}
             >
               {t('form.trueSolarHint')}
             </motion.p>
@@ -381,7 +382,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
 
       {/* ── 出生时间 ── */}
       <div style={{ marginBottom: '16px' }}>
-        <label style={{ display: 'block', fontSize: '11px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.time.label')}</label>
+        <label style={{ display: 'block', fontSize: '13px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.time.label')}</label>
         <div style={{ borderRadius: '14px', padding: '12px', background: panelBg, border: `1px solid ${panelBorder}`, opacity: form.unknownTime ? 0.45 : 1, pointerEvents: form.unknownTime ? 'none' : 'auto', transition: 'opacity 0.2s' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
             <select
@@ -405,25 +406,25 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
           </div>
           {/* 真太阳时结果 */}
           <div style={{ textAlign: 'center', padding: '4px 0' }}>
-            <span style={{ fontSize: '10px', color: subtleClr }}>{t('form.trueSolarArrow')}</span>
+            <span style={{ fontSize: '12px', color: subtleClr }}>{t('form.trueSolarArrow')}</span>
             <span style={{ fontSize: '15px', color: goldText, fontWeight: 600, letterSpacing: '0.08em' }}>
               {t('form.shichen', { x: term(SHICHEN_NAMES[branch]) })}
             </span>
             {shichenInfo && (
-              <span style={{ fontSize: '10px', color: subtleClr, marginLeft: '4px' }}>
+              <span style={{ fontSize: '12px', color: subtleClr, marginLeft: '4px' }}>
                 {t('form.shichenRange', { range: shichenInfo.range })}
               </span>
             )}
           </div>
         </div>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '7px', marginTop: '8px', cursor: 'pointer' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', minHeight: '36px', cursor: 'pointer' }}>
           <input
             type="checkbox"
             checked={form.unknownTime}
             onChange={e => setForm({ ...form, unknownTime: e.target.checked })}
-            style={{ width: '14px', height: '14px', borderRadius: '4px', cursor: 'pointer' }}
+            style={{ width: '18px', height: '18px', borderRadius: '4px', cursor: 'pointer', accentColor: goldText }}
           />
-          <span style={{ fontSize: '10px', color: subtleClr }}>
+          <span style={{ fontSize: '12px', color: subtleClr }}>
             {t('form.unknownTime')}
           </span>
         </label>
@@ -431,7 +432,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
 
       {/* ── 性别 ── */}
       <div style={{ marginBottom: '20px' }}>
-        <label style={{ display: 'block', fontSize: '11px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.gender')}</label>
+        <label style={{ display: 'block', fontSize: '13px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>{t('form.gender')}</label>
         <div style={{ display: 'flex', gap: '10px' }}>
           {(['male', 'female'] as const).map(g => {
             const active = form.gender === g;
@@ -455,7 +456,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
                   fontWeight: 500,
                   border: `1px solid ${active ? `rgba(${accent},0.6)` : inputBorder}`,
                   background: active ? `rgba(${accent},0.08)` : inputBg,
-                  color: active ? `rgba(${accent},0.95)` : (isDark ? 'rgba(159,173,182,0.65)' : 'rgba(107,99,86,0.5)'),
+                  color: active ? `rgba(${accent},0.95)` : labelClr,
                   transition: 'all 0.2s',
                   cursor: 'pointer',
                 }}
@@ -486,7 +487,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               gap: '8px',
             }}>
               <span style={{ fontSize: '12px', color: summaryClr }}>✓</span>
-              <span style={{ fontSize: '11px', color: summaryClr, letterSpacing: '0.03em', flex: 1 }}>
+              <span style={{ fontSize: '13px', color: summaryClr, letterSpacing: '0.03em', flex: 1 }}>
                 {summaryText}
               </span>
             </div>
