@@ -19,8 +19,11 @@
  */
 import type { ProvinceInfo } from './cities';
 
+/** Nơi sinh khi người dùng không chọn tỉnh: lịch và giờ theo miền Bắc, không hiệu chỉnh kinh độ */
+export const VN_UNKNOWN_PROVINCE = 'Việt Nam';
+
 /** Giờ Việt Nam hiện nay; các thời kỳ trước xem vnClockOffset bên dưới */
-const VN_OFFSET = 420;
+export const VN_OFFSET = 420;
 
 /**
  * Mỗi tỉnh đúng MỘT mục, lấy kinh độ ở tỉnh lỵ.
@@ -155,6 +158,6 @@ export function vnClockOffset(province: string, year: number, month: number, day
  * Miền Bắc từ 1968; miền Nam từ khi thống nhất giờ. Trước đó lịch hai miền trùng lịch Trung Quốc.
  */
 export function usesVnLunar(province: string | undefined, year: number, month: number, day: number): boolean {
-  if (!province || !VN_PROVINCES.some(p => p.name === province)) return false;
-  return ymd(year, month, day) >= (isSouth(province) ? 19750613 : 19680101);
+  if (province !== VN_UNKNOWN_PROVINCE && !VN_PROVINCES.some(p => p.name === province)) return false;
+  return ymd(year, month, day) >= (isSouth(province!) ? 19750613 : 19680101);
 }

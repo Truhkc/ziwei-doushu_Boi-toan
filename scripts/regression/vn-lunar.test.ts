@@ -47,7 +47,7 @@ assert.deepEqual([vn85.lunarInfo.lunarYear, vn85.lunarInfo.lunarMonth, vn85.luna
 assert.deepEqual([vn85.lunarInfo.yearStem, vn85.lunarInfo.yearBranch], [1, 1], 'Ất Sửu, không phải Giáp Tý');
 assert.deepEqual([vn85.mingGongBranch, vn85.wuxingJu, vn85.ziweiPos], [10, 5, 2], 'Mệnh Tuất, Thổ ngũ cục, Tử Vi ở Dần');
 assert.equal(matchesChineseLunar(vn85), false, 'lá số này không được lấy bài luận lập theo lịch Trung Quốc');
-assert.equal(at(1985, 1, 25).lunarInfo.lunarYear, 1984, 'không chọn nơi sinh thì giữ cách cũ');
+assert.equal(at(1985, 1, 25).lunarInfo.lunarYear, 1984, 'gọi thẳng generateChart không kèm nơi sinh thì theo lịch Trung Quốc');
 assert.equal(at(1985, 1, 25, '北京').lunarInfo.lunarYear, 1984, 'sinh ở Trung Quốc thì theo lịch Trung Quốc');
 
 // Ngày hai lịch trùng nhau thì chọn Hà Nội hay không cũng phải ra cùng một lá số, kể cả tháng nhuận
@@ -95,6 +95,12 @@ const form = (year: string, province: string, longitude: number, clockHour: stri
   name: '', year, month: '5', day: '9', clockHour, clockMinute, unknownTime: false,
   province, city: province, longitude, utcOffsetMinutes: 420, gender: 'male',
 });
+// Bỏ trống nơi sinh: vẫn là người Việt, kể cả link chia sẻ cũ còn mang 120°E / UTC+8
+for (const old of [{ longitude: 105, utcOffsetMinutes: 420 }, { longitude: 120, utcOffsetMinutes: 480 }]) {
+  const c = generateChart(formToBirthInfo({ ...form('1985', '', 0, '8', '0'), month: '1', day: '25', ...old }));
+  assert.deepEqual([c.mingGongBranch, c.wuxingJu, c.birthInfo.hour], [vn85.mingGongBranch, vn85.wuxingJu, 4]);
+}
+
 const pick = (f: BirthFormState) => { const b = formToBirthInfo(f); return [b.day, b.hour]; };
 assert.deepEqual(pick(form('1970', 'TP. Hồ Chí Minh', 106.7, '13', '30')), [9, 6], 'Sài Gòn 1970, 13:30 là giờ Ngọ');
 assert.deepEqual(pick(form('1980', 'TP. Hồ Chí Minh', 106.7, '13', '30')), [9, 7], 'từ 1975 trở đi 13:30 là giờ Mùi');

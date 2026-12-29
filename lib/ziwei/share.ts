@@ -1,6 +1,6 @@
 import type { BirthFormState } from '@/components/BirthForm';
 import type { BirthInfo } from './types';
-import { vnClockOffset } from './cities-vn';
+import { vnClockOffset, VN_UNKNOWN_PROVINCE } from './cities-vn';
 import { branchFromSolarMinutes, resolveZiweiDayOffset, shiftGregorianDate } from './true-solar-time';
 
 /**
@@ -72,7 +72,7 @@ export function formToBirthInfo(form: BirthFormState): BirthInfo {
     hour,
     gender: form.gender,
     name: form.name || undefined,
-    province: form.province || undefined,
+    province: form.province || VN_UNKNOWN_PROVINCE,
     city: form.city || undefined,
     longitude: form.province ? form.longitude : undefined,
   };

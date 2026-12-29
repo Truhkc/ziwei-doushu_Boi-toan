@@ -6,6 +6,7 @@ import { useI18n } from './LocaleProvider';
 import { SHICHEN } from '@/lib/ziwei/constants';
 import { useTheme } from '@/components/ThemeProvider';
 import { CN_GROUP, DEFAULT_UTC_OFFSET_MINUTES, VN_GROUP, findProvince } from '@/lib/ziwei/locations';
+import { VN_OFFSET } from '@/lib/ziwei/cities-vn';
 import { birthUtcOffset, formToBirthInfo, calcTrueSolarBranch } from '@/lib/ziwei/share';
 
 export interface BirthFormState {
@@ -60,8 +61,8 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
     unknownTime: initialData?.unknownTime ?? false,
     province: initialData?.province ?? '',
     city: initialData?.city ?? '',
-    longitude: initialData?.longitude ?? 120,
-    utcOffsetMinutes: initialData?.utcOffsetMinutes ?? DEFAULT_UTC_OFFSET_MINUTES,
+    longitude: initialData?.longitude ?? VN_OFFSET / 4,
+    utcOffsetMinutes: initialData?.utcOffsetMinutes ?? VN_OFFSET,
     gender: initialData?.gender ?? 'male',
   });
 
@@ -139,8 +140,8 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
       ...form,
       province: prov,
       city: firstCity?.name || '',
-      longitude: firstCity?.longitude ?? 120,
-      utcOffsetMinutes: provData?.utcOffsetMinutes ?? DEFAULT_UTC_OFFSET_MINUTES,
+      longitude: firstCity?.longitude ?? VN_OFFSET / 4,
+      utcOffsetMinutes: provData ? provData.utcOffsetMinutes ?? DEFAULT_UTC_OFFSET_MINUTES : VN_OFFSET,
     });
   };
 
@@ -328,7 +329,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             onFocus={e => { e.target.style.borderColor = focusBorder; }}
             onBlur={e => { e.target.style.borderColor = inputBorder; }}
           >
-            <option value="">{t('form.province')}</option>
+            <option value="">{t('form.provinceUnknown')}</option>
             <optgroup label={t('form.group.vn')}>
               {VN_GROUP.map(p => (
                 <option key={p.name} value={p.name}>{p.name}</option>
@@ -375,6 +376,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               style={{ fontSize: '12px', color: subtleClr, marginTop: '5px' }}
             >
               {t('form.trueSolarHint')}
+              {utcOffset !== form.utcOffsetMinutes && <> · {t('form.oldClock', { n: utcOffset / 60 })}</>}
             </motion.p>
           )}
         </AnimatePresence>
