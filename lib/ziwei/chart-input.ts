@@ -100,13 +100,14 @@ function arr(v: unknown, field: string, max: number): unknown[] {
 
 /**
  * 唯一的自由文本字段（姓名、省市）。
- * 只留汉字、字母、数字、空格与间隔号，再截断 —— 既能显示，又不可能携带指令。
+ * 只留各语种字母（含越南语声调）、数字、空格与间隔号，再截断 —— 既能显示，又不可能携带指令。
  */
 function freeText(v: unknown, maxLen: number): string | undefined {
   if (typeof v !== 'string') return undefined;
   const cleaned = v
     .replace(/[\u0000-\u001f\u007f]/g, '')
-    .replace(/[^一-鿿A-Za-z0-9·\s]/g, '')
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{N}·\s]/gu, '')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, maxLen);

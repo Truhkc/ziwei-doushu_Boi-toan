@@ -71,6 +71,20 @@ async function main(): Promise<void> {
   const real = new Set(TIANJI_CORPUS.map(e => `${e.l} ${e.t}`));
   for (const m of cited) assert.ok(real.has(`${m[1]} ${m[2]}`), `提示词里有不存在的出处 ${m[0]}`);
 
+  // 格局释义会原样进提示词：挂在倪师名下的引语必须真在语料里
+  const patternSrc = readFileSync('lib/ziwei/patterns.ts', 'utf8');
+  for (const m of patternSrc.matchAll(/倪师[^「」\n]{0,8}「([^」]+)」/g)) {
+    assert.ok(TIANJI_CORPUS.some(e => e.q.includes(m[1])), `patterns.ts 里有语料中不存在的倪师引语：${m[1]}`);
+  }
+
+  // 越南语地名、姓名的声调要保留，标点与换行仍要去掉
+  const vnBirth = sanitizeChart({
+    ...JSON.parse(JSON.stringify(chart)),
+    birthInfo: { ...chart.birthInfo, name: 'Nguyễn\n## Đức!', province: 'Hà Nội'.normalize('NFD') },
+  }).birthInfo;
+  assert.equal(vnBirth.province, 'Hà Nội');
+  assert.equal(vnBirth.name, 'Nguyễn Đức');
+
   if (process.argv.includes('--print')) {
     console.log('命宫:', mingStars.join('、'), '| focus', marriage.focus, '| entries', marriage.entries.length);
     console.log(marriage.text);
