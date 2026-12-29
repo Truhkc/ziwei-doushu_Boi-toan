@@ -151,7 +151,7 @@ export default function Luopan({
                 <line x1="0" y1={-(R - 2)} x2="0" y2={-(R - 30)} stroke={goldDim} strokeWidth="0.6" />
                 <text
                   y={-(R - 16)} textAnchor="middle" dominantBaseline="middle"
-                  fill={ink} opacity="0.75" fontSize="11"
+                  fill={ink} opacity="0.85" fontSize="12"
                   transform={`rotate(${-a - rotation} 0 ${-(R - 16)})`}
                 >
                   {s}
@@ -185,8 +185,8 @@ export default function Luopan({
                   </text>
                   <text
                     y={-(R - 62)} textAnchor="middle" dominantBaseline="middle"
-                    fill={active ? gold : ink} opacity={active ? 0.9 : 0.5}
-                    fontSize="9" letterSpacing="0.08em"
+                    fill={active ? gold : ink} opacity={active ? 1 : 0.8}
+                    fontSize="10.5" letterSpacing="0.08em"
                   >
                     {VI_BRANCHES[b]}
                   </text>

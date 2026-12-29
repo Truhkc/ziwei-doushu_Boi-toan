@@ -407,7 +407,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
             );
           })}
         </div>
-        <p className="text-[12px] tracking-widest transition-colors duration-300"
+        <p className="text-[13px] tracking-widest transition-colors duration-300"
           style={{ color: c.textFaint }}>{t('home.niMethod')}</p>
       </div>
     );
@@ -423,7 +423,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
           { group: t('home.starGroup.tianfu'), stars: ['天府', '太阴', '贪狼', '巨门', '天相', '天梁', '七杀', '破军'] },
         ].map(group => (
           <div key={group.group}>
-            <div className="text-[12px] tracking-widest mb-2 transition-colors duration-300"
+            <div className="text-[13px] tracking-widest mb-2 transition-colors duration-300"
               style={{ color: c.textFaint }}>{group.group}</div>
             <div className="flex flex-wrap gap-1.5">
               {group.stars.map(s => (
@@ -445,7 +445,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
           </div>
         ))}
         <div>
-          <div className="text-[12px] tracking-widest mb-2 transition-colors duration-300"
+          <div className="text-[13px] tracking-widest mb-2 transition-colors duration-300"
             style={{ color: c.textFaint }}>{t('home.sihuaFlying')}</div>
           <div className="flex gap-2 flex-wrap">
             {[['化禄', 'var(--lu)'], ['化权', 'var(--quan)'], ['化科', 'var(--ke)'], ['化忌', 'var(--ji)']].map(([label, color]) => (
@@ -474,7 +474,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
               style={{ border: `1px solid ${c.goldLine}`, background: c.featureBg }}>
               <div className="flex items-center gap-2 mb-1.5">
                 <span className="text-sm font-semibold" style={{ color: c.goldSolid }}>{sihuaLabel(sel ?? '')}</span>
-                <span className="text-[12px] px-2 py-0.5 rounded-full" style={{ color: c.tagText, border: `1px solid ${c.goldLine}` }}>{selInfo.attr}</span>
+                <span className="text-[13px] px-2 py-0.5 rounded-full" style={{ color: c.tagText, border: `1px solid ${c.goldLine}` }}>{selInfo.attr}</span>
               </div>
               <p className="text-xs leading-relaxed" style={{ color: c.textSecond }}>{selInfo.brief}</p>
             </motion.div>
@@ -506,7 +506,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.15 }}
             className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className="max-w-[85%] text-[12px] px-3 py-2 rounded-lg leading-relaxed"
+            <div className="max-w-[85%] text-[13px] px-3 py-2 rounded-lg leading-relaxed"
               style={{
                 border: `1px solid ${m.role === 'user' ? c.goldLine : c.cardBorder}`,
                 background: m.role === 'user' ? c.starBg : c.featureBg,
@@ -548,13 +548,13 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
             <div className="w-1.5 h-1.5 rounded-full flex-shrink-0"
               style={{ background: p.ok ? 'rgba(96,165,250,0.6)' : 'rgba(251,146,60,0.6)' }} />
             <div>
-              <div className="text-[12px] font-medium"
+              <div className="text-[13px] font-medium"
                 style={{ color: p.ok ? 'var(--quan)' : 'var(--ji)' }}>{p.name}</div>
-              <div className="text-[12px]" style={{ color: c.textMuted }}>{p.desc}</div>
+              <div className="text-[13px]" style={{ color: c.textMuted }}>{p.desc}</div>
             </div>
           </motion.div>
         ))}
-        <div className="text-[12px] mt-2 tracking-wider text-center" style={{ color: c.textFaint }}>
+        <div className="text-[13px] mt-2 tracking-wider text-center" style={{ color: c.textFaint }}>
           {t('home.patternsCount')}
         </div>
       </div>
@@ -649,7 +649,7 @@ export default function HomePage() {
                   transition={{ duration: 0.7, delay: 0.1 }}
                   className="flex items-center gap-3 mb-6"
                 >
-                  <span className="text-[12px] tracking-[0.2em]" style={{ color: c.tagText }}>
+                  <span className="text-[13px] tracking-[0.2em]" style={{ color: c.tagText }}>
                     {t('home.hero.tag')}
                   </span>
                   <div className="h-px flex-1 max-w-[180px]"
@@ -777,7 +777,7 @@ export default function HomePage() {
         <FadeIn className="relative mx-auto text-center w-full" y={20}>
           <div className="flex items-center justify-center gap-4 mb-8">
             <div className="h-px w-16" style={{ background: 'linear-gradient(to right, transparent, rgba(212,168,67,0.45))' }} />
-            <span className="text-[12px] tracking-[0.18em]" style={{ color: c.tagText }}>{t('home.mingVanQuan')}</span>
+            <span className="text-[13px] tracking-[0.18em]" style={{ color: c.tagText }}>{t('home.mingVanQuan')}</span>
             <div className="h-px w-16" style={{ background: 'linear-gradient(to left, transparent, rgba(212,168,67,0.45))' }} />
           </div>
           <div className="space-y-3" style={{ maxWidth: '840px', margin: '0 auto' }}>
@@ -870,7 +870,7 @@ export default function HomePage() {
                   <FadeIn delay={0}>
                     <div className="flex items-center gap-3 mb-6">
                       <div className="h-px w-8" style={{ background: c.goldLine }} />
-                      <span className="text-[12px] tracking-[0.18em]" style={{ color: c.tagText }}>{feature.tag}</span>
+                      <span className="text-[13px] tracking-[0.18em]" style={{ color: c.tagText }}>{feature.tag}</span>
                     </div>
                   </FadeIn>
                   <FadeIn delay={0.1}>
@@ -950,12 +950,12 @@ export default function HomePage() {
                     <div className="text-5xl font-bold leading-none" style={{ color: item.color }}>{item.glyph}</div>
                     <div className="text-right">
                       <div className="text-2xl font-bold" style={{ color: item.color }}>{item.pct}</div>
-                      <div className="text-[12px] mt-0.5 tracking-widest" style={{ color: c.textMuted }}>{locale === 'zh' ? '人生' : 'đời người'}</div>
+                      <div className="text-[13px] mt-0.5 tracking-widest" style={{ color: c.textMuted }}>{locale === 'zh' ? '人生' : 'đời người'}</div>
                     </div>
                   </div>
                   <div className="mb-3">
                     <div className="text-sm font-medium mb-0.5" style={{ color: item.color }}>{item.label}</div>
-                    <div className="text-[12px] tracking-wider" style={{ color: c.textMuted }}>{item.sub}</div>
+                    <div className="text-[13px] tracking-wider" style={{ color: c.textMuted }}>{item.sub}</div>
                   </div>
                   <div className="h-px mb-4" style={{ background: item.borderColor }} />
                   <p className="text-xs leading-relaxed flex-1" style={{ color: c.textSecond }}>{item.desc}</p>
@@ -968,7 +968,7 @@ export default function HomePage() {
               <p className="text-sm leading-relaxed" style={{ color: c.textSecond }}>
                 {t('home.trio.quote')}
               </p>
-              <p className="mt-2 text-[12px] tracking-widest" style={{ color: c.tagText }}>— {t('home.niName')}</p>
+              <p className="mt-2 text-[13px] tracking-widest" style={{ color: c.tagText }}>— {t('home.niName')}</p>
             </div>
           </FadeIn>
         </div>
@@ -982,7 +982,7 @@ export default function HomePage() {
             <div className="text-center mb-10">
               <div className="flex items-center justify-center gap-3 mb-6">
                 <div className="h-px w-12" style={{ background: `linear-gradient(to right, transparent, ${c.goldLine})` }} />
-                <span className="text-[12px] tracking-[0.18em]" style={{ color: c.tagText }}>1953 – 2012</span>
+                <span className="text-[13px] tracking-[0.18em]" style={{ color: c.tagText }}>1953 – 2012</span>
                 <div className="h-px w-12" style={{ background: `linear-gradient(to left, transparent, ${c.goldLine})` }} />
               </div>
               <h2 className={`ink-title grad-text ${theme === 'dark' ? 'grad-text-dark' : 'grad-text-light'} font-bold mb-6 tracking-tight`}
@@ -1003,9 +1003,9 @@ export default function HomePage() {
                 {BIO[locale].stats.map(item => (
                   <div key={item.label} className="text-center rounded-xl px-4 py-3"
                     style={{ border: `1px solid ${c.niDivider}`, background: 'rgba(255,255,255,0.02)' }}>
-                    <div className="text-[12px] tracking-[0.3em] mb-1" style={{ color: c.textFaint }}>{item.label}</div>
+                    <div className="text-[13px] tracking-[0.3em] mb-1" style={{ color: c.textFaint }}>{item.label}</div>
                     <div className="text-2xl font-semibold mb-0.5" style={{ color: c.goldSolid }}>{item.value}</div>
-                    <div className="text-[12px]" style={{ color: c.textMuted }}>{item.sub}</div>
+                    <div className="text-[13px]" style={{ color: c.textMuted }}>{item.sub}</div>
                   </div>
                 ))}
               </div>
@@ -1018,7 +1018,7 @@ export default function HomePage() {
                     {para.body}
                   </p>
                 ))}
-                <p style={{ fontSize: '11px', color: c.textMuted, fontStyle: 'italic', marginTop: '12px' }}>
+                <p style={{ fontSize: '12px', color: c.textMuted, fontStyle: 'italic', marginTop: '12px' }}>
                   {BIO[locale].disclaimer}
                 </p>
               </div>
@@ -1034,7 +1034,7 @@ export default function HomePage() {
                   <div className="flex items-start gap-3 mb-3">
                     <div className="flex-shrink-0 w-5 h-5 rounded-full border flex items-center justify-center mt-0.5"
                       style={{ borderColor: c.goldLine }}>
-                      <span className="text-[12px]" style={{ color: c.goldSolid }}>{i + 1}</span>
+                      <span className="text-[13px]" style={{ color: c.goldSolid }}>{i + 1}</span>
                     </div>
                     <h3 className="text-sm font-medium leading-relaxed" style={{ color: c.goldSolid }}>{teaching.title}</h3>
                   </div>
@@ -1067,7 +1067,7 @@ export default function HomePage() {
               <div className="flex justify-center gap-3 flex-wrap mb-6">
                 {[t('home.heming.chip1'), t('home.heming.chip2'), t('home.heming.chip3'), t('home.heming.chip4')].map(item => (
                   <span key={item} style={{
-                    fontSize: '12px', padding: '5px 14px', borderRadius: '20px',
+                    fontSize: '13px', padding: '5px 14px', borderRadius: '20px',
                     background: theme === 'dark' ? 'rgba(212,168,67,0.08)' : 'rgba(212,168,67,0.12)',
                     border: `1px solid ${c.goldLine}`,
                     color: c.goldSolid,
@@ -1103,7 +1103,7 @@ export default function HomePage() {
       {/* ══ 最终 CTA ══════════════════════════════════════ */}
       <section className="relative z-10 py-20 md:py-32 px-6 text-center" style={{ background: c.altSection }}>
         <FadeIn>
-          <p className="text-[12px] tracking-[0.18em] mb-6" style={{ color: c.tagText }}>{t('home.final.tag')}</p>
+          <p className="text-[13px] tracking-[0.18em] mb-6" style={{ color: c.tagText }}>{t('home.final.tag')}</p>
           <h2 className={`ink-title grad-text ${theme === 'dark' ? 'grad-text-dark' : 'grad-text-light'} font-bold mb-8 tracking-tight leading-tight`}
             style={{ fontSize: 'clamp(32px, 5vw, 60px)' }}>
             {t('home.final.title1')}<br />{t('home.final.title2')}
@@ -1142,7 +1142,7 @@ export default function HomePage() {
 
         {/* 4 板块导航占位（已上线 + 即将开放）*/}
         <div className="max-w-4xl mx-auto mb-8">
-          <div className="text-[12px] tracking-[0.3em] text-center mb-2"
+          <div className="text-[13px] tracking-[0.3em] text-center mb-2"
             style={{ color: c.textMuted }}>
             {t('home.sections.title')}
           </div>
@@ -1158,15 +1158,15 @@ export default function HomePage() {
         </div>
 
         <div className="text-center">
-          <p className="text-[12px] tracking-wider mb-3" style={{ color: c.footerText }}>
+          <p className="text-[13px] tracking-wider mb-3" style={{ color: c.footerText }}>
             {t('home.footer.line1')}
           </p>
-          <p className="text-[12px] tracking-wider mb-3 max-w-2xl mx-auto leading-relaxed"
+          <p className="text-[13px] tracking-wider mb-3 max-w-2xl mx-auto leading-relaxed"
             style={{ color: c.footerText }}>
             {t('home.footer.line2')}<br className="sm:hidden" />
             {t('home.footer.line3')}
           </p>
-          <p className="text-[12px] tracking-wider" style={{ color: c.footerText }}>
+          <p className="text-[13px] tracking-wider" style={{ color: c.footerText }}>
             <a href="/terms" style={{ color: c.footerText, textDecoration: 'underline' }}>{t('home.footer.terms')}</a>
             {' · '}
             <a href="/privacy" style={{ color: c.footerText, textDecoration: 'underline' }}>{t('home.footer.privacy')}</a>

@@ -175,14 +175,14 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
             return (
               <div className="border border-purple-500/30 rounded-lg px-3 py-1.5 text-center"
                 style={{ background: 'rgba(147,51,234,0.06)' }}>
-                <div className="text-[10px] text-purple-400 mb-0.5 tracking-wider">{t('board.currentDaxian')}</div>
+                <div className="text-[11px] text-purple-400 mb-0.5 tracking-wider">{t('board.currentDaxian')}</div>
                 <div className="text-[12px] text-purple-400 font-medium tabular-nums">{dx.startAge}–{dx.endAge}{t('board.ageSuffix')}</div>
                 <div className="text-[12px] text-purple-400">{term(dx.palaceName)}</div>
               </div>
             );
           })()}
 
-          <div className="text-[8px] text-center leading-relaxed font-mono" style={{ color: 'var(--t-faint)', opacity: 0.75 }}>
+          <div className="text-[11px] text-center leading-relaxed font-mono" style={{ color: 'var(--t-faint)' }}>
             {t('board.lunarPrefix')}{chart.lunarInfo.lunarYear}·{chart.lunarInfo.isLeapMonth ? t('board.leapMark') : ''}
             {Math.abs(chart.lunarInfo.lunarMonth)}·{chart.lunarInfo.lunarDay}
           </div>

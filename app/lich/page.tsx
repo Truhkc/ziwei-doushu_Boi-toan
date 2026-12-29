@@ -74,7 +74,7 @@ export default function LichPage() {
 
       <main className="relative z-10 mx-auto w-full max-w-[980px] px-5 sm:px-8 pb-24">
         <header className="pt-6 pb-10 text-center">
-          <p className="text-[12px] tracking-[0.45em] mb-3" style={{ color: c.faint }}>
+          <p className="text-[13px] tracking-[0.45em] mb-3" style={{ color: c.faint }}>
             {vn ? 'LỊCH CỔ TRUYỀN' : '黄历'}
           </p>
           <h1
@@ -108,7 +108,7 @@ export default function LichPage() {
               <div className="text-2xl font-semibold" style={{ color: c.text }}>
                 {day.day}/{day.month}/{day.year}
               </div>
-              <div className="text-[12px] tracking-[0.2em] mt-1" style={{ color: c.muted }}>
+              <div className="text-[13px] tracking-[0.2em] mt-1" style={{ color: c.muted }}>
                 {vn ? WEEKDAY_VI[day.weekday] : `星期${day.weekday}`} ·{' '}
                 {vn
                   ? `âm ${day.lunarDayNum}/${day.lunarMonthNum}${day.isLeapMonth ? ' nhuận' : ''}`
@@ -125,7 +125,7 @@ export default function LichPage() {
             </button>
           </div>
 
-          <label className="mt-4 text-[12px] tracking-[0.14em]" style={{ color: c.faint }}>
+          <label className="mt-4 text-[13px] tracking-[0.14em]" style={{ color: c.faint }}>
             {vn ? 'hoặc chọn ngày: ' : '或选择日期：'}
             <input
               type="date"
@@ -182,7 +182,7 @@ export default function LichPage() {
 
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
-                <h3 className="text-[12px] tracking-[0.3em] mb-3" style={{ color: c.good }}>
+                <h3 className="text-[13px] tracking-[0.3em] mb-3" style={{ color: c.good }}>
                   {vn ? 'NÊN' : '宜'}
                 </h3>
                 <ul className="space-y-1.5">
@@ -194,7 +194,7 @@ export default function LichPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-[12px] tracking-[0.3em] mb-3" style={{ color: c.bad }}>
+                <h3 className="text-[13px] tracking-[0.3em] mb-3" style={{ color: c.bad }}>
                   {vn ? 'KIÊNG' : '忌'}
                 </h3>
                 <ul className="space-y-1.5">
@@ -207,7 +207,7 @@ export default function LichPage() {
               </div>
             </div>
 
-            <div className="mt-6 pt-5 flex flex-wrap gap-x-6 gap-y-2 text-[12px]"
+            <div className="mt-6 pt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px]"
               style={{ borderTop: `1px solid ${c.cardBord}`, color: c.muted }}>
               <span>{vn ? 'Xung' : '冲'}: {day.chong}</span>
               <span>{vn ? 'Nạp âm' : '纳音'}: {day.naYin}</span>
@@ -221,12 +221,12 @@ export default function LichPage() {
 
         {/* ── Lịch tháng, tô màu hoàng/hắc đạo ── */}
         <section className="mt-12">
-          <h2 className="text-[12px] tracking-[0.35em] mb-4 text-center" style={{ color: c.faint }}>
+          <h2 className="text-[13px] tracking-[0.35em] mb-4 text-center" style={{ color: c.faint }}>
             {vn ? `THÁNG ${day.month}/${day.year}` : `${day.year}年${day.month}月`}
           </h2>
           <div className="grid grid-cols-7 gap-1.5">
             {WEEKDAY_SHORT.map(w => (
-              <div key={w} className="text-center text-[12px] py-1" style={{ color: c.faint }}>
+              <div key={w} className="text-center text-[13px] py-1" style={{ color: c.faint }}>
                 {w}
               </div>
             ))}
@@ -245,7 +245,7 @@ export default function LichPage() {
                   aria-current={on ? 'date' : undefined}
                 >
                   <div className="text-[13px] font-medium" style={{ color: c.text }}>{d.day}</div>
-                  <div className="text-[12px] mt-0.5" style={{ color: d.isGood ? c.good : c.bad }}>
+                  <div className="text-[13px] mt-0.5" style={{ color: d.isGood ? c.good : c.bad }}>
                     {d.isGood ? (vn ? 'hoàng' : '黄') : (vn ? 'hắc' : '黑')}
                   </div>
                 </button>
@@ -256,10 +256,10 @@ export default function LichPage() {
 
         {/* ── Chọn ngày theo việc ── */}
         <section className="mt-14">
-          <h2 className="text-[12px] tracking-[0.35em] mb-1 text-center" style={{ color: c.faint }}>
+          <h2 className="text-[13px] tracking-[0.35em] mb-1 text-center" style={{ color: c.faint }}>
             {vn ? 'CHỌN NGÀY THEO VIỆC' : '按事择日'}
           </h2>
-          <p className="text-center text-[12px] mb-5" style={{ color: c.muted }}>
+          <p className="text-center text-[13px] mb-5" style={{ color: c.muted }}>
             {vn
               ? 'Những ngày hợp nhất trong 90 ngày tới, kể từ hôm nay'
               : '自今日起 90 天内最相宜的日子'}
@@ -272,7 +272,7 @@ export default function LichPage() {
                 <button
                   key={t.key}
                   onClick={() => setTask(t.key)}
-                  className="px-3 py-1.5 rounded-full text-[12px] transition-colors"
+                  className="px-3 py-1.5 rounded-full text-[13px] transition-colors"
                   style={{
                     color: on ? c.gold : c.muted,
                     border: `1px solid ${on ? c.gold : c.cardBord}`,
@@ -304,14 +304,14 @@ export default function LichPage() {
                     <span className="text-[15px] font-semibold" style={{ color: c.text }}>
                       {p.day.day}/{p.day.month}
                     </span>
-                    <span className="text-[12px]" style={{ color: p.day.isGood ? c.good : c.muted }}>
+                    <span className="text-[13px]" style={{ color: p.day.isGood ? c.good : c.muted }}>
                       {p.day.isGood ? (vn ? 'hoàng đạo' : '黄道') : (vn ? 'hắc đạo' : '黑道')}
                     </span>
                   </div>
-                  <div className="text-[12px] mt-0.5" style={{ color: c.faint }}>
+                  <div className="text-[13px] mt-0.5" style={{ color: c.faint }}>
                     {vn ? WEEKDAY_VI[p.day.weekday] : ''} · {p.day.dayGanZhi}
                   </div>
-                  <div className="text-[12px] mt-2 leading-snug" style={{ color: c.muted }}>
+                  <div className="text-[13px] mt-2 leading-snug" style={{ color: c.muted }}>
                     {p.hits.slice(0, 3).join(' · ')}
                   </div>
                 </button>
@@ -320,7 +320,7 @@ export default function LichPage() {
           )}
         </section>
 
-        <p className="mt-16 text-center text-[12px] leading-relaxed" style={{ color: c.faint }}>
+        <p className="mt-16 text-center text-[13px] leading-relaxed" style={{ color: c.faint }}>
           {vn
             ? 'Lịch cổ truyền chỉ để tham khảo · vận mệnh nằm trong tay bạn'
             : '黄历仅供参考 · 命运在你自己手中'}

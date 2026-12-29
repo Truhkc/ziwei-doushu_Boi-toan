@@ -65,11 +65,11 @@ export default function AiProviderSettings({ compact = false }: { compact?: bool
   };
 
   const field: React.CSSProperties = {
-    width: '100%', padding: '8px 10px', borderRadius: 8, fontSize: 12,
+    width: '100%', padding: '8px 10px', borderRadius: 8, fontSize: 13,
     background: 'var(--t-card, var(--bg-card))', color: 'var(--t-text, var(--tx-1))',
     border: '1px solid var(--t-border, var(--bdr))', outline: 'none',
   };
-  const label: React.CSSProperties = { fontSize: 11, color: 'var(--t-faint, var(--tx-3))', marginBottom: 4, display: 'block' };
+  const label: React.CSSProperties = { fontSize: 12, color: 'var(--t-faint, var(--tx-3))', marginBottom: 4, display: 'block' };
 
   return (
     <>
@@ -108,7 +108,7 @@ export default function AiProviderSettings({ compact = false }: { compact?: bool
             color: 'var(--t-text, var(--tx-1))', display: 'flex', flexDirection: 'column', gap: 12,
           }}>
             <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--t-gold, var(--ac))' }}>{t('aiSettings.title')}</div>
-            <p style={{ fontSize: 12, lineHeight: 1.6, color: 'var(--t-faint, var(--tx-3))', margin: 0 }}>{t('aiSettings.intro')}</p>
+            <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--t-faint, var(--tx-3))', margin: 0 }}>{t('aiSettings.intro')}</p>
 
             <div>
               <label style={label} htmlFor="aip-preset">{t('aiSettings.preset')}</label>
@@ -149,8 +149,8 @@ export default function AiProviderSettings({ compact = false }: { compact?: bool
                 onChange={e => setDraft({ ...draft, model: e.target.value })} style={field} />
             </div>
 
-            <p style={{ fontSize: 11, lineHeight: 1.6, color: 'var(--t-faint, var(--tx-3))', margin: 0 }}>{t('aiSettings.privacy')}</p>
-            {note && <p style={{ fontSize: 11, color: '#f59e0b', margin: 0 }}>{note}</p>}
+            <p style={{ fontSize: 12, lineHeight: 1.6, color: 'var(--t-faint, var(--tx-3))', margin: 0 }}>{t('aiSettings.privacy')}</p>
+            {note && <p style={{ fontSize: 12, color: '#f59e0b', margin: 0 }}>{note}</p>}
 
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
               {active && (

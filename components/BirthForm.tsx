@@ -362,7 +362,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              style={{ fontSize: '12px', color: subtleClr, marginTop: '5px' }}
+              style={{ fontSize: '13px', color: subtleClr, marginTop: '5px' }}
             >
               {form.city || t('form.cityNone')} · {t('form.longitude')} {form.longitude.toFixed(1)}°E · {t('form.offset')} {offsetMin > 0 ? '+' : ''}{offsetMin} {t('form.minutes')}
               {utcOffset !== form.utcOffsetMinutes && <> · {t('form.oldClock', { n: utcOffset / 60 })}</>}
@@ -373,7 +373,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              style={{ fontSize: '12px', color: subtleClr, marginTop: '5px' }}
+              style={{ fontSize: '13px', color: subtleClr, marginTop: '5px' }}
             >
               {t('form.trueSolarHint')}
               {utcOffset !== form.utcOffsetMinutes && <> · {t('form.oldClock', { n: utcOffset / 60 })}</>}
@@ -408,12 +408,12 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
           </div>
           {/* 真太阳时结果 */}
           <div style={{ textAlign: 'center', padding: '4px 0' }}>
-            <span style={{ fontSize: '12px', color: subtleClr }}>{t('form.trueSolarArrow')}</span>
+            <span style={{ fontSize: '13px', color: subtleClr }}>{t('form.trueSolarArrow')}</span>
             <span style={{ fontSize: '15px', color: goldText, fontWeight: 600, letterSpacing: '0.08em' }}>
               {t('form.shichen', { x: term(SHICHEN_NAMES[branch]) })}
             </span>
             {shichenInfo && (
-              <span style={{ fontSize: '12px', color: subtleClr, marginLeft: '4px' }}>
+              <span style={{ fontSize: '13px', color: subtleClr, marginLeft: '4px' }}>
                 {t('form.shichenRange', { range: shichenInfo.range })}
               </span>
             )}
@@ -426,7 +426,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             onChange={e => setForm({ ...form, unknownTime: e.target.checked })}
             style={{ width: '18px', height: '18px', borderRadius: '4px', cursor: 'pointer', accentColor: goldText }}
           />
-          <span style={{ fontSize: '12px', color: subtleClr }}>
+          <span style={{ fontSize: '13px', color: subtleClr }}>
             {t('form.unknownTime')}
           </span>
         </label>
@@ -488,7 +488,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               alignItems: 'center',
               gap: '8px',
             }}>
-              <span style={{ fontSize: '12px', color: summaryClr }}>✓</span>
+              <span style={{ fontSize: '13px', color: summaryClr }}>✓</span>
               <span style={{ fontSize: '13px', color: summaryClr, letterSpacing: '0.03em', flex: 1 }}>
                 {summaryText}
               </span>

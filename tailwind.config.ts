@@ -33,6 +33,7 @@ const config: Config = {
         ke:   "#8A7018",
         ji:   "#A83228",
       },
+      fontSize: { xs: ['13px', '1.5'] }, // 12px mặc định khó đọc với chữ Việt có dấu
       fontFamily: {
         sans: ["var(--font)"],
         mono: ["var(--font-mono)"],

@@ -112,7 +112,7 @@ export default function TimeNav({
         >
           <button
             onClick={() => onViewChange('liunian')}
-            className="text-[12px] font-medium flex-1 text-center whitespace-nowrap"
+            className="text-[13px] font-medium flex-1 text-center whitespace-nowrap"
             style={{ color: view === 'liunian' ? 'var(--t-gold)' : 'var(--t-faint)' }}
           >
             {t('nav.liunian')}
@@ -128,7 +128,7 @@ export default function TimeNav({
               ‹
             </button>
             <span
-              className="text-[12px] font-mono min-w-[28px] text-center cursor-pointer"
+              className="text-[13px] font-mono min-w-[28px] text-center cursor-pointer"
               style={{ color: view === 'liunian' ? 'var(--t-gold)' : 'var(--t-faint)' }}
               onClick={() => onViewChange('liunian')}
             >
@@ -154,7 +154,7 @@ export default function TimeNav({
           transition={{ duration: 0.2 }}
           className="flex items-center gap-2 mt-1.5 px-1 flex-wrap"
         >
-          <span className="text-[12px]" style={{ color: 'var(--t-faint)' }}>
+          <span className="text-[13px]" style={{ color: 'var(--t-faint)' }}>
             {view === 'daxian'
               ? t('nav.overlayDaxian', { stem: term(overlayInfo.stemName) })
               : t('nav.overlayYear', { year: liunianYear, stem: term(overlayInfo.stemName) })}
@@ -163,7 +163,7 @@ export default function TimeNav({
             const starName = Object.keys(overlayInfo.overlay).find(k => overlayInfo.overlay[k] === sh);
             if (!starName) return null;
             return (
-              <span key={sh} className="text-[12px] font-medium" style={{ color: SIHUA_COLORS[sh] }}>
+              <span key={sh} className="text-[13px] font-medium" style={{ color: SIHUA_COLORS[sh] }}>
                 {term(starName)} {sihua(sh)}
               </span>
             );
@@ -186,7 +186,7 @@ function TabButton({
   return (
     <button
       onClick={onClick}
-      className="flex-1 py-1.5 text-[12px] font-medium rounded-lg transition-all duration-200"
+      className="flex-1 py-1.5 text-[13px] font-medium rounded-lg transition-all duration-200"
       style={{
         background: active ? 'rgba(212,168,67,0.12)' : 'transparent',
         color: active ? 'var(--t-gold)' : 'var(--t-faint)',

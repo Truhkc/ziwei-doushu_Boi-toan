@@ -6,13 +6,13 @@
 <title>易經占卜 · Kinh Dịch</title>
 <meta name="google-site-verification" content="rghGoKk1IUQFZNRXMGDIO521tAIaxm2a8hs_oO3TF-Q" />
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Serif+SC:wght@300;400&family=Noto+Serif:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Serif:wght@400;500;600&display=swap');
 
 :root {
   --void:#04020d; --deep:#080418; --card:rgba(9,4,22,.93);
   --gold:#c9a227; --gold-b:#f0cc50; --gold-dim:rgba(201,162,39,.1);
   --gold-bd:rgba(201,162,39,.28); --crimson:#7b1212;
-  --paper:#e8d4a8; --paper-d:#9a7d50; --paper-m:#4a3520;
+  --paper:#e8d4a8; --paper-d:#d2bc92; --paper-m:#b09b74;
   --glow:0 0 25px rgba(201,162,39,.22);
   --glow-s:0 0 18px rgba(201,162,39,.6),0 0 45px rgba(201,162,39,.18);
 }
@@ -34,9 +34,9 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .title-zh{font-family:'Noto Serif SC',serif;font-size:2.2rem;color:var(--gold);
   letter-spacing:.25em;text-shadow:0 0 22px rgba(201,162,39,.5),0 0 50px rgba(201,162,39,.15);
   display:block;margin-bottom:.35rem}
-.title-vi{font-family:'Cinzel Decorative',cursive;font-size:.72rem;color:var(--paper-d);
-  letter-spacing:.18em;display:block;margin-bottom:.8rem}
-.ornament{color:var(--gold);opacity:.35;font-size:.7rem;letter-spacing:.35em}
+.title-vi{font-family:'Noto Serif',serif;font-size:.85rem;color:var(--paper-d);
+  letter-spacing:.04em;display:block;margin-bottom:.8rem}
+.ornament{color:var(--gold);opacity:.35;font-size:.7rem;white-space:nowrap;overflow:hidden;letter-spacing:.35em}
 
 /* ── glass card ── */
 .glass{background:var(--card);border:1px solid var(--gold-bd);border-radius:12px;
@@ -44,12 +44,12 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 
 /* ── tabs ── */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1rem}
-.tab{padding:.55rem .2rem;border-radius:8px;border:1px solid var(--paper-m);background:transparent;
-  color:var(--paper-d);font-family:'Noto Serif',serif;font-size:.76rem;cursor:pointer;transition:all .3s;text-align:center;line-height:1.25}
+.tab{padding:.55rem .2rem;border-radius:8px;border:1px solid var(--gold-bd);background:transparent;
+  color:var(--paper-d);font-family:'Noto Serif',serif;font-size:.86rem;cursor:pointer;transition:all .3s;text-align:center;line-height:1.25}
 .tab.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);box-shadow:var(--glow)}
 
 /* ── section label ── */
-.slabel{font-family:'Cinzel Decorative',cursive;font-size:.6rem;color:var(--paper-m);
+.slabel{font-family:'Noto Serif',serif;font-size:.82rem;color:var(--paper-m);
   letter-spacing:.22em;display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
 .slabel::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--gold-bd),transparent)}
 
@@ -59,33 +59,33 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
   border-radius:8px;border:1px solid rgba(74,53,32,.6);background:rgba(8,4,18,.6);
   color:var(--paper-d);cursor:pointer;transition:all .25s;font-family:'Noto Serif',serif}
 .topic-btn .ti{font-size:1.15rem}
-.topic-btn .tl{font-size:.6rem;line-height:1.2;text-align:center}
+.topic-btn .tl{font-size:.82rem;line-height:1.2;text-align:center}
 .topic-btn.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);
   box-shadow:0 0 12px rgba(201,162,39,.18)}
 .topic-btn:hover:not(.active){border-color:var(--gold-bd);color:var(--paper)}
 
 /* ── inputs ── */
 .mystical-ta{width:100%;padding:.65rem .9rem;border-radius:8px;border:1px solid var(--gold-bd);
-  background:rgba(4,2,12,.85);color:var(--paper);font-family:'Noto Serif',serif;font-size:.88rem;
+  background:rgba(4,2,12,.85);color:var(--paper);font-family:'Noto Serif',serif;font-size:.90rem;
   resize:none;transition:all .3s;line-height:1.5}
 .mystical-ta:focus{outline:none;border-color:var(--gold);box-shadow:0 0 14px rgba(201,162,39,.14)}
 .mystical-ta::placeholder{color:var(--paper-m);font-style:italic}
 
 .inp-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
-.inp-g label{display:block;font-size:.7rem;color:var(--paper-m);margin-bottom:.28rem;letter-spacing:.04em}
+.inp-g label{display:block;font-size:.85rem;color:var(--paper-m);margin-bottom:.28rem;letter-spacing:.04em}
 .inp-g input{width:100%;padding:.52rem .75rem;border-radius:8px;border:1px solid var(--gold-bd);
   background:rgba(4,2,12,.85);color:var(--paper);font-family:'Noto Serif',serif;font-size:1rem;transition:all .3s}
 .inp-g input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 12px rgba(201,162,39,.14)}
 .inp-g input::placeholder{color:var(--paper-m)}
 
 .time-box{padding:.75rem 1rem;border-radius:8px;background:rgba(201,162,39,.05);
-  border:1px solid rgba(201,162,39,.13);margin-bottom:.9rem;font-size:.82rem;line-height:1.75;color:#a08550}
+  border:1px solid rgba(201,162,39,.13);margin-bottom:.9rem;font-size:.88rem;line-height:1.75;color:var(--paper-d)}
 .time-box strong{color:var(--gold)}
 
 /* ── cast button ── */
 .btn-cast{width:100%;padding:.95rem;border-radius:10px;border:1px solid var(--gold);
   background:linear-gradient(135deg,#3d0a0a,#150508);color:var(--gold-b);
-  font-family:'Cinzel Decorative',cursive;font-size:.9rem;cursor:pointer;letter-spacing:.2em;
+  font-family:'Noto Serif',serif;font-size:.9rem;cursor:pointer;letter-spacing:.2em;
   transition:all .3s;position:relative;overflow:hidden;margin-top:.2rem}
 .btn-cast::before{content:'';position:absolute;inset:0;
   background:radial-gradient(ellipse at 50% -20%,rgba(201,162,39,.18),transparent 65%);
@@ -94,7 +94,7 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 @keyframes castGlow{0%,100%{opacity:.6}50%{opacity:1}}
 
 /* ── coins ── */
-.coin-intro{font-size:.82rem;color:var(--paper-d);margin-bottom:.9rem;line-height:1.65}
+.coin-intro{font-size:.88rem;color:var(--paper-d);margin-bottom:.9rem;line-height:1.65}
 .coins-row{display:flex;justify-content:center;gap:1.1rem;margin-bottom:.7rem}
 .coin-disc{width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);
   background:radial-gradient(circle at 38% 32%,#e8b820,#7a4f08 60%,#3a2004);
@@ -114,20 +114,20 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
   background:transparent;color:var(--gold);font-family:'Noto Serif',serif;font-size:.92rem;
   cursor:pointer;transition:all .3s;margin-bottom:.8rem;letter-spacing:.05em}
 .btn-toss:hover:not(:disabled){background:var(--gold-dim);box-shadow:var(--glow)}
-.btn-toss:disabled{opacity:.28;cursor:not-allowed;border-color:var(--paper-m);color:var(--paper-m)}
+.btn-toss:disabled{opacity:.28;cursor:not-allowed;border-color:var(--gold-bd);color:var(--paper-m)}
 
 .prog-row{display:flex;align-items:center;gap:.7rem;padding:.4rem .5rem;
-  border-bottom:1px solid rgba(74,53,32,.25);font-size:.85rem}
-.prog-row .pnum{width:46px;color:var(--paper-m);font-size:.73rem}
+  border-bottom:1px solid rgba(74,53,32,.25);font-size:.89rem}
+.prog-row .pnum{width:46px;color:var(--paper-m);font-size:.86rem}
 .prog-row .psym{width:58px;letter-spacing:3px;color:var(--paper);font-size:.95rem}
 .prog-row.mov .psym{color:var(--gold);text-shadow:0 0 8px rgba(201,162,39,.55)}
-.prog-row .pname{flex:1;color:var(--paper-d);font-size:.8rem}
-.prog-row .pmov{font-size:.7rem;color:var(--gold);padding:.1rem .4rem;
+.prog-row .pname{flex:1;color:var(--paper-d);font-size:.88rem}
+.prog-row .pmov{font-size:.85rem;color:var(--gold);padding:.1rem .4rem;
   border:1px solid rgba(201,162,39,.35);border-radius:10px}
 
 .btn-reset{width:100%;padding:.45rem;border-radius:8px;border:1px solid rgba(74,53,32,.4);
   background:transparent;color:var(--paper-m);cursor:pointer;font-family:'Noto Serif',serif;
-  font-size:.8rem;transition:all .2s;margin-top:.5rem}
+  font-size:.88rem;transition:all .2s;margin-top:.5rem}
 .btn-reset:hover{border-color:var(--gold-bd);color:var(--paper-d)}
 
 /* ── section toggle ── */
@@ -147,7 +147,7 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .fzh{font-family:'Noto Serif SC',serif;font-size:3.2rem;letter-spacing:.35em;display:block;
   margin-bottom:.2rem;position:relative}
 .fvi{font-size:.9rem;opacity:.85;position:relative;letter-spacing:.06em}
-.freason{font-size:.78rem;opacity:.6;margin-top:.5rem;position:relative;font-style:italic}
+.freason{font-size:.87rem;opacity:.85;margin-top:.5rem;position:relative;font-style:italic}
 
 .f-dacat{--bg:rgba(201,162,39,.4);border-color:#c9a227;color:#ffe57a;background:rgba(80,50,0,.28)}
 .f-cat  {--bg:rgba(46,180,80,.35); border-color:#27ae60;color:#a8f0c6;background:rgba(0,60,20,.22)}
@@ -164,7 +164,7 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .rc:nth-child(5){animation-delay:.45s}
 @keyframes cReveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
-.rc-hdr{font-family:'Cinzel Decorative',cursive;font-size:.6rem;color:var(--paper-m);
+.rc-hdr{font-family:'Noto Serif',serif;font-size:.82rem;color:var(--paper-m);
   letter-spacing:.22em;display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem}
 .rc-hdr::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--gold-bd),transparent)}
 
@@ -174,10 +174,10 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
   animation:cReveal .5s ease-out both}
 .dc-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .65rem;
   border-radius:18px;border:1px solid var(--gold-bd);background:var(--gold-dim);
-  font-size:.76rem;color:var(--gold);margin-bottom:.7rem}
-.q-echo{font-style:italic;color:var(--paper-m);font-size:.79rem;margin-bottom:.65rem;opacity:.8}
+  font-size:.86rem;color:var(--gold);margin-bottom:.7rem}
+.q-echo{font-style:italic;color:var(--paper-m);font-size:.87rem;margin-bottom:.65rem;opacity:1}
 .adv-main{font-size:.9rem;line-height:1.82;color:var(--paper);margin-bottom:.65rem}
-.adv-tip{font-size:.8rem;line-height:1.65;color:var(--paper-d);padding:.55rem .8rem;
+.adv-tip{font-size:.88rem;line-height:1.65;color:var(--paper-d);padding:.55rem .8rem;
   border-left:2px solid rgba(201,162,39,.3);background:rgba(201,162,39,.04);border-radius:0 6px 6px 0}
 
 /* hexagram */
@@ -185,8 +185,8 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .hex-zh{font-family:'Noto Serif SC',serif;font-size:2.8rem;color:var(--gold);
   text-shadow:0 0 22px rgba(201,162,39,.45);display:block;margin-bottom:.15rem}
 .hex-vi{font-size:1.05rem;color:var(--paper);display:block}
-.hex-num{font-size:.7rem;color:var(--paper-m);display:block;margin-bottom:.9rem;
-  font-family:'Cinzel Decorative',cursive;letter-spacing:.12em}
+.hex-num{font-size:.85rem;color:var(--paper-m);display:block;margin-bottom:.9rem;
+  font-family:'Noto Serif',serif;letter-spacing:.12em}
 
 .hex-lines{display:inline-flex;flex-direction:column-reverse;gap:8px;margin:.5rem 0 .8rem}
 .hl{width:148px;height:14px;display:flex;gap:10px;align-items:center;
@@ -200,12 +200,12 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .hl.yin .seg{width:calc(50% - 5px)}
 .hl.mov{filter:drop-shadow(0 0 7px rgba(201,162,39,.85))}
 .hl.mov .seg{background:var(--gold-b)}
-.hl-n{font-size:.64rem;color:var(--paper-m);width:18px;text-align:right;flex-shrink:0}
+.hl-n{font-size:.83rem;color:var(--paper-m);width:18px;text-align:right;flex-shrink:0}
 .hl.mov .hl-n{color:var(--gold)}
 
-.hex-note{font-size:.73rem;color:var(--paper-m);font-style:italic;margin-bottom:.4rem}
+.hex-note{font-size:.86rem;color:var(--paper-m);font-style:italic;margin-bottom:.4rem}
 .divider{height:1px;background:linear-gradient(to right,transparent,var(--gold-bd),transparent);margin:.8rem 0}
-.hex-meaning{font-size:.87rem;line-height:1.8;color:var(--paper-d);font-style:italic}
+.hex-meaning{font-size:.89rem;line-height:1.8;color:var(--paper-d);font-style:italic}
 
 /* trigrams */
 .trig-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.5rem}
@@ -214,29 +214,29 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .trig-sym{font-size:2.4rem;display:block;margin-bottom:.35rem;
   filter:drop-shadow(0 0 7px rgba(201,162,39,.4))}
 .trig-name{font-size:.92rem;color:var(--gold);display:block}
-.trig-el{font-size:.73rem;color:var(--paper-m);display:block;margin-top:.18rem}
-.trig-role{font-size:.62rem;color:rgba(74,53,32,.9);display:block;margin-top:.28rem;
-  font-family:'Cinzel Decorative',cursive;letter-spacing:.1em}
+.trig-el{font-size:.86rem;color:var(--paper-m);display:block;margin-top:.18rem}
+.trig-role{font-size:.83rem;color:var(--paper-m);display:block;margin-top:.28rem;
+  font-family:'Noto Serif',serif;letter-spacing:.1em}
 
 /* the-dung table */
-.tbl{width:100%;font-size:.84rem;border-collapse:collapse}
+.tbl{width:100%;font-size:.89rem;border-collapse:collapse}
 .tbl tr{border-bottom:1px solid rgba(74,53,32,.2)}.tbl tr:last-child{border-bottom:none}
 .tbl td{padding:.42rem .3rem;vertical-align:top}
-.tbl .lb{color:var(--paper-m);width:42%;font-size:.76rem}
+.tbl .lb{color:var(--paper-m);width:42%;font-size:.86rem}
 .tbl .vl{color:var(--paper)}
 .wuxing{margin-top:.8rem;padding:.55rem .75rem;border-radius:6px;
   background:rgba(201,162,39,.04);border:1px solid rgba(201,162,39,.1);
-  font-size:.73rem;color:var(--paper-m);line-height:1.7}
+  font-size:.86rem;color:var(--paper-m);line-height:1.7}
 
 /* ── AI prompt box ── */
 .ai-box{background:rgba(4,2,12,.9);border:1px solid var(--gold-bd);border-radius:12px;
   padding:1.2rem;margin-top:.9rem}
 .ai-prompt-ta{width:100%;padding:.65rem .9rem;border-radius:8px;border:1px solid rgba(74,53,32,.5);
-  background:rgba(0,0,0,.6);color:var(--paper-d);font-family:'Noto Serif',serif;font-size:.78rem;
+  background:rgba(0,0,0,.6);color:var(--paper-d);font-family:'Noto Serif',serif;font-size:.87rem;
   resize:none;line-height:1.6;margin-bottom:.75rem}
 .ai-prompt-ta:focus{outline:none;border-color:var(--gold-bd)}
 .ai-btns{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.45rem}
-.ai-btn{padding:.55rem .3rem;border-radius:8px;border:1px solid;font-size:.72rem;
+.ai-btn{padding:.55rem .3rem;border-radius:8px;border:1px solid;font-size:.85rem;
   cursor:pointer;font-family:'Noto Serif',serif;letter-spacing:.03em;transition:all .25s;text-align:center}
 .ai-btn-copy{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
 .ai-btn-copy:hover{background:rgba(201,162,39,.2);box-shadow:var(--glow)}
@@ -247,13 +247,13 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .ai-btn-gpt:hover{background:rgba(0,70,35,.5)}
 .ai-btn-gem{border-color:#4a8fff;color:#a0c4ff;background:rgba(10,20,60,.3)}
 .ai-btn-gem:hover{background:rgba(15,30,80,.5)}
-.ai-copy-note{font-size:.68rem;color:var(--paper-m);text-align:center;margin-top:.5rem;
-  font-style:italic;opacity:.7}
+.ai-copy-note{font-size:.84rem;color:var(--paper-m);text-align:center;margin-top:.5rem;
+  font-style:italic;opacity:1}
 
 /* ══════════════ LEARN MODULE ══════════════ */
 .learn-nav{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.9rem}
 .lnav{padding:.5rem .3rem;border-radius:8px;border:1px solid rgba(74,53,32,.5);background:transparent;
-  color:var(--paper-m);font-family:'Noto Serif',serif;font-size:.72rem;cursor:pointer;
+  color:var(--paper-m);font-family:'Noto Serif',serif;font-size:.85rem;cursor:pointer;
   transition:all .3s;text-align:center;line-height:1.3}
 .lnav.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);box-shadow:var(--glow)}
 .lnav:hover:not(.active){border-color:var(--gold-bd);color:var(--paper-d)}
@@ -264,10 +264,10 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
   padding:.9rem .7rem;text-align:center}
 .tlc .tlsym{font-size:2.1rem;display:block;margin-bottom:.22rem;
   filter:drop-shadow(0 0 8px rgba(201,162,39,.55))}
-.tlc .tlname{color:var(--gold);font-size:.88rem;display:block;margin-bottom:.1rem}
-.tlc .tlzh{color:var(--paper-m);font-size:.68rem;display:block;margin-bottom:.35rem}
-.tlc .tlel{display:inline-block;padding:.1rem .4rem;border-radius:10px;font-size:.63rem;border:1px solid;margin-bottom:.45rem}
-.tlc .tldesc{font-size:.67rem;color:var(--paper-m);line-height:1.65;text-align:left;
+.tlc .tlname{color:var(--gold);font-size:.90rem;display:block;margin-bottom:.1rem}
+.tlc .tlzh{color:var(--paper-m);font-size:.84rem;display:block;margin-bottom:.35rem}
+.tlc .tlel{display:inline-block;padding:.1rem .4rem;border-radius:10px;font-size:.83rem;border:1px solid;margin-bottom:.45rem}
+.tlc .tldesc{font-size:.84rem;color:var(--paper-m);line-height:1.65;text-align:left;
   border-top:1px solid rgba(74,53,32,.3);padding-top:.45rem;margin-top:.1rem}
 .tlc .tldesc b{color:var(--paper-d)}
 
@@ -276,58 +276,58 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 .method-header{display:flex;align-items:center;gap:.65rem;cursor:pointer;user-select:none}
 .method-icon{font-size:1.4rem;flex-shrink:0}
 .method-ttl{flex:1}
-.method-ttl strong{color:var(--gold);display:block;font-size:.88rem;margin-bottom:.08rem}
-.method-ttl span{color:var(--paper-m);font-size:.7rem}
-.method-arrow{color:var(--paper-m);font-size:.75rem;transition:transform .3s;flex-shrink:0}
+.method-ttl strong{color:var(--gold);display:block;font-size:.90rem;margin-bottom:.08rem}
+.method-ttl span{color:var(--paper-m);font-size:.85rem}
+.method-arrow{color:var(--paper-m);font-size:.86rem;transition:transform .3s;flex-shrink:0}
 .method-body{overflow:hidden;max-height:0;transition:max-height .45s ease;padding-top:0}
 .method-body.open{max-height:900px;padding-top:.8rem}
 .method-card.open .method-arrow{transform:rotate(90deg)}
 
 .mstep{display:flex;gap:.6rem;margin-bottom:.6rem;align-items:flex-start}
 .mstep-n{width:19px;height:19px;border-radius:50%;border:1px solid var(--gold-bd);color:var(--gold-b);
-  font-size:.67rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.15rem;
+  font-size:.84rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.15rem;
   background:rgba(201,162,39,.08)}
-.mstep-t{font-size:.81rem;color:var(--paper-d);line-height:1.72;flex:1}
+.mstep-t{font-size:.88rem;color:var(--paper-d);line-height:1.72;flex:1}
 .mstep-t strong{color:var(--paper)}
 .mstep-t em{color:var(--gold);font-style:normal}
 .method-tip{padding:.5rem .7rem;border-radius:6px;border-left:2px solid rgba(201,162,39,.35);
-  background:rgba(201,162,39,.04);font-size:.76rem;color:var(--paper-m);line-height:1.65}
+  background:rgba(201,162,39,.04);font-size:.86rem;color:var(--paper-m);line-height:1.65}
 .try-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .85rem;border-radius:18px;
-  border:1px solid var(--gold);color:var(--gold);background:var(--gold-dim);font-size:.74rem;
+  border:1px solid var(--gold);color:var(--gold);background:var(--gold-dim);font-size:.86rem;
   cursor:pointer;margin-top:.7rem;font-family:'Noto Serif',serif;transition:all .25s}
 .try-btn:hover{background:rgba(201,162,39,.22);box-shadow:var(--glow)}
 
 .fl-row{display:flex;align-items:center;gap:.65rem;padding:.45rem 0;border-bottom:1px solid rgba(74,53,32,.2)}
 .fl-row:last-child{border-bottom:none}
-.fl-badge{min-width:68px;text-align:center;padding:.15rem .45rem;border-radius:10px;font-size:.7rem;border:1px solid;flex-shrink:0}
+.fl-badge{min-width:68px;text-align:center;padding:.15rem .45rem;border-radius:10px;font-size:.85rem;border:1px solid;flex-shrink:0}
 
 .hao-row{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;border-bottom:1px solid rgba(74,53,32,.18)}
 .hao-row:last-child{border-bottom:none}
-.hao-num{min-width:46px;color:var(--gold);font-size:.75rem;flex-shrink:0}
-.hao-desc{font-size:.78rem;color:var(--paper-m);flex:1;line-height:1.6}
+.hao-num{min-width:46px;color:var(--gold);font-size:.86rem;flex-shrink:0}
+.hao-desc{font-size:.87rem;color:var(--paper-m);flex:1;line-height:1.6}
 
 .wx-wrap{overflow-x:auto;margin-bottom:.5rem}
-.wxt{width:100%;border-collapse:collapse;font-size:.76rem}
+.wxt{width:100%;border-collapse:collapse;font-size:.86rem}
 .wxt th{padding:.38rem .45rem;color:var(--gold);font-weight:normal;
-  border-bottom:1px solid rgba(201,162,39,.2);font-size:.64rem;letter-spacing:.05em;white-space:nowrap}
+  border-bottom:1px solid rgba(201,162,39,.2);font-size:.83rem;letter-spacing:.05em;white-space:nowrap}
 .wxt td{padding:.33rem .45rem;border-bottom:1px solid rgba(74,53,32,.18);color:var(--paper-d);white-space:nowrap}
 .wxt td:first-child{color:var(--paper)}
 .wxt tr:last-child td{border-bottom:none}
 
 .hex64-search{width:100%;padding:.5rem .75rem;border-radius:8px;border:1px solid var(--gold-bd);
-  background:rgba(4,2,12,.85);color:var(--paper);font-family:'Noto Serif',serif;font-size:.86rem;
+  background:rgba(4,2,12,.85);color:var(--paper);font-family:'Noto Serif',serif;font-size:.89rem;
   outline:none;margin-bottom:.75rem;transition:border-color .3s}
 .hex64-search:focus{border-color:var(--gold)}
 .hex64-search::placeholder{color:var(--paper-m);font-style:italic}
-.hex64-grid{display:grid;grid-template-columns:1fr 1fr;gap:.42rem}
+.hex64-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}
 .hx64{background:rgba(4,2,12,.9);border:1px solid rgba(74,53,32,.4);border-radius:8px;
   padding:.55rem .65rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.5rem}
 .hx64:hover{border-color:var(--gold-bd);background:var(--gold-dim)}
-.hx64 .h64n{font-size:.58rem;color:var(--paper-m);width:15px;flex-shrink:0;text-align:right}
+.hx64 .h64n{font-size:.82rem;color:var(--paper-m);width:15px;flex-shrink:0;text-align:right}
 .hx64 .h64zh{font-family:'Noto Serif SC',serif;font-size:1.2rem;color:var(--gold);flex-shrink:0}
 .hx64 .h64info{flex:1;min-width:0}
-.hx64 .h64name{font-size:.76rem;color:var(--paper);display:block}
-.hx64 .h64m{font-size:.62rem;color:var(--paper-m);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx64 .h64name{font-size:.86rem;color:var(--paper);display:block}
+.hx64 .h64m{font-size:.83rem;color:var(--paper-m);display:block;line-height:1.35}
 .hx64.hidden{display:none}
 
 .hmodal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;
@@ -339,13 +339,13 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 @keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
 .hm-close-btn{float:right;background:transparent;border:1px solid rgba(74,53,32,.5);
   color:var(--paper-m);border-radius:6px;padding:.2rem .6rem;cursor:pointer;
-  font-size:.78rem;font-family:'Noto Serif',serif}
+  font-size:.87rem;font-family:'Noto Serif',serif}
 .hm-close-btn:hover{border-color:var(--gold-bd);color:var(--paper-d)}
 
 /* ══════════════ HISTORY PANEL ══════════════ */
 .site-menu{position:fixed;top:1.2rem;left:1.2rem;z-index:101}
 .site-menu summary{display:flex;width:max-content;align-items:center;min-height:42px;padding:0 1rem;border-radius:21px;
-  border:1px solid var(--gold-bd);background:var(--card);color:var(--gold);font-size:.85rem;
+  border:1px solid var(--gold-bd);background:var(--card);color:var(--gold);font-size:.89rem;
   cursor:pointer;list-style:none;backdrop-filter:blur(8px)}
 .site-menu summary::-webkit-details-marker{display:none}
 .site-menu nav{margin-top:.5rem;width:200px;padding:.4rem;border-radius:14px;border:1px solid var(--gold-bd);background:#0b0818}
@@ -366,53 +366,53 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
   overflow-y:auto;backdrop-filter:blur(15px);box-shadow:-4px 0 30px rgba(0,0,0,.5)}
 .hist-panel.open{right:0}
 .hist-hdr{padding:1.2rem;border-bottom:1px solid var(--gold-bd);display:flex;align-items:center;justify-content:space-between}
-.hist-title{font-family:'Cinzel Decorative',cursive;font-size:.75rem;color:var(--gold);letter-spacing:.15em}
+.hist-title{font-family:'Noto Serif',serif;font-size:.86rem;color:var(--gold);letter-spacing:.15em}
 .hist-close{background:transparent;border:1px solid rgba(74,53,32,.5);color:var(--paper-m);border-radius:6px;
-  padding:.2rem .6rem;cursor:pointer;font-size:.78rem;font-family:'Noto Serif',serif}
+  padding:.2rem .6rem;cursor:pointer;font-size:.87rem;font-family:'Noto Serif',serif}
 .hist-close:hover{border-color:var(--gold-bd);color:var(--paper-d)}
 .hist-list{padding:.8rem}
 .hist-entry{padding:.8rem;border:1px solid rgba(74,53,32,.3);border-radius:10px;margin-bottom:.6rem;
   cursor:pointer;transition:all .25s;background:rgba(4,2,12,.6)}
 .hist-entry:hover{border-color:var(--gold-bd);background:var(--gold-dim)}
-.hist-date{font-size:.65rem;color:var(--paper-m);margin-bottom:.3rem}
+.hist-date{font-size:.84rem;color:var(--paper-m);margin-bottom:.3rem}
 .hist-info{display:flex;align-items:center;gap:.6rem}
 .hist-zh{font-family:'Noto Serif SC',serif;font-size:1.4rem;color:var(--gold)}
-.hist-name{font-size:.82rem;color:var(--paper)}
-.hist-level{font-size:.68rem;padding:.1rem .4rem;border-radius:8px;border:1px solid;display:inline-block;margin-top:.2rem}
-.hist-empty{text-align:center;padding:2rem 1rem;color:var(--paper-m);font-size:.82rem;font-style:italic}
+.hist-name{font-size:.88rem;color:var(--paper)}
+.hist-level{font-size:.84rem;padding:.1rem .4rem;border-radius:8px;border:1px solid;display:inline-block;margin-top:.2rem}
+.hist-empty{text-align:center;padding:2rem 1rem;color:var(--paper-m);font-size:.88rem;font-style:italic}
 .hist-clear{width:100%;padding:.5rem;border-radius:8px;border:1px solid rgba(74,53,32,.4);
   background:transparent;color:var(--paper-m);cursor:pointer;font-family:'Noto Serif',serif;
-  font-size:.75rem;transition:all .2s;margin-top:.5rem}
+  font-size:.86rem;transition:all .2s;margin-top:.5rem}
 .hist-clear:hover{border-color:#922b21;color:#f5b7b1}
 
 /* ══════════════ QUẺ BIẾN ══════════════ */
 .bien-arrow{text-align:center;font-size:1.5rem;color:var(--gold);margin:.6rem 0;opacity:.7;
   animation:bienPulse 2s ease-in-out infinite}
-@keyframes bienPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes bienPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
 .bien-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.5rem}
 .bien-hex{text-align:center}
 .bien-hex .hex-zh{font-size:2rem}
-.bien-label{font-size:.62rem;color:var(--paper-m);text-align:center;font-family:'Cinzel Decorative',cursive;
+.bien-label{font-size:.83rem;color:var(--paper-m);text-align:center;font-family:'Noto Serif',serif;
   letter-spacing:.1em;margin-top:.3rem;display:block}
 
 /* ══════════════ YARROW STALK ══════════════ */
-.yarrow-intro{font-size:.82rem;color:var(--paper-d);margin-bottom:.9rem;line-height:1.65}
+.yarrow-intro{font-size:.88rem;color:var(--paper-d);margin-bottom:.9rem;line-height:1.65}
 .yarrow-prob{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem;justify-content:center}
-.yarrow-prob span{font-size:.68rem;padding:.2rem .5rem;border-radius:12px;border:1px solid var(--gold-bd);
+.yarrow-prob span{font-size:.84rem;padding:.2rem .5rem;border-radius:12px;border:1px solid var(--gold-bd);
   color:var(--paper-d);background:rgba(4,2,12,.6)}
 .yarrow-prob span em{color:var(--gold);font-style:normal}
 .stalk-visual{text-align:center;padding:1rem 0;margin-bottom:.6rem}
 .stalk-count{font-family:'Noto Serif SC',serif;font-size:3rem;color:var(--gold);
   text-shadow:0 0 18px rgba(201,162,39,.4);display:block;margin-bottom:.2rem;transition:all .5s ease}
-.stalk-label{font-size:.75rem;color:var(--paper-m);display:block}
+.stalk-label{font-size:.86rem;color:var(--paper-m);display:block}
 .stalk-anim{display:inline-block;font-size:2.5rem;transition:transform .5s ease;transform-origin:bottom center}
 .stalk-anim.shake{animation:stalkShake .6s ease}
 @keyframes stalkShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
 .btn-yarrow{width:100%;padding:.75rem;border-radius:10px;border:1px solid #27ae60;
   background:linear-gradient(135deg,#0a2a1a,#081508);color:#a8f0c6;font-family:'Noto Serif',serif;
-  font-size:.88rem;cursor:pointer;transition:all .3s;margin-bottom:.8rem;letter-spacing:.05em}
+  font-size:.90rem;cursor:pointer;transition:all .3s;margin-bottom:.8rem;letter-spacing:.05em}
 .btn-yarrow:hover:not(:disabled){background:linear-gradient(135deg,#0f3d26,#0c1f0c);box-shadow:0 0 18px rgba(39,174,96,.25)}
-.btn-yarrow:disabled{opacity:.28;cursor:not-allowed;border-color:var(--paper-m);color:var(--paper-m)}
+.btn-yarrow:disabled{opacity:.28;cursor:not-allowed;border-color:var(--gold-bd);color:var(--paper-m)}
 
 /* ══════════════ SOUND TOGGLE ══════════════ */
 .sound-toggle{position:fixed;top:1.2rem;right:4.2rem;z-index:100;width:36px;height:36px;border-radius:50%;
@@ -487,7 +487,7 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
   <div class="glass" style="padding:1.2rem;margin-bottom:1rem">
     <div class="slabel">Thời Điểm Gieo Quẻ</div>
     <div class="time-box" id="timeInfo"></div>
-    <div style="font-size:.72rem;color:var(--paper-m);margin-bottom:.6rem;line-height:1.5;padding:.4rem .6rem;border-left:2px solid var(--gold-bd);background:rgba(201,162,39,.05);border-radius:0 6px 6px 0">
+    <div style="font-size:.85rem;color:var(--paper-m);margin-bottom:.6rem;line-height:1.5;padding:.4rem .6rem;border-left:2px solid var(--gold-bd);background:rgba(201,162,39,.05);border-radius:0 6px 6px 0">
       💡 <strong style="color:var(--paper-d)">Thời gian lúc gieo quẻ</strong> (bỏ trống = tự động).<br>
       Mỗi lần bấm AN QUẺ sẽ dùng phút:giây chính xác → kết quả khác nhau.
     </div>
@@ -498,14 +498,14 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
       <div class="inp-g"><label>Giờ địa chi (1–12)</label><input type="number" id="inHour" min="1" max="12"></div>
     </div>
     <div style="margin-bottom:.8rem">
-      <label style="font-size:.72rem;color:var(--paper-m);display:block;margin-bottom:.3rem">Số khởi niệm <span style="color:var(--gold)">(tùy chọn)</span> — nghĩ 1 số bất kỳ, hoặc bấm 🎲</label>
+      <label style="font-size:.85rem;color:var(--paper-m);display:block;margin-bottom:.3rem">Số khởi niệm <span style="color:var(--gold)">(tùy chọn)</span> — nghĩ 1 số bất kỳ, hoặc bấm 🎲</label>
       <div style="display:flex;gap:.4rem">
-        <input type="number" id="inNiem" min="1" max="9999" placeholder="VD: 37, 168, 888..." style="flex:1;padding:.5rem .7rem;border-radius:8px;border:1px solid var(--gold-bd);background:rgba(4,2,12,.6);color:var(--paper-d);font-family:'Noto Serif',serif;font-size:.85rem;text-align:center">
+        <input type="number" id="inNiem" min="1" max="9999" placeholder="VD: 37, 168, 888..." style="flex:1;padding:.5rem .7rem;border-radius:8px;border:1px solid var(--gold-bd);background:rgba(4,2,12,.6);color:var(--paper-d);font-family:'Noto Serif',serif;font-size:.89rem;text-align:center">
         <button onclick="document.getElementById('inNiem').value=Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]%9999)+1;this.style.transform='rotate(360deg)';setTimeout(()=>this.style.transform='',400)" style="padding:.4rem .7rem;border-radius:8px;border:1px solid var(--gold-bd);background:linear-gradient(135deg,rgba(201,162,39,.15),rgba(4,2,12,.6));color:var(--gold);font-size:1.2rem;cursor:pointer;transition:transform .4s ease" title="Random số">🎲</button>
       </div>
       <details style="margin-top:.5rem">
-        <summary style="font-size:.7rem;color:var(--gold);cursor:pointer;padding:.2rem 0;user-select:none">❓ Tại sao cần nhập Số Khởi Niệm?</summary>
-        <div style="font-size:.72rem;color:var(--paper-d);line-height:1.65;padding:.6rem .7rem;margin-top:.3rem;border:1px solid rgba(201,162,39,.15);border-radius:8px;background:rgba(201,162,39,.04)">
+        <summary style="font-size:.85rem;color:var(--gold);cursor:pointer;padding:.2rem 0;user-select:none">❓ Tại sao cần nhập Số Khởi Niệm?</summary>
+        <div style="font-size:.85rem;color:var(--paper-d);line-height:1.65;padding:.6rem .7rem;margin-top:.3rem;border:1px solid rgba(201,162,39,.15);border-radius:8px;background:rgba(201,162,39,.04)">
           <p style="margin:0 0 .4rem"><strong style="color:var(--gold)">🔮 Nguyên lý "Nhất Niệm Động"</strong></p>
           <p style="margin:0 0 .4rem">Theo Thiệu Khang Tiết — cha đẻ Mai Hoa Dịch Số — <em>khoảnh khắc bạn khởi ý hỏi đã chứa đựng câu trả lời</em>. Số khởi niệm chính là "dấu ấn tâm thức" riêng của bạn tại thời điểm đó.</p>
           <p style="margin:0 0 .4rem"><strong style="color:var(--gold)">🧘 Tại sao mỗi người cần số khác nhau?</strong></p>
@@ -517,7 +517,7 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
             <li>Hoặc dùng số có ý nghĩa riêng: tuổi, ngày sinh, số nhà, biển xe...</li>
             <li>Hoặc bấm 🎲 để hệ thống chọn ngẫu nhiên cho bạn</li>
           </ul>
-          <p style="margin:.4rem 0 0;opacity:.7;font-style:italic">💡 Bỏ trống cũng được — hệ thống sẽ dùng giây hiện tại làm yếu tố ngẫu nhiên.</p>
+          <p style="margin:.4rem 0 0;font-style:italic">💡 Bỏ trống cũng được — hệ thống sẽ dùng giây hiện tại làm yếu tố ngẫu nhiên.</p>
         </div>
       </details>
     </div>
@@ -585,7 +585,7 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
   <div id="learn-batqua" class="lsec active">
     <div class="glass" style="padding:1.1rem;margin-bottom:1rem">
       <div class="slabel">Bát Quái · Nền Tảng Kinh Dịch</div>
-      <p style="font-size:.82rem;color:var(--paper-d);line-height:1.72;margin-bottom:.9rem">
+      <p style="font-size:.88rem;color:var(--paper-d);line-height:1.72;margin-bottom:.9rem">
         Kinh Dịch xây dựng trên <strong style="color:var(--gold)">8 quẻ đơn</strong>, mỗi quẻ gồm 3 hào Âm/Dương.
         Hai quẻ đơn chồng lên nhau tạo thành <strong style="color:var(--gold)">64 quẻ kép</strong>.
         Quẻ trên gọi là <em style="color:var(--gold)">Thượng quái</em>, quẻ dưới là <em style="color:var(--gold)">Hạ quái</em>.
@@ -670,10 +670,10 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 
     <div class="glass" style="padding:1.1rem;margin-bottom:1rem">
       <div class="slabel">Thể Quái &amp; Dụng Quái</div>
-      <p style="font-size:.82rem;color:var(--paper-d);line-height:1.72;margin-bottom:.8rem">
+      <p style="font-size:.88rem;color:var(--paper-d);line-height:1.72;margin-bottom:.8rem">
         Khi có <strong style="color:var(--gold)">Hào động</strong>, quẻ kép phân ra <em style="color:var(--gold)">Thể</em> (bản thân) và <em style="color:var(--gold)">Dụng</em> (sự việc bên ngoài).
       </p>
-      <div style="background:rgba(201,162,39,.05);border:1px solid rgba(201,162,39,.12);border-radius:8px;padding:.75rem .9rem;font-size:.8rem;color:var(--paper-d);line-height:1.9">
+      <div style="background:rgba(201,162,39,.05);border:1px solid rgba(201,162,39,.12);border-radius:8px;padding:.75rem .9rem;font-size:.88rem;color:var(--paper-d);line-height:1.9">
         Hào động ở <strong style="color:var(--paper)">Hạ quái (hào 1–3)</strong>:<br>
         &nbsp;&nbsp;→ <em style="color:var(--gold)">Thể = Thượng quái</em> &nbsp;·&nbsp; Dụng = Hạ quái<br><br>
         Hào động ở <strong style="color:var(--paper)">Thượng quái (hào 4–6)</strong>:<br>
@@ -699,23 +699,23 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
       <div class="slabel">Năm Mức Vận Hạn</div>
       <div class="fl-row">
         <span class="fl-badge" style="border-color:#c9a227;color:#ffe57a;background:rgba(80,50,0,.28)">🌟 Đại Cát</span>
-        <span style="font-size:.79rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Dụng sinh Thể</strong> — ngoại cảnh thuận lợi, quý nhân phù trợ</span>
+        <span style="font-size:.87rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Dụng sinh Thể</strong> — ngoại cảnh thuận lợi, quý nhân phù trợ</span>
       </div>
       <div class="fl-row">
         <span class="fl-badge" style="border-color:#27ae60;color:#a8f0c6;background:rgba(0,60,20,.22)">✅ Cát</span>
-        <span style="font-size:.79rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Thể Dụng Tỷ Hòa</strong> — cùng ngũ hành, đồng lòng hợp tác</span>
+        <span style="font-size:.87rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Thể Dụng Tỷ Hòa</strong> — cùng ngũ hành, đồng lòng hợp tác</span>
       </div>
       <div class="fl-row">
         <span class="fl-badge" style="border-color:#636e72;color:#dfe6e9;background:rgba(30,30,45,.3)">⚖️ Bình</span>
-        <span style="font-size:.79rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Thể khắc Dụng</strong> — nỗ lực hao sức nhưng vẫn làm chủ</span>
+        <span style="font-size:.87rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Thể khắc Dụng</strong> — nỗ lực hao sức nhưng vẫn làm chủ</span>
       </div>
       <div class="fl-row">
         <span class="fl-badge" style="border-color:#922b21;color:#f5b7b1;background:rgba(70,5,5,.3)">⚠️ Hung</span>
-        <span style="font-size:.79rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Thể sinh Dụng</strong> — hao tài tốn sức, cho nhiều hơn nhận</span>
+        <span style="font-size:.87rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Thể sinh Dụng</strong> — hao tài tốn sức, cho nhiều hơn nhận</span>
       </div>
       <div class="fl-row">
         <span class="fl-badge" style="border-color:#5b1a14;color:#f1948a;background:rgba(45,3,3,.4)">🔴 Đại Hung</span>
-        <span style="font-size:.79rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Dụng khắc Thể</strong> — hoàn cảnh áp chế, dễ gặp tai họa</span>
+        <span style="font-size:.87rem;color:var(--paper-d);flex:1"><strong style="color:var(--paper)">Dụng khắc Thể</strong> — hoàn cảnh áp chế, dễ gặp tai họa</span>
       </div>
     </div>
 
@@ -731,7 +731,7 @@ header{text-align:center;padding:2.8rem 1rem 1.8rem}
 
     <div class="glass" style="padding:1.1rem;margin-bottom:1rem">
       <div class="slabel">Hướng Dẫn Đọc Quẻ Bước Từng Bước</div>
-      <div style="font-size:.81rem;color:var(--paper-d);line-height:1.85">
+      <div style="font-size:.88rem;color:var(--paper-d);line-height:1.85">
         <div class="mstep"><span class="mstep-n">①</span><div class="mstep-t">Xác định <em>Thượng quái</em> và <em>Hạ quái</em> → tra bảng 8×8 tìm <strong>tên quẻ kép</strong>.</div></div>
         <div class="mstep"><span class="mstep-n">②</span><div class="mstep-t">Dựa vào vị trí hào động → phân biệt <em>Thể quái</em> và <em>Dụng quái</em>.</div></div>
         <div class="mstep"><span class="mstep-n">③</span><div class="mstep-t">So sánh ngũ hành Thể–Dụng → xác định <em>Đại Cát / Cát / Bình / Hung / Đại Hung</em>.</div></div>
@@ -1165,20 +1165,20 @@ function renderResult({upper,lower,movLine,method,skipSave}){
   <div class="hex-meaning" style="margin-bottom:.9rem"><strong style="color:var(--paper-d)">→ Biến thành ${bien.hex.name}:</strong> ${bien.hex.m}</div>
   ${YC[hNum]?`<div class="divider"></div>
   <div style="margin-top:.7rem">
-    <div style="font-size:.7rem;color:var(--gold);font-family:'Cinzel Decorative',cursive;letter-spacing:.1em;margin-bottom:.4rem">易 經 原 文</div>
-    <div style="font-size:.78rem;color:var(--paper-d);line-height:1.6;margin-bottom:.5rem;padding:.5rem .7rem;border-left:2px solid var(--gold-bd);background:rgba(201,162,39,.04);border-radius:0 6px 6px 0">
+    <div style="font-size:.85rem;color:var(--gold);font-family:'Noto Serif',serif;letter-spacing:.1em;margin-bottom:.4rem">易 經 原 文</div>
+    <div style="font-size:.87rem;color:var(--paper-d);line-height:1.6;margin-bottom:.5rem;padding:.5rem .7rem;border-left:2px solid var(--gold-bd);background:rgba(201,162,39,.04);border-radius:0 6px 6px 0">
       <strong style="color:var(--gold)">${hex.zh} · 卦辭：</strong>${YC[hNum].g}
     </div>
-    <div style="font-size:.72rem;color:var(--paper-d);line-height:1.6;margin-bottom:.5rem;padding:.5rem .7rem;border:1px solid rgba(74,53,32,.3);border-radius:8px;background:rgba(4,2,12,.4)">
+    <div style="font-size:.85rem;color:var(--paper-d);line-height:1.6;margin-bottom:.5rem;padding:.5rem .7rem;border:1px solid rgba(74,53,32,.3);border-radius:8px;background:rgba(4,2,12,.4)">
       <strong style="color:var(--gold)">象曰：</strong>${YC[hNum].x}
     </div>
-    <div style="font-size:.7rem;color:var(--gold);font-family:'Cinzel Decorative',cursive;letter-spacing:.1em;margin:.5rem 0 .3rem">爻 辭 · H À O ${movLine}</div>
-    <div style="font-size:.78rem;color:#ffe57a;line-height:1.6;padding:.5rem .7rem;border-left:2px solid #c9a227;background:rgba(201,162,39,.08);border-radius:0 6px 6px 0;margin-bottom:.4rem">
+    <div style="font-size:.85rem;color:var(--gold);font-family:'Noto Serif',serif;letter-spacing:.1em;margin:.5rem 0 .3rem">爻 辭 · H À O ${movLine}</div>
+    <div style="font-size:.87rem;color:#ffe57a;line-height:1.6;padding:.5rem .7rem;border-left:2px solid #c9a227;background:rgba(201,162,39,.08);border-radius:0 6px 6px 0;margin-bottom:.4rem">
       ${YC[hNum].y[movLine-1]||''}
     </div>
     <details style="margin-top:.3rem">
-      <summary style="font-size:.68rem;color:var(--paper-m);cursor:pointer;padding:.2rem 0">📜 Xem tất cả 6 hào từ</summary>
-      <div style="font-size:.72rem;color:var(--paper-d);line-height:1.7;padding:.4rem .5rem;margin-top:.3rem">
+      <summary style="font-size:.84rem;color:var(--paper-m);cursor:pointer;padding:.2rem 0">📜 Xem tất cả 6 hào từ</summary>
+      <div style="font-size:.85rem;color:var(--paper-d);line-height:1.7;padding:.4rem .5rem;margin-top:.3rem">
         ${YC[hNum].y.map((y,i)=>`<div style="padding:.15rem 0;${i+1===movLine?'color:#ffe57a;font-weight:bold':'opacity:.8'}">${y}</div>`).join('')}
       </div>
     </details>
@@ -1194,7 +1194,7 @@ function renderResult({upper,lower,movLine,method,skipSave}){
     Sinh: Kim→Thủy→Mộc→Hỏa→Thổ→Kim &nbsp;·&nbsp; Khắc: Kim→Mộc→Thổ→Thủy→Hỏa→Kim
   </div>
   <div class="divider"></div>
-  <div style="font-size:.75rem;color:var(--paper-m);line-height:1.7;margin-top:.5rem">${method}</div>
+  <div style="font-size:.86rem;color:var(--paper-m);line-height:1.7;margin-top:.5rem">${method}</div>
 </div>
 
 <div class="ai-box">
@@ -1222,7 +1222,7 @@ function initMaiHoa(){
   });
   document.getElementById('timeInfo').innerHTML=
     `<strong>Hiện tại:</strong> ${d}/${m}/20${String(y).padStart(2,'0')} · Giờ ${GIO[g]} (số ${g})<br>
-     <span style="font-size:.76rem;color:var(--paper-m)">Bỏ trống để dùng thời gian tự động</span>`;
+     <span style="font-size:.86rem;color:var(--paper-m)">Bỏ trống để dùng thời gian tự động</span>`;
 }
 function castMaiHoa(){
   const n=new Date();
@@ -1424,7 +1424,7 @@ function renderHistoryPanel(){
   const LC={'Đại Cát':'border-color:#c9a227;color:#ffe57a;background:rgba(80,50,0,.28)','Cát':'border-color:#27ae60;color:#a8f0c6;background:rgba(0,60,20,.22)','Bình':'border-color:#636e72;color:#dfe6e9;background:rgba(30,30,45,.3)','Hung':'border-color:#922b21;color:#f5b7b1;background:rgba(70,5,5,.3)','Đại Hung':'border-color:#5b1a14;color:#f1948a;background:rgba(45,3,3,.4)'};
   let h='';hist.forEach((e,i)=>{
     const d=new Date(e.ts),ds=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-    h+=`<div class="hist-entry" onclick="replayHistory(${i})"><div class="hist-date">${ds} · ${e.method}</div><div class="hist-info"><span class="hist-zh">${e.hexZh}</span><div><span class="hist-name">${e.hexName} — Quẻ ${e.hexNum}</span><br><span class="hist-level" style="${LC[e.level]||''}">${e.level}</span></div></div>${e.question?`<div style="font-size:.7rem;color:var(--paper-m);margin-top:.3rem;font-style:italic">❝ ${e.question} ❞</div>`:``}</div>`;
+    h+=`<div class="hist-entry" onclick="replayHistory(${i})"><div class="hist-date">${ds} · ${e.method}</div><div class="hist-info"><span class="hist-zh">${e.hexZh}</span><div><span class="hist-name">${e.hexName} — Quẻ ${e.hexNum}</span><br><span class="hist-level" style="${LC[e.level]||''}">${e.level}</span></div></div>${e.question?`<div style="font-size:.85rem;color:var(--paper-m);margin-top:.3rem;font-style:italic">❝ ${e.question} ❞</div>`:``}</div>`;
   });
   h+='<button class="hist-clear" onclick="if(confirm(\'Xóa toàn bộ lịch sử?\'))clearHistory()">🗑️ Xóa lịch sử</button>';
   el.innerHTML=h;

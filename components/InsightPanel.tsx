@@ -579,7 +579,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                 key={topic.key}
                 onClick={() => handleTopicClick(topic.key)}
                 disabled={loading}
-                className="py-1.5 text-[12px] font-medium rounded-lg transition-all duration-150 disabled:opacity-40"
+                className="py-1.5 text-[12px] xl:text-[13px] font-medium rounded-lg transition-all duration-150 disabled:opacity-40"
                 style={{
                   background: isActive ? 'rgba(212,168,67,0.12)' : 'transparent',
                   border: `1px solid ${isActive ? 'rgba(212,168,67,0.3)' : 'var(--t-border)'}`,
@@ -603,7 +603,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <div className="text-4xl mb-3" style={{ color: 'var(--t-gold)', opacity: 0.1 }}>✦</div>
-            <p className="text-[12px] animate-pulse" style={{ color: 'var(--t-faint)' }}>{locale === 'zh' ? '命格解读生成中…' : 'Đang luận giải lá số…'}</p>
+            <p className="text-[13px] animate-pulse" style={{ color: 'var(--t-faint)' }}>{locale === 'zh' ? '命格解读生成中…' : 'Đang luận giải lá số…'}</p>
           </div>
         )}
 
@@ -643,7 +643,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                 animate={{ opacity: 1, y: 0 }}
               >
                 <div
-                  className="text-[12px] tracking-widest mb-2 flex items-center gap-1.5"
+                  className="text-[13px] tracking-widest mb-2 flex items-center gap-1.5"
                   style={{ color: 'var(--t-faint)' }}
                 >
                   <span style={{ color: 'var(--t-gold)', opacity: 0.4 }}>✦</span>
@@ -653,7 +653,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                 {source && (
                   <div className="mt-2.5 pt-2" style={{ borderTop: '1px dashed var(--t-border)' }}>
                     {/* Ghi nguồn đúng câu trích dẫn mà README / DATASET-LICENSE thượng nguồn yêu cầu */}
-                    <div className="text-[12px] leading-snug" style={{ color: 'var(--t-faint)' }}>
+                    <div className="text-[13px] leading-snug" style={{ color: 'var(--t-faint)' }}>
                       <div>{t('insight.dataset.badge', { key: source.key })}</div>
                       <div lang="zh">
                         本项目使用了 {DATASET_ATTRIBUTION.name}
@@ -671,7 +671,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
                     <div className="flex items-center justify-end gap-2 mt-1">
                       <button
                         onClick={() => setOpenSource(openSource === i ? null : i)}
-                        className="text-[12px] underline underline-offset-2"
+                        className="text-[13px] underline underline-offset-2"
                         style={{ color: 'var(--t-gold)' }}
                       >
                         {openSource === i ? t('insight.dataset.hide') : t('insight.dataset.show')}

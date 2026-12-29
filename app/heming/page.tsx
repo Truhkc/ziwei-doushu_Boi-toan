@@ -296,7 +296,7 @@ export default function HemingPage() {
                   onClick={() => { setQuestion(q); runAnalysis(q); }}
                   disabled={analyzing}
                   style={{
-                    fontSize: '12px', padding: '6px 14px',
+                    fontSize: '13px', padding: '6px 14px',
                     borderRadius: 'var(--r-pill)',
                     border: '1px solid var(--bdr-med)',
                     background: 'transparent', color: 'var(--tx-2)',

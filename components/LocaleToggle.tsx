@@ -36,13 +36,13 @@ export default function LocaleToggle() {
       }}
     >
       <span
-        className="rounded-full px-2 py-1.5 text-[12px] font-semibold leading-none transition-colors"
+        className="rounded-full px-2 py-1.5 text-[13px] font-semibold leading-none transition-colors"
         style={locale === 'vi' ? active : idle}
       >
         VI
       </span>
       <span
-        className="rounded-full px-2 py-1.5 text-[12px] font-semibold leading-none transition-colors"
+        className="rounded-full px-2 py-1.5 text-[13px] font-semibold leading-none transition-colors"
         style={locale === 'zh' ? active : idle}
       >
         中

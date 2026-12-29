@@ -65,7 +65,7 @@ const SiHuaBadge = ({
   return (
     <span
       className={clsx(
-        'inline-flex items-center text-[9px] px-1 rounded-full border leading-none py-px font-bold ml-1 flex-shrink-0',
+        'inline-flex items-center text-[10px] md:text-[11px] px-1 rounded-full border leading-none py-px font-bold ml-1 flex-shrink-0',
         SIHUA_STYLES[siHua],
         overlay && 'border-dashed opacity-80',
         onClick && 'cursor-pointer hover:opacity-100',
@@ -126,18 +126,18 @@ export default function PalaceCell({
       {/* 大限年龄 */}
       {daXianAge && (
         <div className={clsx(
-          'absolute top-1 right-1 text-[9px] font-mono tabular-nums',
+          'self-end leading-tight md:absolute md:top-1 md:right-1 text-[10px] md:text-[11px] font-mono tabular-nums',
           isCurrentDaXian ? 'text-purple-400' : ''
         )}
-          style={!isCurrentDaXian ? { color: 'var(--t-faint)', opacity: 0.75 } : undefined}
+          style={!isCurrentDaXian ? { color: 'var(--t-faint)' } : undefined}
         >
           {daXianAge[0]}–{daXianAge[1]}
         </div>
       )}
 
       {/* 宫名行 */}
-      <div className="flex flex-wrap items-center gap-x-1 mb-0.5 pr-9">
-        <span className={clsx('text-[11px] font-semibold',
+      <div className="flex flex-wrap items-center gap-x-1 mb-0.5 md:pr-9">
+        <span className={clsx('text-[12px] md:text-[13px] font-semibold',
           isMingGong ? 'text-amber-500' : isShenGong ? 'text-sky-500' : ''
         )}
           style={!isMingGong && !isShenGong ? { color: 'var(--t-text1)' } : undefined}
@@ -145,20 +145,20 @@ export default function PalaceCell({
           {term(name)}
         </span>
         {isMingGong && (
-          <span className="text-[9px] text-amber-500/80 border border-amber-500/30 px-0.5 rounded leading-tight">{t('cell.mingBadge')}</span>
+          <span className="text-[10px] md:text-[11px] text-amber-500 border border-amber-500/30 px-0.5 rounded leading-tight">{t('cell.mingBadge')}</span>
         )}
         {isShenGong && (
-          <span className="text-[9px] text-sky-500/80 border border-sky-500/30 px-0.5 rounded leading-tight">{t('cell.shenBadge')}</span>
+          <span className="text-[10px] md:text-[11px] text-sky-500 border border-sky-500/30 px-0.5 rounded leading-tight">{t('cell.shenBadge')}</span>
         )}
       </div>
 
       {/* 干支 */}
-      <div className="text-[9px] font-mono mb-1" style={{ color: 'var(--t-faint)', opacity: 0.75 }}>{ganzhi}</div>
+      <div className="text-[10px] md:text-[11px] font-mono mb-1" style={{ color: 'var(--t-faint)' }}>{ganzhi}</div>
 
       {/* 主星 */}
       <div className="flex flex-col gap-0.5 flex-1">
         {majorStars.length === 0 && (
-          <span className="text-[10px] italic" style={{ color: 'var(--t-faint)', opacity: 0.6 }}>{t('cell.empty')}</span>
+          <span className="text-[11px] md:text-[12px] italic" style={{ color: 'var(--t-faint)' }}>{t('cell.empty')}</span>
         )}
         {majorStars.map((star) => {
           const overlaySiHua = overlayStarSiHua?.[star.name];
@@ -170,7 +170,7 @@ export default function PalaceCell({
             >
               <span
                 className={clsx(
-                  'star-glyph text-[13px] leading-tight font-bold tracking-tight cursor-pointer',
+                  'star-glyph text-[13px] md:text-[14px] leading-tight font-bold tracking-tight cursor-pointer',
                   glowClass(star.brightness),
                   activeStarName === star.name && 'star-active',
                   star.brightness === 'bright' ? 'text-amber-300' : star.brightness === 'dim' ? 'text-amber-600' : 'text-amber-500',
@@ -206,7 +206,7 @@ export default function PalaceCell({
               <span
                 key={s.name}
                 className={clsx(
-                  'star-glyph inline-flex items-center text-[10px] text-sky-400 leading-tight cursor-pointer',
+                  'star-glyph inline-flex items-center text-[11px] md:text-[12px] text-sky-400 leading-tight cursor-pointer',
                   activeStarName === s.name && 'star-active',
                 )}
                 onClick={e => { e.stopPropagation(); onStarClick?.(s); }}
@@ -238,7 +238,7 @@ export default function PalaceCell({
             <span
               key={s.name}
               className={clsx(
-                'star-glyph text-[10px] text-red-400 leading-tight cursor-pointer',
+                'star-glyph text-[11px] md:text-[12px] text-red-400 leading-tight cursor-pointer',
                 activeStarName === s.name && 'star-active',
               )}
               onClick={e => { e.stopPropagation(); onStarClick?.(s); }}

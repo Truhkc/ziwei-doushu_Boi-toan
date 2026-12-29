@@ -19,7 +19,7 @@ import { viAlmanac } from '@/lib/almanac/terms-vi';
  */
 
 const WX_COLOR: Record<string, string> = {
-  木: '#3a8a4f', 火: '#c2412d', 土: '#a87a2a', 金: '#8f8a6e', 水: '#2f6db0',
+  木: 'var(--wx-moc)', 火: 'var(--wx-hoa)', 土: 'var(--wx-tho)', 金: 'var(--wx-kim)', 水: 'var(--wx-thuy)',
 };
 const ELEMENTS = ['木', '火', '土', '金', '水'] as const;
 
@@ -225,7 +225,7 @@ export default function BatTuPage() {
             <section className="bt-card">
               <h2 className="bt-h2">
                 {L('Đại vận', '大运')}
-                <span className="bt-muted" style={{ fontWeight: 400, marginLeft: 8, fontSize: 12 }}>
+                <span className="bt-muted" style={{ fontWeight: 400, marginLeft: 8, fontSize: 13 }}>
                   {L(`Năm ${year}: ${gz(thisYearGz)}`, `${year} 流年 ${thisYearGz}`)}
                 </span>
               </h2>
@@ -299,12 +299,12 @@ export default function BatTuPage() {
         .bt-table { display: grid; gap: 1px; background: var(--bdr); border: 1px solid var(--bdr); border-radius: 12px; overflow: hidden; }
         .bt-table > div { background: var(--bg-0); padding: 8px 6px; }
         .bt-colhead { text-align: center; font-size: 12px; font-weight: 600; color: var(--tx-2); }
-        .bt-rowhead { font-size: 11px; color: var(--tx-3); display: flex; align-items: center; }
+        .bt-rowhead { font-size: 12px; color: var(--tx-3); display: flex; align-items: center; }
         .bt-cell { text-align: center; }
         .bt-ss { font-size: 13px; font-weight: 600; color: var(--tx-1); }
         .bt-char { display: flex; flex-direction: column; align-items: center; gap: 2px; }
         .bt-han { font-family: "STSong", "Songti SC", "Noto Serif SC", serif; font-size: 30px; line-height: 1.1; font-weight: 600; }
-        .bt-vi { font-size: 11px; font-weight: 500; }
+        .bt-vi { font-size: 12px; font-weight: 500; }
         .bt-hidden { font-size: 12px; line-height: 1.7; }
         .bt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .bt-dm { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
@@ -332,7 +332,7 @@ export default function BatTuPage() {
           .bt-two { grid-template-columns: 1fr; }
           .bt-han { font-size: 24px; }
           .bt-table > div { padding: 6px 3px; }
-          .bt-hidden { font-size: 11px; }
+          .bt-hidden { font-size: 12px; }
           .bt-go { width: 100%; }
         }
       `}</style>

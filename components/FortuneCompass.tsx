@@ -583,9 +583,9 @@ const CSS = `
 .fc-rotor { position: absolute; inset: 0; will-change: transform; }
 .fc-svg { width: 100%; height: 100%; display: block; user-select: none; }
 .fc-son { font-family: "STSong","Songti SC","Noto Serif SC",serif; font-size: 20px; font-weight: 700; }
-.fc-son-vi { font-size: 8.5px; fill: rgba(240,215,154,0.7); letter-spacing: .02em; }
+.fc-son-vi { font-size: 10px; fill: rgba(240,215,154,0.9); letter-spacing: .02em; }
 .fc-gua { font-family: "STSong","Songti SC","Noto Serif SC",serif; font-size: 18px; font-weight: 700; fill: #fff1c4; }
-.fc-gua-vi { font-size: 9px; fill: rgba(255,241,196,0.75); }
+.fc-gua-vi { font-size: 10.5px; fill: rgba(255,241,196,0.9); }
 .fc-wx { font-family: "STSong","Songti SC","Noto Serif SC",serif; font-size: 14px; font-weight: 700; }
 .fc-center { position: absolute; left: 50%; top: 50%; width: 27%; height: 27%; transform: translate(-50%, -50%); pointer-events: none;
   filter: drop-shadow(0 0 14px rgba(212,168,67,0.45)); }

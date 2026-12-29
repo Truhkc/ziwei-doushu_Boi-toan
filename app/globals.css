@@ -26,6 +26,9 @@
   --tx-inv2: rgba(239,233,220,0.65);
 
   /* Nhấn: giả thạch (ochre), trầm hơn vàng kim */
+  /* Màu ngũ hành trang Bát tự */
+  --wx-moc: #3a8a4f; --wx-hoa: #c2412d; --wx-tho: #a87a2a; --wx-kim: #8f8a6e; --wx-thuy: #2f6db0;
+
   --ac:     #7F6230;
   --ac-dim: #6B5428;
   --ac-bg:  rgba(154,123,64,0.08);
@@ -94,12 +97,14 @@
   /* Chữ chính giữ chất giấy ấm; chữ phụ ngả lam để lùi vào sương */
   --tx-0: #EDE6D6;
   --tx-1: #DCD4C2;
-  --tx-2: #9FADB6;
-  --tx-3: #8798A2;
+  --tx-2: #B7C3CA;
+  --tx-3: #A2B0B9;
   --tx-inv: #0A1014;
   --tx-inv2: rgba(10,16,20,0.65);
 
   /* Vàng kim bắt sáng — sáng hơn nhũ trầm cũ một bậc */
+  --wx-moc: #6FBF85; --wx-hoa: #F08A74; --wx-tho: #E0B460; --wx-kim: #CFC9A8; --wx-thuy: #82B6EE;
+
   --ac:     #E2C379;
   --ac-dim: #F4DDA8;
   --ac-bg:  rgba(226,195,121,0.10);
@@ -622,7 +627,7 @@ html.koi-cursor :disabled {
 .sihua-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   font-family: var(--font-mono);
   padding: 1px 5px;
   border-radius: var(--r-xs);
@@ -656,7 +661,7 @@ html.koi-cursor :disabled {
 
 /* 标签 */
 .label-section {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--tx-3);

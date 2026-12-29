@@ -313,7 +313,7 @@ const CSS = `
         .xn-jieqi { font-size: 13px; color: var(--ac); }
         .xn-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .xn-fact { background: var(--bg-card); border: 1px solid var(--bdr); border-radius: 12px; padding: 12px 14px; }
-        .xn-fact-label { font-size: 11px; color: var(--tx-3); letter-spacing: 0.04em; margin-bottom: 4px; }
+        .xn-fact-label { font-size: 12px; color: var(--tx-3); letter-spacing: 0.04em; margin-bottom: 4px; }
         .xn-fact-value { font-size: 14px; color: var(--tx-0); font-weight: 500; line-height: 1.5; }
         .xn-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .xn-h2 { font-size: 14px; font-weight: 600; letter-spacing: 0.06em; margin: 0 0 12px; color: var(--tx-1); }
@@ -323,22 +323,22 @@ const CSS = `
         .xn-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
         .xn-hour { border: 1px solid; border-radius: 10px; padding: 8px 6px; text-align: center; }
         .xn-hour-name { font-size: 13px; font-weight: 600; }
-        .xn-hour-time { font-size: 11px; color: var(--tx-3); margin: 2px 0; }
-        .xn-hour-type { font-size: 11px; }
+        .xn-hour-time { font-size: 12px; color: var(--tx-3); margin: 2px 0; }
+        .xn-hour-type { font-size: 12px; }
         .xn-cal-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
         .xn-filter { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--tx-3); }
         .xn-filter select { height: 34px; border-radius: 10px; border: 1px solid var(--bdr-med); background: var(--bg-card);
           color: var(--tx-0); padding: 0 8px; font-size: 13px; max-width: 220px; }
         .xn-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-        .xn-cal-wd { text-align: center; font-size: 11px; color: var(--tx-3); padding-bottom: 4px; }
+        .xn-cal-wd { text-align: center; font-size: 12px; color: var(--tx-3); padding-bottom: 4px; }
         .xn-cal-day { position: relative; min-height: 62px; border: 1px solid; border-radius: 10px; cursor: pointer;
           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 2px; font: inherit; }
         .xn-cal-day:hover { border-color: var(--ac) !important; }
         .xn-cal-solar { font-size: 16px; font-weight: 600; }
-        .xn-cal-lunar { font-size: 10px; color: var(--tx-3); }
-        .xn-cal-jq { font-size: 9px; color: var(--ac); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .xn-cal-lunar { font-size: 11px; color: var(--tx-3); }
+        .xn-cal-jq { font-size: 11px; color: var(--ac); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
         .xn-dot { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; }
-        .xn-foot { font-size: 11px; color: var(--tx-3); text-align: center; line-height: 1.7; max-width: 680px; margin: 8px auto 0; }
+        .xn-foot { font-size: 12px; color: var(--tx-3); text-align: center; line-height: 1.7; max-width: 680px; margin: 8px auto 0; }
         @media (max-width: 720px) {
           .xn-facts { grid-template-columns: 1fr 1fr; }
           .xn-hours { grid-template-columns: repeat(4, 1fr); }
