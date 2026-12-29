@@ -127,4 +127,11 @@ assert.deepEqual(
   '时辰不详时不应按晚子时换日',
 );
 
+// Sổ quản trị đọc origInput: phải là đúng ngày giờ người dùng gõ, kể cả khi ngày lập lá số đã dời
+assert.deepEqual(
+  formToBirthInfo(formAt('2000', '1', '31', '23')).origInput,
+  { year: 2000, month: 1, day: 31, clockHour: 23, clockMinute: 30 },
+);
+assert.equal(formToBirthInfo(formAt('2000', '1', '31', '8', '0', { unknownTime: true })).origInput, undefined);
+
 console.log('✅ BirthForm→BirthInfo 转换一致性：单一实现 + 晚子时边界（跨月/跨年）均正确');

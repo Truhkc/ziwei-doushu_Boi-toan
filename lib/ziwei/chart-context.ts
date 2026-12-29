@@ -137,7 +137,7 @@ function renderBasics(chart: ZiweiChart): string {
     lines.push(
       `- 用户实际填写：${o.year}-${String(o.month).padStart(2, '0')}-${String(o.day).padStart(2, '0')} ` +
       `${String(o.clockHour).padStart(2, '0')}:${String(o.clockMinute).padStart(2, '0')}` +
-      (shifted ? '（已按晚子时换日规则归到次日排盘）' : ''),
+      (shifted ? '（排盘日已按真太阳时与晚子时换日规则调整）' : ''),
     );
   }
   if (b.province || b.city) {
