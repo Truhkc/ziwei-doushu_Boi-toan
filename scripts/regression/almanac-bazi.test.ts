@@ -71,6 +71,16 @@ async function main(): Promise<void> {
   const leap = getDayAlmanac(2025, 7, 25);
   assert.deepEqual([leap.lunar.month, leap.lunar.day, leap.lunar.leap], [6, 1, true]);
 
+  // Hoàng đạo theo tháng âm lịch Việt Nam, không theo tiết khí: đối chiếu Báo Nghệ An, xemlicham.com, quantrimang.com
+  // (hai trang đầu chỉ ghi bốn vị hoàng đạo chính, bỏ trống ngày Kim Quỹ và Tư Mệnh)
+  const feb = getMonthAlmanac(2026, 2);
+  for (const d of [5, 6, 10, 12, 19, 20, 24, 26]) assert.equal(feb[d - 1].tianShenType, '黄道', `${d}/2/2026`);
+  for (const d of [2, 4, 8, 11, 14, 16, 18, 22, 25, 28]) assert.equal(feb[d - 1].tianShenType, '黑道', `${d}/2/2026`);
+  const chap = getDayAlmanac(2026, 2, 10); // 23 tháng Chạp
+  assert.deepEqual([chap.tianShen, chap.tianShenLuck, chap.lunar.monthGanZhi, chap.lunar.yearGanZhi], ['天德', '吉', '己丑', '乙巳']);
+  const tet = getDayAlmanac(2030, 2, 2); // Tết Việt Nam sớm hơn Trung Quốc một ngày
+  assert.deepEqual([tet.lunar.year, tet.lunar.month, tet.lunar.day, tet.lunar.yearGanZhi, tet.lunar.monthGanZhi, tet.lunar.yearShengXiao], [2030, 1, 1, '庚戌', '戊寅', '狗']);
+
   const month = getMonthAlmanac(2026, 2);
   assert.equal(month.length, 28);
   assert.equal(getMonthAlmanac(2028, 2).length, 29);

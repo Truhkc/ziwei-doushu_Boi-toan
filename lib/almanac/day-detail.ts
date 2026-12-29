@@ -6,11 +6,10 @@
  * Trả về chữ Hán gốc; giao diện tự dịch qua lib/almanac/terms-vi.ts.
  *
  * Múi giờ: thư viện tính tiết khí theo giờ Bắc Kinh (UTC+8). Ở đây đổi thời điểm giao tiết
- * sang giờ Việt Nam (UTC+7) để hiển thị. Ngày âm lịch vẫn theo lịch của thư viện —
- * thỉnh thoảng (vài lần trong một thập kỷ) lệch một ngày đầu tháng so với lịch Việt Nam;
- * can chi ngày, trực, sao, hoàng đạo không bị ảnh hưởng vì chỉ phụ thuộc ngày dương.
+ * sang giờ Việt Nam (UTC+7) để hiển thị. Ngày âm lịch và hoàng đạo theo lịch Việt Nam (vn-month.ts).
  */
 import { Solar } from 'lunar-javascript';
+import { vnMonthInfo } from './vn-month';
 
 export interface AlmanacHour {
   /** Địa chi giờ: 子…亥 */
@@ -135,27 +134,27 @@ export function getDayAlmanac(year: number, month: number, day: number): DayAlma
     luck: t.getTianShenLuck(),
   }));
 
-  const month0: number = l.getMonth();
+  const vn = vnMonthInfo(year, month, day);
   return {
     solar: { year, month, day, week: solar.getWeek() },
     lunar: {
-      year: l.getYear(),
-      month: Math.abs(month0),
-      leap: month0 < 0,
-      day: l.getDay(),
-      yearGanZhi: l.getYearInGanZhi(),
-      monthGanZhi: l.getMonthInGanZhi(),
+      year: vn.year,
+      month: vn.month,
+      leap: vn.leap,
+      day: vn.day,
+      yearGanZhi: vn.yearGanZhi,
+      monthGanZhi: vn.monthGanZhi,
       dayGanZhi: l.getDayInGanZhi(),
-      yearShengXiao: l.getYearShengXiao(),
-      monthCn: String(l.getMonthInChinese()).replace(/^闰/, ''),
-      dayCn: l.getDayInChinese(),
+      yearShengXiao: vn.yearShengXiao,
+      monthCn: vn.monthCn,
+      dayCn: vn.dayCn,
     },
     jieQiToday,
     prevJieQi: prev,
     nextJieQi: next,
-    tianShen: l.getDayTianShen(),
-    tianShenType: l.getDayTianShenType(),
-    tianShenLuck: l.getDayTianShenLuck(),
+    tianShen: vn.tianShen,
+    tianShenType: vn.tianShenType,
+    tianShenLuck: vn.tianShenLuck,
     zhiXing: l.getZhiXing(),
     xiu: l.getXiu(),
     xiuLuck: l.getXiuLuck(),

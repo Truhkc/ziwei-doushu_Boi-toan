@@ -60,10 +60,20 @@ declare module 'lunar-javascript' {
     getWeek(): number;
   }
 
-  /** 内部查表（只声明测试用到的两张） */
+  /** 内部查表（只声明用到的几张） */
   const LunarUtil: {
     SHI_SHEN: Record<string, string>;
     CHANG_SHENG: string[];
+    /** 以下供 lib/almanac/vn-month.ts；数组均从下标 1 起 */
+    GAN: string[];
+    ZHI: string[];
+    SHENGXIAO: string[];
+    MONTH: string[];
+    DAY: string[];
+    TIAN_SHEN: string[];
+    ZHI_TIAN_SHEN_OFFSET: Record<string, number>;
+    TIAN_SHEN_TYPE: Record<string, string>;
+    TIAN_SHEN_TYPE_LUCK: Record<string, string>;
   };
 
   /** 天文历算：参数为黄经 / 月日黄经差（弧度），返回距 J2000 的天数（北京时间） */

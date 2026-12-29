@@ -1,13 +1,13 @@
 import { Solar } from 'lunar-javascript';
 import { VI_BRANCHES, VI_STEMS } from '@/lib/i18n/terms';
+import { vnMonthInfo } from './vn-month';
 import { VI_DAY_GOD, VI_ZHI_XING, viActivity, viNaYin, viXiu } from './terms';
 
 /**
  * Lịch cổ truyền cho một ngày dương lịch.
  *
- * Toàn bộ số liệu lấy từ `lunar-javascript` — cùng bộ máy lịch mà phần an
- * sao đang dùng, nên ngày tháng ở hai nơi không bao giờ lệch nhau. Ở đây
- * không có phép tính riêng nào, chỉ dịch và sắp lại cho dễ đọc.
+ * Ngày âm và hoàng đạo theo lịch Việt Nam (`vn-month.ts`); trực, tú, nghi/kỵ
+ * lấy từ `lunar-javascript`, ở đây chỉ dịch và sắp lại cho dễ đọc.
  *
  * "Hoàng đạo" là ngày do một trong sáu thiên thần lành trực nhật (Thanh
  * Long, Minh Đường, Kim Quỹ, Thiên Đức, Ngọc Đường, Tư Mệnh); "hắc đạo" là
@@ -90,7 +90,9 @@ export function almanacForDate(year: number, month: number, day: number): Almana
   const solar = Solar.fromYmd(year, month, day);
   const lunar = solar.getLunar();
 
-  const godZh = lunar.getDayTianShen();
+  const vn = vnMonthInfo(year, month, day);
+
+  const godZh = vn.tianShen;
   const god = VI_DAY_GOD[godZh];
   const zhiXingZh = lunar.getZhiXing();
   const zhiXing = VI_ZHI_XING[zhiXingZh];
@@ -106,17 +108,16 @@ export function almanacForDate(year: number, month: number, day: number): Almana
     day: solar.getDay(),
     weekday: solar.getWeek(),
 
-    lunarDay: lunar.getDayInChinese(),
-    lunarMonth: lunar.getMonthInChinese(),
-    lunarYear: viGanZhi(lunar.getYearInGanZhi()),
-    // lunar-javascript lấy tháng âm ÂM để chỉ tháng nhuận (-5 = nhuận năm)
-    lunarDayNum: lunar.getDay(),
-    lunarMonthNum: Math.abs(lunar.getMonth()),
-    isLeapMonth: lunar.getMonth() < 0,
+    lunarDay: vn.dayCn,
+    lunarMonth: (vn.leap ? '闰' : '') + vn.monthCn,
+    lunarYear: viGanZhi(vn.yearGanZhi),
+    lunarDayNum: vn.day,
+    lunarMonthNum: vn.month,
+    isLeapMonth: vn.leap,
 
     dayGanZhi: viGanZhi(lunar.getDayInGanZhi()),
-    monthGanZhi: viGanZhi(lunar.getMonthInGanZhi()),
-    yearGanZhi: viGanZhi(lunar.getYearInGanZhi()),
+    monthGanZhi: viGanZhi(vn.monthGanZhi),
+    yearGanZhi: viGanZhi(vn.yearGanZhi),
     dayBranchZh: branchZh,
     dayBranchVi: VI_BRANCHES[branchZh] ?? branchZh,
 

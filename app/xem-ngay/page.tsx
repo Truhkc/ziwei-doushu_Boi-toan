@@ -279,8 +279,8 @@ function AlmanacBody({ initial }: { initial: Ymd }) {
 
         <p className="xn-foot">
           {L(
-            'Dữ liệu tra theo bảng hoàng lịch truyền thống (thư viện lunar-javascript). Ngày âm lịch tính theo lịch Trung Hoa, hiếm khi lệch một ngày đầu tháng so với lịch Việt; can chi, trực, sao, hoàng đạo không bị ảnh hưởng. Chỉ để tham khảo.',
-            '数据依传统黄历表（lunar-javascript）。仅供参考。',
+            'Ngày âm và ngày hoàng đạo tính theo tháng âm lịch Việt Nam; trực và việc nên làm, nên tránh tra theo tiết khí trong hoàng lịch truyền thống. Lịch nào tính hoàng đạo theo tiết khí có thể ghi khác ở vài ngày cuối hoặc đầu tháng âm. Chỉ để tham khảo.',
+            '农历与黄道日按越南农历月推算；建除与宜忌依传统黄历按节气推算，故黄道日可能与按节气的黄历不同。仅供参考。',
           )}
         </p>
       </main>
