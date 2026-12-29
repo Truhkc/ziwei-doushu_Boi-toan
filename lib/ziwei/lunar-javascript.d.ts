@@ -66,6 +66,12 @@ declare module 'lunar-javascript' {
     CHANG_SHENG: string[];
   };
 
+  /** 天文历算：参数为黄经 / 月日黄经差（弧度），返回距 J2000 的天数（北京时间） */
+  const ShouXingUtil: {
+    qiHigh(w: number): number;
+    shuoHigh(w: number): number;
+  };
+
   /** 农历月信息(2026-06-10 补:闰月大小月边界 clamp 用) */
   class LunarMonth {
     /** month 为负表示闰月(如 -5 = 闰五月);查无此月返回 null */

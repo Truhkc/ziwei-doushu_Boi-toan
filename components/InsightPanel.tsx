@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import AiContent from '@/components/AiContent';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { ZiweiChart, Palace } from '@/lib/ziwei/types';
+import { matchesChineseLunar } from '@/lib/ziwei/algorithm';
 import type { TimeView } from './TimeNav';
 import type { Locale } from '@/lib/i18n/terms';
 import { useI18n } from './LocaleProvider';
@@ -519,6 +520,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
 
   /** Lấy nguyên văn tiếng Trung để người dùng đối chiếu; không có thì thôi, không báo lỗi */
   const fetchSource = async (topic: TopicKey, msgIndex: number) => {
+    if (!matchesChineseLunar(chart)) return;
     const b = chart.birthInfo;
     const q = new URLSearchParams({
       y: String(b.year), m: String(b.month), d: String(b.day), h: String(b.hour), g: b.gender, topic,

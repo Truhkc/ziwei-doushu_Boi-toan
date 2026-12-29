@@ -19,7 +19,7 @@
  */
 import type { ProvinceInfo } from './cities';
 
-/** Việt Nam dùng giờ Đông Dương UTC+7 từ 1975 tới nay */
+/** Giờ Việt Nam hiện nay; các thời kỳ trước xem vnClockOffset bên dưới */
 const VN_OFFSET = 420;
 
 /**
@@ -42,7 +42,11 @@ const vn = (name: string, city: string, longitude: number): ProvinceInfo => ({
   utcOffsetMinutes: VN_OFFSET,
 });
 
-export const VN_PROVINCES: ProvinceInfo[] = [
+/**
+ * Tách hai miền ở vĩ tuyến 17: 1954–1975 mỗi miền dùng giờ và lịch riêng.
+ * Quảng Trị xếp vào miền Nam vì tỉnh lỵ nằm phía nam sông Bến Hải.
+ */
+const VN_NORTH: ProvinceInfo[] = [
   // ─── Đồng bằng sông Hồng ───────────────────────────────
   vn('Hà Nội', 'Hà Nội', 105.85),
   vn('Hải Phòng', 'Hải Phòng', 106.68),
@@ -77,6 +81,9 @@ export const VN_PROVINCES: ProvinceInfo[] = [
   vn('Nghệ An', 'Vinh', 105.67),
   vn('Hà Tĩnh', 'Hà Tĩnh', 105.9),
   vn('Quảng Bình', 'Đồng Hới', 106.6),
+];
+
+const VN_SOUTH: ProvinceInfo[] = [
   vn('Quảng Trị', 'Đông Hà', 107.1),
   vn('Thừa Thiên Huế', 'Huế', 107.58),
 
@@ -120,3 +127,34 @@ export const VN_PROVINCES: ProvinceInfo[] = [
   vn('Bạc Liêu', 'Bạc Liêu', 105.72),
   vn('Cà Mau', 'Cà Mau', 105.15),
 ];
+
+export const VN_PROVINCES: ProvinceInfo[] = [...VN_NORTH, ...VN_SOUTH];
+
+/**
+ * Giờ đồng hồ chính thức ở Việt Nam qua các thời kỳ: [từ ngày YYYYMMDD, phút so với UTC].
+ * Nguồn: cơ sở dữ liệu múi giờ IANA (Asia/Ho_Chi_Minh, Asia/Hanoi), dẫn sách "Lịch Việt Nam
+ * thế kỷ XX-XXI" của Trần Tiến Bình.
+ * shortcut: đổi giờ tính tròn ngày, và nguồn chỉ ghi "tháng 10/1954" cho miền Bắc nên lấy ngày 1.
+ */
+const CLOCK_SHARED: [number, number][] = [[0, 420], [19430101, 480], [19450315, 540], [19450902, 420], [19470401, 480]];
+const CLOCK_NORTH: [number, number][] = [...CLOCK_SHARED, [19541001, 420]];
+const CLOCK_SOUTH: [number, number][] = [...CLOCK_SHARED, [19550701, 420], [19600101, 480], [19750613, 420]];
+
+const ymd = (year: number, month: number, day: number) => year * 10000 + month * 100 + day;
+const isSouth = (province: string) => VN_SOUTH.some(p => p.name === province);
+
+/** Đồng hồ ở tỉnh này vào ngày đó chạy lệch UTC bao nhiêu phút */
+export function vnClockOffset(province: string, year: number, month: number, day: number): number {
+  const date = ymd(year, month, day);
+  const table = isSouth(province) ? CLOCK_SOUTH : CLOCK_NORTH;
+  return table.filter(([from]) => date >= from).pop()![1];
+}
+
+/**
+ * Nơi này vào ngày đó đã dùng âm lịch tính theo UTC+7 chưa.
+ * Miền Bắc từ 1968; miền Nam từ khi thống nhất giờ. Trước đó lịch hai miền trùng lịch Trung Quốc.
+ */
+export function usesVnLunar(province: string | undefined, year: number, month: number, day: number): boolean {
+  if (!province || !VN_PROVINCES.some(p => p.name === province)) return false;
+  return ymd(year, month, day) >= (isSouth(province) ? 19750613 : 19680101);
+}

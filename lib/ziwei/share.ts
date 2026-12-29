@@ -1,5 +1,6 @@
 import type { BirthFormState } from '@/components/BirthForm';
 import type { BirthInfo } from './types';
+import { vnClockOffset } from './cities-vn';
 import { branchFromSolarMinutes, resolveZiweiDayOffset, shiftGregorianDate } from './true-solar-time';
 
 /**
@@ -30,6 +31,16 @@ export function calcTrueSolarBranch(
   return Math.floor((solar - 60) / 120) + 1;
 }
 
+/**
+ * Độ lệch múi giờ của đồng hồ nơi sinh vào đúng ngày sinh. Việt Nam nhiều lần đổi giờ
+ * (miền Nam 1960–1975 chạy UTC+8), lấy giờ hiện nay sẽ lệch 60 phút, đủ sai cả canh giờ.
+ */
+export function birthUtcOffset(form: Pick<BirthFormState, 'year' | 'month' | 'day' | 'province' | 'utcOffsetMinutes'>): number {
+  const offset = form.utcOffsetMinutes ?? DEFAULT_UTC_OFFSET_MINUTES;
+  const [y, m, d] = [form.year, form.month, form.day].map(v => parseInt(v) || 0);
+  return offset === 420 && y && m && d ? vnClockOffset(form.province, y, m, d) : offset;
+}
+
 /** BirthFormState → BirthInfo
  *
  * 子时规则（倪海厦体系/三合派标准）：
@@ -46,7 +57,7 @@ export function formToBirthInfo(form: BirthFormState): BirthInfo {
   // 晚子时换日按真太阳时判定，与时辰支同一口径（见 true-solar-time.ts 的 resolveZiweiDayOffset）。
   // 只看钟表 23 点会和经度校正后的时辰错位：东经 100° 钟表 23:30 是真太阳时 22:10 亥时，不该换日。
   if (!form.unknownTime) {
-    const meridian = centralMeridian(form.utcOffsetMinutes ?? DEFAULT_UTC_OFFSET_MINUTES);
+    const meridian = centralMeridian(birthUtcOffset(form));
     const solar = (parseInt(form.clockHour) || 0) * 60 + (parseInt(form.clockMinute) || 0) + (form.longitude - meridian) * 4;
     const normalizedMinutes = ((solar % 1440) + 1440) % 1440;
     hour = branchFromSolarMinutes(normalizedMinutes);

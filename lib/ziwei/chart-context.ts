@@ -7,6 +7,7 @@
  *
  * 输入必须是 sanitizeChart() 的产物。
  */
+import { matchesChineseLunar } from './algorithm';
 import 'server-only';
 import type { Palace, SiHua, Star, ZiweiChart } from './types';
 import { BRANCHES, SHICHEN, STEMS, STAR_DESCRIPTIONS } from './constants';
@@ -146,7 +147,7 @@ function renderBasics(chart: ZiweiChart): string {
   }
 
   const leap = l.isLeapMonth ? '闰' : '';
-  lines.push(`- 农历：${l.lunarYear} 年 ${leap}${Math.abs(l.lunarMonth)} 月 ${l.lunarDay} 日`);
+  lines.push(`- 农历：${l.lunarYear} 年 ${leap}${Math.abs(l.lunarMonth)} 月 ${l.lunarDay} 日${matchesChineseLunar(chart) ? '' : '（越南历，与中国农历不同，以此为准）'}`);
   lines.push(`- 生年干支：${ganzhi(l.yearStem, l.yearBranch)}`);
   if (l.fourPillars) lines.push(`- 四柱（节气口径）：${l.fourPillars.join(' ')}`);
   if (l.fourPillarsLunar) lines.push(`- 四柱（农历口径，与紫微同历法）：${l.fourPillarsLunar.join(' ')}`);

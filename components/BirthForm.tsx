@@ -6,7 +6,7 @@ import { useI18n } from './LocaleProvider';
 import { SHICHEN } from '@/lib/ziwei/constants';
 import { useTheme } from '@/components/ThemeProvider';
 import { CN_GROUP, DEFAULT_UTC_OFFSET_MINUTES, VN_GROUP, findProvince } from '@/lib/ziwei/locations';
-import { formToBirthInfo, calcTrueSolarBranch } from '@/lib/ziwei/share';
+import { birthUtcOffset, formToBirthInfo, calcTrueSolarBranch } from '@/lib/ziwei/share';
 
 export interface BirthFormState {
   name: string;
@@ -82,19 +82,18 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
   /** Chỉ bày ô thành phố khi thật sự có nhiều hơn một nơi để chọn */
   const needCity = cityList.length > 1;
 
+  const utcOffset = birthUtcOffset(form);
   const branch = useMemo(() => {
     if (form.unknownTime) return 0;
     return calcTrueSolarBranch(
       parseInt(form.clockHour) || 0,
       parseInt(form.clockMinute) || 0,
       form.longitude,
-      form.utcOffsetMinutes,
+      utcOffset,
     );
-  }, [form.clockHour, form.clockMinute, form.longitude, form.utcOffsetMinutes, form.unknownTime]);
+  }, [form.clockHour, form.clockMinute, form.longitude, utcOffset, form.unknownTime]);
 
-  const offsetMin = Math.round(
-    (form.longitude - (form.utcOffsetMinutes ?? DEFAULT_UTC_OFFSET_MINUTES) / 4) * 4,
-  );
+  const offsetMin = Math.round((form.longitude - utcOffset / 4) * 4);
   const shichenInfo = SHICHEN[branch];
 
   // ─── 校验逻辑 ───────────────────────────────────────────
@@ -365,6 +364,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               style={{ fontSize: '12px', color: subtleClr, marginTop: '5px' }}
             >
               {form.city || t('form.cityNone')} · {t('form.longitude')} {form.longitude.toFixed(1)}°E · {t('form.offset')} {offsetMin > 0 ? '+' : ''}{offsetMin} {t('form.minutes')}
+              {utcOffset !== form.utcOffsetMinutes && <> · {t('form.oldClock', { n: utcOffset / 60 })}</>}
             </motion.p>
           ) : (
             <motion.p

@@ -28,6 +28,7 @@ import { HttpError, jsonError, rateLimitGuard, readJsonBody, readLocale } from '
 import { ChartInputError, sanitizeChart } from '@/lib/ziwei/chart-input';
 import { buildChartContext } from '@/lib/ziwei/chart-context';
 import { lookupInterpWithin } from '@/lib/ai/interp-dataset';
+import { matchesChineseLunar } from '@/lib/ziwei/algorithm';
 import { isInterpTopic } from '@/lib/ziwei/interp-dataset';
 import { TOPIC_LABEL, type TopicKey } from '@/lib/ziwei/db-analysis';
 import { datasetFallbackText } from '@/lib/ai/dataset-fallback';
@@ -69,7 +70,7 @@ export async function POST(req: Request): Promise<Response> {
     let dataset: { label: string; text: string } | undefined;
     birth = chart.birthInfo;
     auto = body.auto !== false;
-    if (isInterpTopic(body.topic)) {
+    if (isInterpTopic(body.topic) && matchesChineseLunar(chart)) {
       topic = body.topic;
       // 数据集默认从 GitHub release 现读，偶尔很慢：最多等 10 秒，晚了就先按 AI 流程答
       const hit = await lookupInterpWithin(chart.birthInfo, body.topic, 10_000);

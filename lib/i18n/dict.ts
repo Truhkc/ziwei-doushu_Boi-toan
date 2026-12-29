@@ -54,6 +54,7 @@ export const UI = {
   'form.longitude': { vi: 'Kinh độ', zh: '经度' },
   'form.offset': { vi: 'lệch', zh: '时差' },
   'form.minutes': { vi: 'phút', zh: '分钟' },
+  'form.oldClock': { vi: 'đồng hồ thời đó chạy UTC+{n}', zh: '当年钟表为 UTC+{n}' },
   'form.trueSolarHint': {
     vi: '* Nghê Hải Hạ luận mệnh theo chân thái dương thời — nên điền nơi sinh để tự hiệu chỉnh giờ',
     zh: '* 倪海厦批命用真太阳时，建议填写出生地以自动校正时辰',
