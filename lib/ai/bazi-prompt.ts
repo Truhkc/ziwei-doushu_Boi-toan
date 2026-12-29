@@ -7,6 +7,7 @@
  * (tính sẵn bằng lunar-javascript, mô hình không phải tự an trụ).
  */
 import 'server-only';
+import { PERSONA } from './persona';
 import { VI_CHANG_SHENG, VI_SHI_SHEN, VI_WUXING } from '@/lib/almanac/terms-vi';
 import { VI_BRANCHES, VI_STEMS } from '@/lib/i18n/terms';
 
@@ -107,7 +108,7 @@ function sections(locale: 'vi' | 'zh'): string {
 **【${n[8]}】**
 按喜用五行给出可操作的建议。
 
-用户若另外提了具体问题，在【${n[8]}】之前插一节 **【${n[9]}】** 专门回答。
+用户若另外提了具体问题，在最前面加一节 **【${n[9]}】**，先回答它，再写其余小节。
 
 篇幅：每节两到四段，讲判断与依据，不要铺陈术语科普。全文控制在约 ${locale === 'zh' ? '2500 字' : '1600 từ'}以内。
 `.trim();
@@ -116,6 +117,7 @@ function sections(locale: 'vi' | 'zh'): string {
 export function buildBaziSystem(baziContext: string, locale: 'vi' | 'zh'): string {
   return [
     ROLE,
+    PERSONA,
     languageRules(locale),
     FORMAT_RULES,
     BOUNDARY_RULES,

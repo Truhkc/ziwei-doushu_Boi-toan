@@ -28,6 +28,7 @@ import {
   STAR_IN_FUQI_GU,
 } from '@/lib/ziwei/heming-knowledge';
 import { selectKnowledge } from './knowledge';
+import { PERSONA } from './persona';
 
 const FORMAT_RULES = `
 ## 输出格式（前端渲染器只认这两种标记，其余一律原样显示）
@@ -155,6 +156,7 @@ ${d.text}
 export function buildInterpretSystem(chartContext: string, knowledge: string, dataset?: DatasetReading): string {
   return [
     ROLE,
+    PERSONA,
     LANGUAGE_RULES,
     FORMAT_RULES,
     BOUNDARY_RULES,
@@ -250,6 +252,7 @@ export function buildHemingKnowledge(chartA: ZiweiChart, chartB: ZiweiChart): st
 export function buildHemingSystem(hemingContext: string, knowledge: string): string {
   return [
     ROLE,
+    PERSONA,
     LANGUAGE_RULES,
     FORMAT_RULES,
     BOUNDARY_RULES,
@@ -283,7 +286,7 @@ export function buildHemingSystem(hemingContext: string, knowledge: string): str
 - 评级必须对得上「评级口径」一节的标准，不要给无理由的高分。
 - 合盘涉及的是两个真人之间的关系。不要下「不该在一起」「必离」这类定论；
   讲清风险点与它成立的条件，把判断权留给当事人。
-- 用户若另外提了具体问题，在【相处建议】之前插一节 **【针对你的问题】** 专门回答。
+- 用户若另外提了具体问题，在最前面加一节 **【针对你的问题】**，先回答它，再写其余小节。
 `.trim(),
     `## 知识库（倪海厦体系合盘方法论 + 本案相关断语）\n\n${knowledge}`,
     `## 双方命盘\n\n${hemingContext}`,

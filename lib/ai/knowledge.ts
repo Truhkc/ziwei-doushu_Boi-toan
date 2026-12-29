@@ -19,9 +19,9 @@ type PalaceKey = '命宫' | '兄弟' | '夫妻' | '子女' | '财帛' | '疾厄'
 
 /** 用户问题 → 重点宫位。越南语与中文都认；没命中就只按命宫三方检索 */
 const TOPICS: { palace: PalaceKey; re: RegExp }[] = [
-  { palace: '夫妻', re: /hôn nhân|vợ|chồng|tình duyên|tình cảm|người yêu|kết hôn|lấy (vợ|chồng)|婚|夫妻|配偶|感情|桃花|恋爱/i },
-  { palace: '官禄', re: /sự nghiệp|công việc|nghề|thăng tiến|công danh|kinh doanh|事业|工作|官禄|职业|升迁/i },
-  { palace: '财帛', re: /tiền|tài chính|tài lộc|giàu|thu nhập|của cải|财|钱|收入|富/i },
+  { palace: '夫妻', re: /hôn nhân|vợ|chồng|tình duyên|tình cảm|người yêu|kết hôn|lấy (vợ|chồng)|chia tay|ly hôn|ly dị|người cũ|cô đơn|婚|夫妻|配偶|感情|桃花|恋爱/i },
+  { palace: '官禄', re: /sự nghiệp|công việc|nghề|thăng tiến|công danh|kinh doanh|(đổi|nghỉ|xin|mất) việc|thất nghiệp|làm ăn|事业|工作|官禄|职业|升迁/i },
+  { palace: '财帛', re: /tiền|tài chính|tài lộc|giàu|thu nhập|của cải|nợ nần|mắc nợ|财|钱|收入|富/i },
   { palace: '疾厄', re: /sức khỏe|sức khoẻ|bệnh|ốm|健康|疾|病|身体/i },
   { palace: '子女', re: /con cái|con trai|con gái|sinh con|có con|子女|孩子|儿子|女儿/i },
   { palace: '父母', re: /cha mẹ|bố mẹ|phụ mẫu|父母|爸妈/i },
@@ -29,7 +29,8 @@ const TOPICS: { palace: PalaceKey; re: RegExp }[] = [
   { palace: '田宅', re: /nhà cửa|nhà đất|bất động sản|mua nhà|田宅|房子|房产/i },
   { palace: '仆役', re: /bạn bè|đồng nghiệp|cấp dưới|giao hữu|交友|朋友|仆役|同事/i },
   { palace: '迁移', re: /xuất ngoại|đi xa|định cư|di chuyển|thiên di|迁移|出国|外地/i },
-  { palace: '福德', re: /phúc đức|tinh thần|hưởng thụ|福德|精神|享受/i },
+  // Nỗi lòng chung chung thì xem cung Phúc Đức (tâm tính, tinh thần)
+  { palace: '福德', re: /phúc đức|tinh thần|hưởng thụ|buồn|lo lắng|lo âu|mệt mỏi|áp lực|bế tắc|chán nản|bất an|mất ngủ|难过|焦虑|迷茫|压力|孤独|福德|精神|享受/i },
 ];
 
 const SHA = ['擎羊', '陀罗', '火星', '铃星', '地空', '地劫'];

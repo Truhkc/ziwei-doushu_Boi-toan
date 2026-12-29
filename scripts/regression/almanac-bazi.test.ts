@@ -127,6 +127,7 @@ async function main(): Promise<void> {
   assert.ok(sysVi.includes('越南语') && sysVi.includes('正财=Chính Tài') && sysVi.includes(ctx));
   assert.ok(sysVi.includes('不要引用或编造任何古籍原文'));
   assert.ok(sysVi.includes('**【Gợi ý cải vận】**') && !sysVi.includes('【开运建议】'));
+  assert.ok(sysVi.includes('先接住心事') && sysVi.includes('在最前面加一节 **【Trả lời câu hỏi của bạn】**'));
   const sysZh = buildBaziSystem(ctx, 'zh');
   assert.ok(!sysZh.includes('汉越音') && sysZh.includes('**【开运建议】**'));
 

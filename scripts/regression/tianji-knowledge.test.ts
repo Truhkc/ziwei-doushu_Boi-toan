@@ -13,7 +13,7 @@ async function main(): Promise<void> {
   const { TIANJI_CORPUS } = await import('../../lib/ai/tianji-corpus.generated');
   const { selectKnowledge, detectFocus } = await import('../../lib/ai/knowledge');
   const { sanitizeChart } = await import('../../lib/ziwei/chart-input');
-  const { buildInterpretSystem } = await import('../../lib/ai/prompts');
+  const { buildInterpretSystem, buildHemingSystem } = await import('../../lib/ai/prompts');
   const { buildChartContext } = await import('../../lib/ziwei/chart-context');
 
   // 1. 生成文件与 jsonl 逐条一致（语料更新后忘了重跑生成器，这里会挂）
@@ -30,6 +30,10 @@ async function main(): Promise<void> {
   assert.deepEqual(detectFocus('Hôn nhân của tôi thế nào?'), ['夫妻']);
   assert.deepEqual(detectFocus('事业和财运'), ['官禄', '财帛']);
   assert.deepEqual(detectFocus('Tóm tắt lá số'), []);
+  // Câu hỏi tâm sự cũng phải tìm đúng cung để có lời thầy Nghê mà dựa vào
+  assert.deepEqual(detectFocus('Dạo này con buồn và bế tắc quá'), ['福德']);
+  assert.deepEqual(detectFocus('Mới chia tay, liệu người cũ có quay lại?'), ['夫妻']);
+  assert.deepEqual(detectFocus('Có nên nghỉ việc không, con áp lực lắm'), ['官禄', '福德']);
 
   const chart = sanitizeChart(JSON.parse(JSON.stringify(
     generateChart({ year: 1990, month: 5, day: 9, hour: 3, gender: 'male' }),
@@ -56,6 +60,7 @@ async function main(): Promise<void> {
 
   // 5. 出处只从语料来：提示词里每个（《天纪》x y）都真实存在
   const system = buildInterpretSystem(buildChartContext(chart), marriage.text);
+  assert.ok(system.includes('先接住心事') && buildHemingSystem('', '').includes('先接住心事'), '算命先生的口吻要进提示词');
   const cited = [...system.matchAll(/《天纪》(\d+[上下]) (\d\d:\d\d:\d\d)/g)];
   assert.ok(cited.length >= marriage.entries.length);
   const real = new Set(TIANJI_CORPUS.map(e => `${e.l} ${e.t}`));
