@@ -19,11 +19,7 @@ export default function PrivacyPage() {
         <h1 style={{ fontSize: 28, fontWeight: 600, marginBottom: 8 }}>隐私政策 · Chính sách riêng tư</h1>
         <p style={{ fontSize: 13, color: 'var(--tx-3)', marginBottom: 24 }}>最后更新：2026年4月</p>
 
-        {/* Nêu rõ bằng tiếng Việt việc lưu thông tin lập lá số. Phần còn lại
-            của trang này vẫn là tiếng Trung (thuộc việc Việt hoá chưa xong),
-            nên đặt đoạn tiếng Việt lên đầu để người đọc Việt thấy ngay. Đây là
-            dòng công bố tối thiểu để việc ghi sổ ở khu quản trị không phải là
-            thu thập lén. */}
+        {/* Phần còn lại của trang vẫn là tiếng Trung, nên đặt đoạn tiếng Việt lên đầu. */}
         <div
           style={{
             background: 'var(--ac-bg)',
@@ -36,10 +32,8 @@ export default function PrivacyPage() {
           }}
         >
           <strong style={{ color: 'var(--tx-0)' }}>Về thông tin lập lá số.</strong>{' '}
-          Khi bạn nhập ngày giờ sinh, nơi sinh và tên (nếu có) để lập lá số, những thông tin này
-          được lưu lại nhằm phục vụ và cải thiện dịch vụ. Chúng tôi chỉ lưu đúng những gì bạn tự
-          nhập cùng thời điểm lập, không thu thập địa chỉ IP hay dấu vết thiết bị. Nếu muốn xoá dữ
-          liệu của mình, bạn liên hệ với chúng tôi.
+          Chúng tôi không còn ghi lại ngày giờ sinh, nơi sinh và tên bạn nhập để lập lá số. Nếu
+          muốn xoá thông tin đã lưu trước đây, bạn liên hệ với chúng tôi.
         </div>
 
       <h2 style={{ fontSize: 18, marginTop: 32, marginBottom: 12 }}>1. 我们收集的信息</h2>

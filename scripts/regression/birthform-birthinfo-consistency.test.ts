@@ -127,7 +127,7 @@ assert.deepEqual(
   '时辰不详时不应按晚子时换日',
 );
 
-// Sổ quản trị đọc origInput: phải là đúng ngày giờ người dùng gõ, kể cả khi ngày lập lá số đã dời
+// origInput phải là đúng ngày giờ người dùng gõ, kể cả khi ngày lập lá số đã dời
 assert.deepEqual(
   formToBirthInfo(formAt('2000', '1', '31', '23')).origInput,
   { year: 2000, month: 1, day: 31, clockHour: 23, clockMinute: 30 },

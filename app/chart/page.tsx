@@ -10,7 +10,6 @@ import StarField from '@/components/StarField';
 import InkMountains from '@/components/InkMountains';
 import type { TimeView } from '@/components/TimeNav';
 import { generateChart } from '@/lib/ziwei/algorithm';
-import { logChartView } from '@/lib/log/beacon';
 import type { BirthInfo, ZiweiChart, Palace, Star } from '@/lib/ziwei/types';
 
 /**
@@ -52,12 +51,7 @@ export default function ChartPage() {
         <p style={{ color: 'var(--tx-2)', marginBottom: 28, fontSize: 15, lineHeight: 1.7 }}>
           {t('chart.subtitle')}
         </p>
-        <BirthForm
-          onSubmit={(info: BirthInfo) => {
-            logChartView(info, 'chart', 'self');
-            setChart(generateChart(info));
-          }}
-        />
+        <BirthForm onSubmit={(info: BirthInfo) => setChart(generateChart(info))} />
       </main>
       </>
     );

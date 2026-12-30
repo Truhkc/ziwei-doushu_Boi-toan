@@ -3,7 +3,6 @@ import { useState, useCallback, useRef } from 'react';
 import BirthForm, { type BirthFormState } from '@/components/BirthForm';
 import { formToBirthInfo } from '@/lib/ziwei/share';
 import { generateChart as buildChart } from '@/lib/ziwei/algorithm';
-import { logChartView } from '@/lib/log/beacon';
 import type { BirthInfo, ZiweiChart } from '@/lib/ziwei/types';
 import { useTheme } from '@/components/ThemeProvider';
 import { useI18n } from '@/components/LocaleProvider';
@@ -101,12 +100,10 @@ export default function HemingPage() {
 
     try {
       // 每次按当前表单起盘，避免编辑出生信息后复用旧盘。
-      const infoA = formToBirthInfo(formA!);
-      const infoB = formToBirthInfo(formB!);
-      // Ghi lại cả hai vế của một lần hợp bàn
-      logChartView(infoA, 'heming', 'a');
-      logChartView(infoB, 'heming', 'b');
-      const [cA, cB] = await Promise.all([generateChart(infoA), generateChart(infoB)]);
+      const [cA, cB] = await Promise.all([
+        generateChart(formToBirthInfo(formA!)),
+        generateChart(formToBirthInfo(formB!)),
+      ]);
       if (!cA || !cB) {
         setAnalysisError(true);
         setAnalyzing(false);
